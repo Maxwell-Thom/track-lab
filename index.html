@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#e9edf2">
+<meta name="theme-color" content="#eef1f5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Track Lab</title>
-<link rel="stylesheet" href="viewer.css?v=4">
+<link rel="stylesheet" href="app.css?v=1">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -16,35 +16,81 @@
 </script>
 </head>
 <body>
-<div id="stage"><canvas id="c"></canvas></div>
+<div id="stage"><canvas id="c"></canvas><div id="ends"></div></div>
 
 <header id="top">
-  <button class="ico" id="b-projects" aria-label="Projects"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-  <div id="title"></div>
-  <button class="ico" id="b-home" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></button>
+  <button class="ico" id="b-menu" aria-label="Designs"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <button id="title"><span id="t-name">Track Lab</span><span id="t-status"></span></button>
+  <button class="ico" id="b-undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+  <button class="ico" id="b-redo" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
 </header>
-<div id="fils" role="group" aria-label="Filaments"></div>
-<div id="card" hidden></div>
+<button id="b-save" hidden>Save</button>
 
-<section id="sheet" data-state="peek" aria-label="Parts and plates">
-  <div id="grip"><span></span></div>
-  <nav id="tabs">
-    <button data-tab="parts" aria-pressed="true" aria-label="Parts"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="3" cy="7" r=".6"/><circle cx="3" cy="12" r=".6"/><circle cx="3" cy="17" r=".6"/></svg><b id="n-parts"></b></button>
-    <button data-tab="plates" aria-pressed="false" aria-label="Plates"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><b id="n-plates"></b></button>
-    <span class="spacer"></span>
-    <button id="b-list" aria-label="Share parts list"><svg viewBox="0 0 24 24"><path d="M7 4h7l4 4v12H7z"/><path d="M14 4v4h4M10 12h5M10 16h5"/></svg></button>
-    <button id="b-all" aria-label="Share all print files"><svg viewBox="0 0 24 24"><path d="M12 3v11M7 9l5 5 5-5"/><path d="M5 15v4h14v-4"/></svg></button>
-  </nav>
-  <div id="panes">
-    <ul id="parts" class="pane"></ul>
-    <ul id="plates" class="pane" hidden></ul>
+<div id="selbar" hidden>
+  <div id="sel-name"></div>
+  <div id="sel-acts">
+    <button data-act="mirror"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M9 7 4 12l5 5V7zM15 7l5 5-5 5V7z"/></svg><span>Mirror</span></button>
+    <button data-act="turn"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg><span>Turn</span></button>
+    <button data-act="size"><svg viewBox="0 0 24 24"><path d="M4 20 20 4M4 14v6h6M14 4h6v6"/></svg><span>Size</span></button>
+    <button data-act="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Info</span></button>
+    <button data-act="delete" class="danger"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg><span>Remove</span></button>
   </div>
+</div>
+
+<nav id="nav">
+  <button data-go="pieces"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Pieces</span></button>
+  <button data-go="add" id="b-add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Add</span></button>
+  <button data-go="parts"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg><span>Parts</span></button>
+  <button data-go="fit"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>View</span></button>
+</nav>
+
+<section class="sheet" id="sh-pieces" hidden>
+  <div class="sh-head">
+    <button class="ico" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="pc-title">Pieces</h2>
+  </div>
+  <div id="pc-target" hidden></div>
+  <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><input id="pc-q" type="search" placeholder="Search pieces" autocomplete="off"></div>
+  <div class="chips" id="pc-chips"></div>
+  <div class="sh-body"><div id="pc-fill"></div><ul class="grid" id="pc-grid"></ul></div>
 </section>
 
-<div id="projects" hidden><ul></ul></div>
+<section class="sheet" id="sh-detail" hidden>
+  <div class="sh-head">
+    <button class="ico" data-close aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 id="dt-title"></h2>
+  </div>
+  <div class="sh-body" id="dt-body"></div>
+</section>
+
+<section class="sheet" id="sh-parts" hidden>
+  <div class="sh-head">
+    <button class="ico" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2>Parts</h2>
+  </div>
+  <div class="sh-body" id="pt-body"></div>
+</section>
+
+<section class="sheet" id="sh-designs" hidden>
+  <div class="sh-head">
+    <button class="ico" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2>Designs</h2>
+  </div>
+  <div class="sh-body" id="ds-body"></div>
+</section>
+
+<section class="sheet small" id="sh-size" hidden>
+  <div class="sh-head">
+    <button class="ico" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2>Size</h2>
+  </div>
+  <div class="sh-body" id="sz-body"></div>
+</section>
+
 <div id="toast" role="status"></div>
 <div id="loader"><span></span></div>
+<input type="file" id="f-open" accept=".yaml,.yml,.json,.txt" hidden>
 
-<script type="module" src="viewer.js?v=5"></script>
+<script type="module" src="app.js?v=1"></script>
 </body>
 </html>

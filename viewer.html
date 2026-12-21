@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#e9edf2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Track Lab</title>
+<link rel="stylesheet" href="viewer.css?v=4">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"><canvas id="c"></canvas></div>
+
+<header id="top">
+  <button class="ico" id="b-projects" aria-label="Projects"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <div id="title"></div>
+  <button class="ico" id="b-home" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></button>
+</header>
+<div id="fils" role="group" aria-label="Filaments"></div>
+<div id="card" hidden></div>
+
+<section id="sheet" data-state="peek" aria-label="Parts and plates">
+  <div id="grip"><span></span></div>
+  <nav id="tabs">
+    <button data-tab="parts" aria-pressed="true" aria-label="Parts"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="3" cy="7" r=".6"/><circle cx="3" cy="12" r=".6"/><circle cx="3" cy="17" r=".6"/></svg><b id="n-parts"></b></button>
+    <button data-tab="plates" aria-pressed="false" aria-label="Plates"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><b id="n-plates"></b></button>
+    <span class="spacer"></span>
+    <button id="b-list" aria-label="Share parts list"><svg viewBox="0 0 24 24"><path d="M7 4h7l4 4v12H7z"/><path d="M14 4v4h4M10 12h5M10 16h5"/></svg></button>
+    <button id="b-all" aria-label="Share all print files"><svg viewBox="0 0 24 24"><path d="M12 3v11M7 9l5 5 5-5"/><path d="M5 15v4h14v-4"/></svg></button>
+  </nav>
+  <div id="panes">
+    <ul id="parts" class="pane"></ul>
+    <ul id="plates" class="pane" hidden></ul>
+  </div>
+</section>
+
+<div id="projects" hidden><ul></ul></div>
+<div id="toast" role="status"></div>
+<div id="loader"><span></span></div>
+
+<script type="module" src="viewer.js?v=5"></script>
+</body>
+</html>

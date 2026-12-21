@@ -1,0 +1,3795 @@
+{
+"version": 1,
+"filaments": {
+"blue": "#1E5AC8",
+"black": "#1C1C1E",
+"green": "#1C7846",
+"white": "#F0F0EC"
+},
+"pieces": [
+{
+"id": "straight-5e98815b",
+"name": "Road straight 64",
+"category": "Road",
+"family": "Road straight",
+"gen": "straight",
+"params": {
+"length": 64,
+"rise": 0.0
+},
+"note": "",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+64.0,
+0.0,
+0.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-4.8
+],
+[
+64.0,
+20.0,
+10.2
+]
+],
+"size_mm": [
+64,
+40,
+15
+],
+"grams": 10,
+"colours": [
+"black"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/straight-5e98815b.3mf"
+},
+"custom_length": [
+30,
+300
+],
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/straight-5e98815b.glb",
+"thumb": "thumbs/straight-5e98815b.png"
+},
+{
+"id": "straight-844e472e",
+"name": "Road straight 108",
+"category": "Road",
+"family": "Road straight",
+"gen": "straight",
+"params": {
+"length": 108,
+"rise": 0.0
+},
+"note": "",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+108.0,
+0.0,
+0.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-4.8
+],
+[
+108.0,
+20.0,
+10.2
+]
+],
+"size_mm": [
+108,
+40,
+15
+],
+"grams": 18,
+"colours": [
+"black"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/straight-844e472e.3mf"
+},
+"custom_length": [
+30,
+300
+],
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/straight-844e472e.glb",
+"thumb": "thumbs/straight-844e472e.png"
+},
+{
+"id": "straight-7f6a6ebf",
+"name": "Road straight 152.4",
+"category": "Road",
+"family": "Road straight",
+"gen": "straight",
+"params": {
+"length": 152.4,
+"rise": 0.0
+},
+"note": "",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+152.4,
+0.0,
+0.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-4.8
+],
+[
+152.4,
+20.0,
+10.2
+]
+],
+"size_mm": [
+152,
+40,
+15
+],
+"grams": 25,
+"colours": [
+"black"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/straight-7f6a6ebf.3mf"
+},
+"custom_length": [
+30,
+300
+],
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/straight-7f6a6ebf.glb",
+"thumb": "thumbs/straight-7f6a6ebf.png"
+},
+{
+"id": "straight-452dd2bb",
+"name": "Road straight 216",
+"category": "Road",
+"family": "Road straight",
+"gen": "straight",
+"params": {
+"length": 216,
+"rise": 0.0
+},
+"note": "",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+216.0,
+0.0,
+0.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-4.8
+],
+[
+216.0,
+20.0,
+10.2
+]
+],
+"size_mm": [
+216,
+40,
+15
+],
+"grams": 35,
+"colours": [
+"black"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/straight-452dd2bb.3mf"
+},
+"custom_length": [
+30,
+300
+],
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/straight-452dd2bb.glb",
+"thumb": "thumbs/straight-452dd2bb.png"
+},
+{
+"id": "straight-1c61c2ab",
+"name": "Road straight 253.1",
+"category": "Road",
+"family": "Road straight",
+"gen": "straight",
+"params": {
+"length": 253.1,
+"rise": 0.0
+},
+"note": "",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+253.1,
+0.0,
+0.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-4.8
+],
+[
+253.1,
+20.0,
+10.2
+]
+],
+"size_mm": [
+253,
+40,
+15
+],
+"grams": 41,
+"colours": [
+"black"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/straight-1c61c2ab.3mf"
+},
+"custom_length": [
+30,
+300
+],
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/straight-1c61c2ab.glb",
+"thumb": "thumbs/straight-1c61c2ab.png"
+},
+{
+"id": "straight-36c28a39",
+"name": "Road straight 288",
+"category": "Road",
+"family": "Road straight",
+"gen": "straight",
+"params": {
+"length": 288,
+"rise": 0.0
+},
+"note": "",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+288.0,
+0.0,
+0.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-4.8
+],
+[
+288.0,
+20.0,
+10.2
+]
+],
+"size_mm": [
+288,
+40,
+15
+],
+"grams": 47,
+"colours": [
+"black"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/straight-36c28a39.3mf"
+},
+"custom_length": [
+30,
+300
+],
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/straight-36c28a39.glb",
+"thumb": "thumbs/straight-36c28a39.png"
+},
+{
+"id": "curve-78b76326",
+"name": "Road curve r120 90\u00b0",
+"category": "Road",
+"family": "Road curve",
+"gen": "curve",
+"params": {
+"radius": 120,
+"angle": 90,
+"turn": "left",
+"rise": 0.0,
+"bank": 0.0,
+"outer_wall": null
+},
+"note": "",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+154.001,
+154.001,
+0.0
+],
+"dir": [
+0.0,
+1.0,
+0.0
+],
+"up": [
+0.0,
+-0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-4.8
+],
+[
+174.0,
+154.0,
+10.2
+]
+],
+"size_mm": [
+174,
+174,
+15
+],
+"grams": 42,
+"colours": [
+"black"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/curve-78b76326.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/curve-78b76326.glb",
+"thumb": "thumbs/curve-78b76326.png"
+},
+{
+"id": "curve-c7c11e92",
+"name": "Road curve r150 90\u00b0",
+"category": "Road",
+"family": "Road curve",
+"gen": "curve",
+"params": {
+"radius": 150,
+"angle": 90,
+"turn": "left",
+"rise": 0.0,
+"bank": 0.0,
+"outer_wall": null
+},
+"note": "",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+184.001,
+184.001,
+0.0
+],
+"dir": [
+0.0,
+1.0,
+0.0
+],
+"up": [
+0.0,
+-0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-4.8
+],
+[
+204.0,
+184.0,
+10.2
+]
+],
+"size_mm": [
+204,
+204,
+15
+],
+"grams": 49,
+"colours": [
+"black"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/curve-c7c11e92.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/curve-c7c11e92.glb",
+"thumb": "thumbs/curve-c7c11e92.png"
+},
+{
+"id": "curve-cc7e49c0",
+"name": "Road curve r180 90\u00b0",
+"category": "Road",
+"family": "Road curve",
+"gen": "curve",
+"params": {
+"radius": 180,
+"angle": 90,
+"turn": "left",
+"rise": 0.0,
+"bank": 0.0,
+"outer_wall": null
+},
+"note": "",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+214.001,
+214.001,
+0.0
+],
+"dir": [
+0.0,
+1.0,
+0.0
+],
+"up": [
+0.0,
+-0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-4.8
+],
+[
+234.0,
+214.0,
+10.2
+]
+],
+"size_mm": [
+234,
+234,
+15
+],
+"grams": 57,
+"colours": [
+"black"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/curve-cc7e49c0.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/curve-cc7e49c0.glb",
+"thumb": "thumbs/curve-cc7e49c0.png"
+},
+{
+"id": "curve-91a153fb",
+"name": "Road curve r150 45\u00b0",
+"category": "Road",
+"family": "Road curve",
+"gen": "curve",
+"params": {
+"radius": 150,
+"angle": 45,
+"turn": "left",
+"rise": 0.0,
+"bank": 0.0,
+"outer_wall": null
+},
+"note": "",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+164.108,
+67.976,
+0.0
+],
+"dir": [
+0.70711,
+0.70711,
+0.0
+],
+"up": [
+0.0,
+-0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-4.8
+],
+[
+178.2,
+82.1,
+10.2
+]
+],
+"size_mm": [
+178,
+102,
+15
+],
+"grams": 30,
+"colours": [
+"black"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/curve-91a153fb.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/curve-91a153fb.glb",
+"thumb": "thumbs/curve-91a153fb.png"
+},
+{
+"id": "curve-c0af50fe",
+"name": "Road curve r180 90\u00b0 high wall",
+"category": "Road",
+"family": "Road curve",
+"gen": "curve",
+"params": {
+"radius": 180,
+"angle": 90,
+"turn": "left",
+"rise": 0.0,
+"bank": 0.0,
+"outer_wall": 12
+},
+"note": "Taller outer wall keeps fast cars in",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+214.001,
+214.001,
+0.0
+],
+"dir": [
+0.0,
+1.0,
+0.0
+],
+"up": [
+0.0,
+-0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-4.8
+],
+[
+234.0,
+214.0,
+12.0
+]
+],
+"size_mm": [
+234,
+234,
+17
+],
+"grams": 58,
+"colours": [
+"black"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/curve-c0af50fe.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/curve-c0af50fe.glb",
+"thumb": "thumbs/curve-c0af50fe.png"
+},
+{
+"id": "s_bend-42a57d51",
+"name": "Road S-bend",
+"category": "Road",
+"family": "Road curve",
+"gen": "s_bend",
+"params": {
+"offset": 60.0,
+"length": 250.0
+},
+"note": "Shifts the road 60 mm sideways",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+250.001,
+60.0,
+0.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-4.8
+],
+[
+250.0,
+80.0,
+10.2
+]
+],
+"size_mm": [
+250,
+100,
+15
+],
+"grams": 43,
+"colours": [
+"black"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/s_bend-42a57d51.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/s_bend-42a57d51.glb",
+"thumb": "thumbs/s_bend-42a57d51.png"
+},
+{
+"id": "viaduct-3a2c9b89",
+"name": "Climb, low half",
+"category": "Road",
+"family": "Climbs",
+"gen": "viaduct",
+"params": {
+"length": 193,
+"rise": 44,
+"grade_in": 0.0,
+"grade_out": 0.342,
+"base": 4.8,
+"radius": 0.0,
+"angle": 0.0,
+"turn": "left",
+"arches": true
+},
+"note": "Floor to 48.8 mm. Turn it around to come down",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+193.0,
+0.0,
+44.0
+],
+"dir": [
+0.94619,
+0.0,
+0.3236
+],
+"up": [
+-0.3236,
+0.0,
+0.94619
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-4.8
+],
+[
+209.7,
+20.0,
+53.7
+]
+],
+"size_mm": [
+210,
+40,
+58
+],
+"grams": 52,
+"colours": [
+"black"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/viaduct-3a2c9b89.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/viaduct-3a2c9b89.glb",
+"thumb": "thumbs/viaduct-3a2c9b89.png"
+},
+{
+"id": "viaduct-dad8ad8d",
+"name": "Climb, high half",
+"category": "Road",
+"family": "Climbs",
+"gen": "viaduct",
+"params": {
+"length": 193,
+"rise": 44,
+"grade_in": 0.342,
+"grade_out": 0.0,
+"base": 48.8,
+"radius": 0.0,
+"angle": 0.0,
+"turn": "left",
+"arches": true
+},
+"note": "48.8 to 92.8 mm: bridge height",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-0.94619,
+-0.0,
+-0.3236
+],
+"up": [
+-0.3236,
+0.0,
+0.94619
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+193.0,
+0.0,
+44.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+-0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+-3.3,
+-20.0,
+-48.8
+],
+[
+193.0,
+20.0,
+54.2
+]
+],
+"size_mm": [
+196,
+40,
+103
+],
+"grams": 94,
+"colours": [
+"black"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/viaduct-dad8ad8d.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/viaduct-dad8ad8d.glb",
+"thumb": "thumbs/viaduct-dad8ad8d.png"
+},
+{
+"id": "viaduct-2777e46c",
+"name": "Spiral descent, high half",
+"category": "Road",
+"family": "Climbs",
+"gen": "viaduct",
+"params": {
+"length": 229.0,
+"rise": -44,
+"grade_in": 0.0,
+"grade_out": -0.257,
+"base": 92.8,
+"radius": 120,
+"angle": 90,
+"turn": "left",
+"arches": true
+},
+"note": "92.8 to 48.8 mm, turning",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+154.001,
+154.001,
+-44.0
+],
+"dir": [
+-0.0,
+0.96853,
+-0.24891
+],
+"up": [
+-0.0,
+0.24891,
+0.96853
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-92.8
+],
+[
+174.0,
+156.6,
+10.2
+]
+],
+"size_mm": [
+174,
+177,
+103
+],
+"grams": 139,
+"colours": [
+"black"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/viaduct-2777e46c.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": true,
+"mesh": "pieces/viaduct-2777e46c.glb",
+"thumb": "thumbs/viaduct-2777e46c.png"
+},
+{
+"id": "viaduct-c1bb9519",
+"name": "Spiral descent, low half",
+"category": "Road",
+"family": "Climbs",
+"gen": "viaduct",
+"params": {
+"length": 229.0,
+"rise": -44,
+"grade_in": -0.257,
+"grade_out": 0.0,
+"base": 48.8,
+"radius": 120,
+"angle": 90,
+"turn": "left",
+"arches": true
+},
+"note": "48.8 mm to the floor, turning",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+-0.0
+],
+"dir": [
+-0.96853,
+-0.0,
+0.24891
+],
+"up": [
+0.24891,
+0.0,
+0.96853
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+154.001,
+154.001,
+-44.0
+],
+"dir": [
+-0.0,
+1.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+-12.5,
+-20.0,
+-48.8
+],
+[
+174.0,
+154.0,
+9.9
+]
+],
+"size_mm": [
+187,
+174,
+59
+],
+"grams": 67,
+"colours": [
+"black"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/viaduct-c1bb9519.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": true,
+"mesh": "pieces/viaduct-c1bb9519.glb",
+"thumb": "thumbs/viaduct-c1bb9519.png"
+},
+{
+"id": "start_tower-cf37cab0",
+"name": "Start tower",
+"category": "Road",
+"family": "Ends",
+"gen": "start_tower",
+"params": {
+"length": 66.0,
+"base": 92.8,
+"wall": 22.0
+},
+"note": "Raised start at bridge height",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-26.0,
+-92.8
+],
+[
+74.0,
+26.0,
+22.0
+]
+],
+"size_mm": [
+74,
+52,
+115
+],
+"grams": 78,
+"colours": [
+"black"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/start_tower-cf37cab0.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/start_tower-cf37cab0.glb",
+"thumb": "thumbs/start_tower-cf37cab0.png"
+},
+{
+"id": "end_bumper-7787df14",
+"name": "End stop",
+"category": "Road",
+"family": "Ends",
+"gen": "end_bumper",
+"params": {
+"length": 68.0,
+"wall": 20.0
+},
+"note": "Cars stop here",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-4.8
+],
+[
+68.0,
+20.0,
+20.0
+]
+],
+"size_mm": [
+68,
+40,
+25
+],
+"grams": 14,
+"colours": [
+"black"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/end_bumper-7787df14.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/end_bumper-7787df14.glb",
+"thumb": "thumbs/end_bumper-7787df14.png"
+},
+{
+"id": "girder_bridge-82f01ee8",
+"name": "Sturdy girder bridge",
+"category": "Bridges",
+"family": "Road bridges",
+"gen": "girder_bridge",
+"params": {
+"length": 165.1,
+"base": 92.8,
+"girder": 18.0,
+"pier": 22.0
+},
+"note": "One piece, solid girders on stone piers. Swaps for Koaxke's bridge",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+165.1,
+0.0,
+0.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-37.5,
+-92.8
+],
+[
+165.1,
+37.5,
+18.0
+]
+],
+"size_mm": [
+165,
+75,
+111
+],
+"grams": 150,
+"colours": [
+"green",
+"white"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/girder_bridge-82f01ee8.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/girder_bridge-82f01ee8.glb",
+"thumb": "thumbs/girder_bridge-82f01ee8.png"
+},
+{
+"id": "koaxke_bridge_65-eaa8d3ad",
+"name": "Koaxke bridge (+20 legs)",
+"category": "Bridges",
+"family": "Road bridges",
+"gen": "koaxke_bridge_65",
+"params": {
+"extra": 20
+},
+"note": "Koaxke's design, personal use: files stay on your PC",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+165.1,
+0.0,
+0.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-25.0,
+-92.8
+],
+[
+165.1,
+25.0,
+87.2
+]
+],
+"size_mm": [
+165,
+50,
+180
+],
+"grams": 106,
+"colours": [
+"green"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": true,
+"files": {},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/koaxke_bridge_65-eaa8d3ad.glb",
+"thumb": "thumbs/koaxke_bridge_65-eaa8d3ad.png"
+},
+{
+"id": "cliff_road-de8dc3ad",
+"name": "Cliff road",
+"category": "Nature",
+"family": "Cliff road",
+"gen": "cliff_road",
+"params": {
+"length": 216.0,
+"base": 92.8,
+"side": "left",
+"radius": 0.0,
+"angle": 0.0,
+"turn": "left",
+"waterfall": true,
+"trees": 3,
+"seed": 7
+},
+"note": "Level road on a cliff: rock wall, waterfall, pines",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+216.0,
+0.0,
+0.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+-0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-73.4,
+-92.8
+],
+[
+216.0,
+85.3,
+85.1
+]
+],
+"size_mm": [
+216,
+159,
+178
+],
+"grams": 785,
+"colours": [
+"blue",
+"black",
+"green",
+"white"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/cliff_road-de8dc3ad.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/cliff_road-de8dc3ad.glb",
+"thumb": "thumbs/cliff_road-de8dc3ad.png"
+},
+{
+"id": "cliff_road-cc89a62b",
+"name": "Cliff road, curve",
+"category": "Nature",
+"family": "Cliff road",
+"gen": "cliff_road",
+"params": {
+"length": 216.0,
+"base": 92.8,
+"side": "right",
+"radius": 120,
+"angle": 90,
+"turn": "left",
+"waterfall": true,
+"trees": 3,
+"seed": 7
+},
+"note": "Curving cliff, rock on the outside",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+154.001,
+154.001,
+0.0
+],
+"dir": [
+-0.0,
+1.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-83.5,
+-92.8
+],
+[
+236.2,
+154.0,
+85.5
+]
+],
+"size_mm": [
+236,
+237,
+178
+],
+"grams": 987,
+"colours": [
+"blue",
+"black",
+"green",
+"white"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/cliff_road-cc89a62b.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": true,
+"mesh": "pieces/cliff_road-cc89a62b.glb",
+"thumb": "thumbs/cliff_road-cc89a62b.png"
+},
+{
+"id": "rock_tunnel-215775d6",
+"name": "Rock tunnel, going down",
+"category": "Nature",
+"family": "Rock tunnel",
+"gen": "rock_tunnel",
+"params": {
+"length": 229.0,
+"base": 92.8,
+"rise": -44.0,
+"grade_in": 0.0,
+"grade_out": -0.342,
+"radius": 0.0,
+"angle": 0.0,
+"turn": "left",
+"side": "right",
+"window": true,
+"trees": 2,
+"seed": 11
+},
+"note": "Enclosed, 92.8 to 48.8 mm, window to reach in",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+229.0,
+0.0,
+-44.0
+],
+"dir": [
+0.94619,
+0.0,
+-0.3236
+],
+"up": [
+0.3236,
+0.0,
+0.94619
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-67.2,
+-92.8
+],
+[
+232.3,
+71.9,
+117.8
+]
+],
+"size_mm": [
+232,
+139,
+211
+],
+"grams": 769,
+"colours": [
+"black",
+"green",
+"white"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/rock_tunnel-215775d6.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/rock_tunnel-215775d6.glb",
+"thumb": "thumbs/rock_tunnel-215775d6.png"
+},
+{
+"id": "rock_tunnel-f640d5d2",
+"name": "Rock tunnel, going down (low half)",
+"category": "Nature",
+"family": "Rock tunnel",
+"gen": "rock_tunnel",
+"params": {
+"length": 229.0,
+"base": 48.8,
+"rise": -44,
+"grade_in": -0.342,
+"grade_out": 0.0,
+"radius": 0.0,
+"angle": 0.0,
+"turn": "left",
+"side": "right",
+"window": true,
+"trees": 2,
+"seed": 11
+},
+"note": "48.8 mm to the floor",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+-0.0
+],
+"dir": [
+-0.94619,
+-0.0,
+0.3236
+],
+"up": [
+0.3236,
+0.0,
+0.94619
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+229.0,
+0.0,
+-44.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+-0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+-16.7,
+-66.4,
+-48.8
+],
+[
+229.0,
+71.6,
+98.2
+]
+],
+"size_mm": [
+246,
+138,
+147
+],
+"grams": 463,
+"colours": [
+"black",
+"green",
+"white"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/rock_tunnel-f640d5d2.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/rock_tunnel-f640d5d2.glb",
+"thumb": "thumbs/rock_tunnel-f640d5d2.png"
+},
+{
+"id": "rock_tunnel-b4bebbca",
+"name": "Rock tunnel, curving down",
+"category": "Nature",
+"family": "Rock tunnel",
+"gen": "rock_tunnel",
+"params": {
+"length": 229.0,
+"base": 92.8,
+"rise": -44,
+"grade_in": 0.0,
+"grade_out": -0.342,
+"radius": 120,
+"angle": 90,
+"turn": "left",
+"side": "left",
+"window": true,
+"trees": 2,
+"seed": 11
+},
+"note": "Turns right as it falls",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+154.001,
+154.001,
+-44.0
+],
+"dir": [
+-0.0,
+0.94619,
+-0.3236
+],
+"up": [
+-0.0,
+0.3236,
+0.94619
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-68.5,
+-92.8
+],
+[
+224.5,
+157.3,
+122.4
+]
+],
+"size_mm": [
+224,
+226,
+215
+],
+"grams": 945,
+"colours": [
+"black",
+"green",
+"white"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/rock_tunnel-b4bebbca.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": true,
+"mesh": "pieces/rock_tunnel-b4bebbca.glb",
+"thumb": "thumbs/rock_tunnel-b4bebbca.png"
+},
+{
+"id": "rock_tunnel-53b4c647",
+"name": "Rock tunnel, level",
+"category": "Nature",
+"family": "Rock tunnel",
+"gen": "rock_tunnel",
+"params": {
+"length": 229.0,
+"base": 4.8,
+"rise": 0,
+"grade_in": 0,
+"grade_out": 0,
+"radius": 0.0,
+"angle": 0.0,
+"turn": "left",
+"side": "right",
+"window": true,
+"trees": 2,
+"seed": 11
+},
+"note": "On the floor",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+229.0,
+0.0,
+0.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+-0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-67.2,
+-4.8
+],
+[
+229.0,
+73.2,
+122.5
+]
+],
+"size_mm": [
+229,
+140,
+127
+],
+"grams": 374,
+"colours": [
+"black",
+"green",
+"white"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/rock_tunnel-53b4c647.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/rock_tunnel-53b4c647.glb",
+"thumb": "thumbs/rock_tunnel-53b4c647.png"
+},
+{
+"id": "mountain_tunnel-4070f22f",
+"name": "Mountain tunnel",
+"category": "Nature",
+"family": "Mountain",
+"gen": "mountain_tunnel",
+"params": {
+"length": 216.0,
+"height": 150.0,
+"trees": 3,
+"seed": 21
+},
+"note": "Wooden track through a mountain",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+216.0,
+0.0,
+0.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+}
+],
+"bounds": [
+[
+0.0,
+-72.2,
+-12.0
+],
+[
+234.0,
+72.0,
+174.7
+]
+],
+"size_mm": [
+234,
+144,
+187
+],
+"grams": 594,
+"colours": [
+"blue",
+"green",
+"white"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/mountain_tunnel-4070f22f.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/mountain_tunnel-4070f22f.glb",
+"thumb": "thumbs/mountain_tunnel-4070f22f.png"
+},
+{
+"id": "brio_straight-552dbdce",
+"name": "Straight 54",
+"category": "Rail",
+"family": "Rail straight",
+"gen": "brio_straight",
+"params": {
+"length": 54,
+"male_out": true,
+"female_in": true,
+"rise": 0.0
+},
+"note": "",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+54.0,
+0.0,
+0.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-12.0
+],
+[
+72.0,
+20.0,
+0.0
+]
+],
+"size_mm": [
+72,
+40,
+12
+],
+"grams": 12,
+"colours": [
+"blue"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/brio_straight-552dbdce.3mf"
+},
+"custom_length": [
+30,
+300
+],
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/brio_straight-552dbdce.glb",
+"thumb": "thumbs/brio_straight-552dbdce.png"
+},
+{
+"id": "brio_straight-c227df07",
+"name": "Straight 72",
+"category": "Rail",
+"family": "Rail straight",
+"gen": "brio_straight",
+"params": {
+"length": 72,
+"male_out": true,
+"female_in": true,
+"rise": 0.0
+},
+"note": "",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+72.0,
+0.0,
+0.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-12.0
+],
+[
+90.0,
+20.0,
+0.0
+]
+],
+"size_mm": [
+90,
+40,
+12
+],
+"grams": 15,
+"colours": [
+"blue"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/brio_straight-c227df07.3mf"
+},
+"custom_length": [
+30,
+300
+],
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/brio_straight-c227df07.glb",
+"thumb": "thumbs/brio_straight-c227df07.png"
+},
+{
+"id": "brio_straight-545feb7f",
+"name": "Straight 144",
+"category": "Rail",
+"family": "Rail straight",
+"gen": "brio_straight",
+"params": {
+"length": 144,
+"male_out": true,
+"female_in": true,
+"rise": 0.0
+},
+"note": "",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+144.0,
+0.0,
+0.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-12.0
+],
+[
+162.0,
+20.0,
+0.0
+]
+],
+"size_mm": [
+162,
+40,
+12
+],
+"grams": 28,
+"colours": [
+"blue"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/brio_straight-545feb7f.3mf"
+},
+"custom_length": [
+30,
+300
+],
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/brio_straight-545feb7f.glb",
+"thumb": "thumbs/brio_straight-545feb7f.png"
+},
+{
+"id": "brio_straight-6f5b6557",
+"name": "Straight 216",
+"category": "Rail",
+"family": "Rail straight",
+"gen": "brio_straight",
+"params": {
+"length": 216,
+"male_out": true,
+"female_in": true,
+"rise": 0.0
+},
+"note": "",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+216.0,
+0.0,
+0.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-12.0
+],
+[
+234.0,
+20.0,
+0.0
+]
+],
+"size_mm": [
+234,
+40,
+12
+],
+"grams": 41,
+"colours": [
+"blue"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/brio_straight-6f5b6557.3mf"
+},
+"custom_length": [
+30,
+300
+],
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/brio_straight-6f5b6557.glb",
+"thumb": "thumbs/brio_straight-6f5b6557.png"
+},
+{
+"id": "brio_curve-e569f4a7",
+"name": "Large curve (E)",
+"category": "Rail",
+"family": "Rail curve",
+"gen": "brio_curve",
+"params": {
+"size": "E",
+"turn": "left",
+"angle": null
+},
+"note": "45\u00b0, 8 make a circle",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+142.836,
+59.164,
+0.0
+],
+"dir": [
+0.70711,
+0.70711,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-12.0
+],
+[
+157.3,
+73.6,
+0.0
+]
+],
+"size_mm": [
+157,
+94,
+12
+],
+"grams": 31,
+"colours": [
+"blue"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/brio_curve-e569f4a7.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/brio_curve-e569f4a7.glb",
+"thumb": "thumbs/brio_curve-e569f4a7.png"
+},
+{
+"id": "brio_curve-4cfe7c3f",
+"name": "Small curve (E1)",
+"category": "Rail",
+"family": "Rail curve",
+"gen": "brio_curve",
+"params": {
+"size": "E1",
+"turn": "left",
+"angle": null
+},
+"note": "45\u00b0, tight",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+77.782,
+32.218,
+0.0
+],
+"dir": [
+0.70711,
+0.70711,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-12.0
+],
+[
+92.3,
+46.7,
+0.0
+]
+],
+"size_mm": [
+92,
+67,
+12
+],
+"grams": 17,
+"colours": [
+"blue"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/brio_curve-4cfe7c3f.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/brio_curve-4cfe7c3f.glb",
+"thumb": "thumbs/brio_curve-4cfe7c3f.png"
+},
+{
+"id": "brio_switch-235bfe87",
+"name": "Switch",
+"category": "Rail",
+"family": "Switches",
+"gen": "brio_switch",
+"params": {
+"turn": "left",
+"size": "E"
+},
+"note": "Straight plus a curved branch",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+144.0,
+0.0,
+0.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+},
+{
+"name": "branch",
+"pos": [
+142.836,
+59.164,
+0.0
+],
+"dir": [
+0.70711,
+0.70711,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-12.0
+],
+[
+162.0,
+73.6,
+0.0
+]
+],
+"size_mm": [
+162,
+94,
+12
+],
+"grams": 42,
+"colours": [
+"blue"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/brio_switch-235bfe87.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/brio_switch-235bfe87.glb",
+"thumb": "thumbs/brio_switch-235bfe87.png"
+},
+{
+"id": "brio_ascending-b5f2948d",
+"name": "Ramp up",
+"category": "Rail",
+"family": "Rail ramps",
+"gen": "brio_ascending",
+"params": {
+"length": 216,
+"rise": 54,
+"base": 12,
+"female_out": null
+},
+"note": "Up 54 mm",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+216.0,
+0.0,
+54.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-12.0
+],
+[
+216.0,
+20.0,
+54.0
+]
+],
+"size_mm": [
+216,
+40,
+66
+],
+"grams": 76,
+"colours": [
+"blue"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/brio_ascending-b5f2948d.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/brio_ascending-b5f2948d.glb",
+"thumb": "thumbs/brio_ascending-b5f2948d.png"
+},
+{
+"id": "brio_ascending-5919407a",
+"name": "Ramp down",
+"category": "Rail",
+"family": "Rail ramps",
+"gen": "brio_ascending",
+"params": {
+"length": 216,
+"rise": -54,
+"base": 66,
+"female_out": null
+},
+"note": "Down 54 mm",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+216.0,
+0.0,
+-54.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-66.0
+],
+[
+234.0,
+20.0,
+0.0
+]
+],
+"size_mm": [
+234,
+40,
+66
+],
+"grams": 78,
+"colours": [
+"blue"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/brio_ascending-5919407a.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/brio_ascending-5919407a.glb",
+"thumb": "thumbs/brio_ascending-5919407a.png"
+},
+{
+"id": "brio_overpass-0704b7b2",
+"name": "Train bridge",
+"category": "Bridges",
+"family": "Train bridges",
+"gen": "brio_overpass",
+"params": {
+"length": 216,
+"deck": 66,
+"opening": 100.0,
+"clear": 52.0
+},
+"note": "Over the road, 100 mm opening",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+216.0,
+0.0,
+0.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-66.0
+],
+[
+216.0,
+20.0,
+0.0
+]
+],
+"size_mm": [
+216,
+40,
+66
+],
+"grams": 115,
+"colours": [
+"blue"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/brio_overpass-0704b7b2.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/brio_overpass-0704b7b2.glb",
+"thumb": "thumbs/brio_overpass-0704b7b2.png"
+},
+{
+"id": "brio_buffer-a5f4ce76",
+"name": "Buffer stop",
+"category": "Rail",
+"family": "Ends",
+"gen": "brio_buffer",
+"params": {
+"length": 54.0
+},
+"note": "",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-12.0
+],
+[
+54.0,
+20.0,
+26.0
+]
+],
+"size_mm": [
+54,
+40,
+38
+],
+"grams": 16,
+"colours": [
+"blue"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/brio_buffer-a5f4ce76.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/brio_buffer-a5f4ce76.glb",
+"thumb": "thumbs/brio_buffer-a5f4ce76.png"
+},
+{
+"id": "junction_hall-a31b941c",
+"name": "Junction Hall",
+"category": "Stations",
+"family": "Stations",
+"gen": "junction_hall",
+"params": {
+"length": 288.0,
+"eave": 95.0,
+"platform_top": 20.0,
+"bays": 3,
+"name_text": "JUNCTION",
+"filaments": null
+},
+"note": "Printed. Rail and road through one hall",
+"ports": [
+{
+"name": "rail_in",
+"pos": [
+0.0,
+0.0,
+12.0
+],
+"dir": [
+-1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "rail_out",
+"pos": [
+288.0,
+0.0,
+12.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+},
+{
+"name": "in",
+"pos": [
+0.0,
+92.0,
+4.8
+],
+"dir": [
+-1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+288.0,
+92.0,
+4.8
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-40.0,
+-0.0
+],
+[
+306.0,
+132.0,
+248.2
+]
+],
+"size_mm": [
+306,
+172,
+248
+],
+"grams": 448,
+"colours": [
+"blue",
+"black",
+"green",
+"white"
+],
+"mirror": false,
+"mirror_note": "its name lettering would read backwards; turn it around instead (join it by its other ends)",
+"personal": false,
+"files": {
+"3mf": "files/junction_hall-a31b941c.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/junction_hall-a31b941c.glb",
+"thumb": "thumbs/junction_hall-a31b941c.png"
+},
+{
+"id": "central_station-86156ae6",
+"name": "Central Station",
+"category": "Stations",
+"family": "Stations",
+"gen": "central_station",
+"params": {
+"length": 288.0,
+"name_text": "CENTRAL STATION",
+"filaments": null
+},
+"note": "Not printed yet. Clock tower, canopies over both lines",
+"ports": [
+{
+"name": "rail_in",
+"pos": [
+0.0,
+0.0,
+12.0
+],
+"dir": [
+-1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "rail_out",
+"pos": [
+288.0,
+0.0,
+12.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+},
+{
+"name": "in",
+"pos": [
+0.0,
+136.0,
+4.8
+],
+"dir": [
+-1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+288.0,
+136.0,
+4.8
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+0.0,
+-39.0,
+-0.0
+],
+[
+306.0,
+175.0,
+269.3
+]
+],
+"size_mm": [
+306,
+214,
+269
+],
+"grams": 703,
+"colours": [
+"blue",
+"black",
+"green",
+"white"
+],
+"mirror": false,
+"mirror_note": "its name lettering would read backwards; turn it around instead (join it by its other ends)",
+"personal": false,
+"files": {
+"3mf": "files/central_station-86156ae6.3mf"
+},
+"custom_length": null,
+"hidden": false,
+"default_mirror": false,
+"mesh": "pieces/central_station-86156ae6.glb",
+"thumb": "thumbs/central_station-86156ae6.png"
+},
+{
+"id": "viaduct-be5fa5bc",
+"name": "Climb viaduct (low half)",
+"category": "Used in examples",
+"family": "Other",
+"gen": "viaduct",
+"params": {
+"length": 193,
+"rise": -44,
+"grade_in": -0.342,
+"grade_out": 0.0,
+"base": 48.8,
+"radius": 0.0,
+"angle": 0.0,
+"turn": "left",
+"arches": true
+},
+"note": "From Cliffs and Tunnels",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+-0.0
+],
+"dir": [
+-0.94619,
+-0.0,
+0.3236
+],
+"up": [
+0.3236,
+0.0,
+0.94619
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+193.0,
+0.0,
+-44.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+-0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"bounds": [
+[
+-16.7,
+-20.0,
+-48.8
+],
+[
+193.0,
+20.0,
+9.7
+]
+],
+"size_mm": [
+210,
+40,
+58
+],
+"grams": 52,
+"colours": [
+"black"
+],
+"mirror": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/viaduct-be5fa5bc.3mf"
+},
+"custom_length": null,
+"hidden": true,
+"default_mirror": false,
+"mesh": "pieces/viaduct-be5fa5bc.glb",
+"thumb": "thumbs/viaduct-be5fa5bc.png"
+}
+],
+"examples": [
+{
+"id": "cliffs_and_tunnels",
+"name": "Cliffs and Tunnels",
+"file": "examples/cliffs_and_tunnels.json",
+"pieces": 37
+},
+{
+"id": "over_and_under",
+"name": "Over and Under",
+"file": "examples/over_and_under.json",
+"pieces": 36
+},
+{
+"id": "over_and_under_sturdy_bridge",
+"name": "Over and Under (sturdy bridge)",
+"file": "examples/over_and_under_sturdy_bridge.json",
+"pieces": 36
+},
+{
+"id": "central_loops",
+"name": "Central Station test loops",
+"file": "examples/central_loops.json",
+"pieces": 16
+}
+],
+"categories": [
+"Stations",
+"Road",
+"Rail",
+"Bridges",
+"Nature",
+"Used in examples"
+]
+}
