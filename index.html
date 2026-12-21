@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Track Lab</title>
-<link rel="stylesheet" href="viewer.css?v=1">
+<link rel="stylesheet" href="viewer.css?v=2">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -21,10 +21,9 @@
 <header id="top">
   <button class="ico" id="b-projects" aria-label="Projects"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
   <div id="title"></div>
-  <div id="fils" role="group" aria-label="Filaments"></div>
   <button class="ico" id="b-home" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></button>
-  <a class="ico" id="b-tool" href="tool.html" aria-label="Open a file"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg></a>
 </header>
+<div id="fils" role="group" aria-label="Filaments"></div>
 
 <section id="sheet" data-state="peek" aria-label="Parts and plates">
   <div id="grip"><span></span></div>
@@ -46,6 +45,6 @@
 <div id="toast" role="status"></div>
 <div id="loader"><span></span></div>
 
-<script type="module" src="viewer.js?v=1"></script>
+<script type="module" src="viewer.js?v=2"></script>
 </body>
 </html>

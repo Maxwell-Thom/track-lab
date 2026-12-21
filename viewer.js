@@ -15,6 +15,7 @@ const ICON = {
   weight: '<svg viewBox="0 0 24 24"><path d="M7 9h10l2 11H5z"/><circle cx="12" cy="6" r="2.5"/></svg>',
   plate: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>',
   check: '<svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>',
+  open: '<svg viewBox="0 0 24 24"><path d="M4 7h6l2 2h8v10H4z"/><path d="M12 12v5M9.5 14.5 12 17l2.5-2.5"/></svg>',
 };
 
 // ---------------- renderer, studio light ----------------
@@ -57,10 +58,17 @@ function runTweens(now) {
 
 // ---------------- view framing (keeps the model in the part of the screen the sheet leaves free) ----------------
 let shift = 0, shiftTarget = 0;
+const SIDE = 428;                                    // desktop: the sheet is a panel on the right
+const side = () => innerWidth >= 900 ? SIDE : 0;
+function peekPx() {
+  const c = $('#card');
+  return 118 + (c && !c.hidden ? c.offsetHeight + 10 : 0);
+}
+function syncPeek() { $('#sheet').style.setProperty('--peek', `calc(${peekPx()}px + var(--safe-b))`); resize(); }
 function sheetCover() {
   if (innerWidth >= 900) return 0;
   const st = $('#sheet').dataset.state;
-  return st === 'peek' ? 118 : st === 'half' ? innerHeight * 0.48 : innerHeight * 0.86;
+  return st === 'peek' ? peekPx() : st === 'half' ? innerHeight * 0.48 : innerHeight * 0.86;
 }
 function resize() {
   const w = innerWidth, h = innerHeight;
@@ -72,16 +80,41 @@ addEventListener('resize', resize);
 function applyShift() {
   shift += (shiftTarget - shift) * 0.14;
   const w = innerWidth, h = innerHeight;
-  camera.setViewOffset(w, h, 0, shift, w, h);
+  camera.setViewOffset(w, h, side() / 2, shift, w, h);
 }
 
+function fitDistance(box, d) {
+  // distance along d that fits all 8 corners of box in the part of the screen the sheet leaves free
+  const c = box.getCenter(new THREE.Vector3()), f = d.clone().negate();
+  let right = new THREE.Vector3().crossVectors(f, camera.up);
+  if (right.lengthSq() < 1e-6) right.set(1, 0, 0);
+  right.normalize();
+  const up = new THREE.Vector3().crossVectors(right, f).normalize();
+  const tv = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+  const free = Math.max(0.35, (innerHeight - Math.min(sheetCover(), innerHeight * 0.5)) / innerHeight);
+  const ty = tv * free * 0.92, tx = tv * camera.aspect * ((innerWidth - side()) / innerWidth) * 0.92;
+  let dist = 0;
+  for (let i = 0; i < 8; i++) {
+    const p = new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(c);
+    const z = p.dot(f);
+    dist = Math.max(dist, Math.abs(p.dot(right)) / tx - z, Math.abs(p.dot(up)) / ty - z);
+  }
+  return Math.max(dist, 60);
+}
+function homeDir(box) {
+  // portrait: look along the layout's long side so it runs up the screen; landscape: look across it
+  const s = box.getSize(new THREE.Vector3());
+  const long = s.x >= s.z ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1);
+  const short = s.x >= s.z ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0);
+  const elongated = Math.max(s.x, s.z) > 1.6 * Math.min(s.x, s.z);
+  if (camera.aspect < 0.85 && elongated)
+    return long.multiplyScalar(0.62).addScaledVector(short, 0.06).add(new THREE.Vector3(0, 0.78, 0)).normalize();
+  return short.multiplyScalar(0.78).addScaledVector(long, 0.32).add(new THREE.Vector3(0, 0.62, 0)).normalize();
+}
 function frameBox(box, dur = 900, dir) {
   const c = box.getCenter(new THREE.Vector3());
-  const r = Math.max(box.getSize(new THREE.Vector3()).length() / 2, 20);
-  const fov = THREE.MathUtils.degToRad(camera.fov);
-  const hfov = 2 * Math.atan(Math.tan(fov / 2) * camera.aspect);
-  const dist = r / Math.sin(Math.min(fov, hfov) / 2) * 1.08;
   const d = (dir || camera.position.clone().sub(controls.target)).normalize();
+  const dist = fitDistance(box, d);
   const p0 = camera.position.clone(), t0 = controls.target.clone(), p1 = c.clone().addScaledVector(d, dist);
   tween(dur, k => { camera.position.lerpVectors(p0, p1, k); controls.target.lerpVectors(t0, c, k); });
 }
@@ -128,10 +161,9 @@ async function load(pid) {
   catcher.scale.set(r * 8, r * 8, 1); catcher.position.set(c.x, homeBox.min.y - 0.05, c.z);
   controls.minDistance = r * 0.08; controls.maxDistance = r * 6;
   // intro: swoop in from high above
-  const dir = new THREE.Vector3(0.55, 0.62, 0.95).normalize();
   camera.position.copy(c).addScaledVector(new THREE.Vector3(0.2, 1, 0.3).normalize(), r * 5);
   controls.target.copy(c);
-  frameBox(homeBox, 1500, dir);
+  frameBox(homeBox, 1500, homeDir(homeBox));
   renderHeader(); renderParts(); renderPlates();
   $('#loader').classList.add('done');
 }
@@ -139,8 +171,9 @@ async function load(pid) {
 // ---------------- header: title + filament filter ----------------
 function renderHeader() {
   const kg = (project.grams / 1000).toFixed(1);
-  $('#title').innerHTML = `${esc(project.name)} <small>${(project.size_mm[0] / 1000).toFixed(1)}×${(project.size_mm[2] / 1000).toFixed(1)} m · ${kg} kg</small>`;
-  const used = [...new Set(project.types.map(t => t.filament).filter(f => project.filaments[f]))];
+  $('#title').innerHTML = `<b>${esc(project.name)}</b> <small>${(project.size_mm[0] / 1000).toFixed(1)}×${(project.size_mm[1] / 1000).toFixed(1)} m · ${kg} kg</small>`;
+  const fs = project.types.map(t => t.filament);
+  const used = fs.includes('multi') ? Object.keys(project.filaments) : [...new Set(fs.filter(f => project.filaments[f]))];
   $('#fils').innerHTML = used.map(f => `<button data-f="${f}" aria-label="${f}" aria-pressed="false"><span class="dot" style="background:${project.filaments[f]}"></span></button>`).join('');
   $('#fils').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -202,7 +235,7 @@ function select(t, fromList) {
   if (navigator.vibrate) navigator.vibrate(8);
 }
 function clearSelection(quiet) {
-  selected = null; $('#card').hidden = true;
+  selected = null; $('#card').hidden = true; syncPeek();
   $('#parts').querySelectorAll('.row.on').forEach(r => r.classList.remove('on'));
   if (!quiet) applyFades();
 }
@@ -226,7 +259,7 @@ function renderCard() {
       <button class="act ghost" id="c-close" aria-label="Close">${ICON.close}</button></div>
     <div class="meta"><span class="chip">${ICON.size}${s[0]}×${s[1]}×${s[2]}</span><span class="chip">${ICON.weight}${t.grams_each} g</span>
       ${t.plates.map(n => `<button class="chip plate-chip" data-plate="${n}" style="border:0;cursor:pointer">${ICON.plate}${n}</button>`).join('')}</div>`;
-  c.hidden = false;
+  c.hidden = false; syncPeek();
   c.style.animation = 'none'; void c.offsetWidth; c.style.animation = '';
   $('#c-close').onclick = () => clearSelection();
   $('#c-focus').onclick = () => select(t);
@@ -253,8 +286,9 @@ async function shareFile(url, name) {
   const blob = await (await fetch(url)).blob();
   shareBlob(blob, name);
 }
-$('#b-all').onclick = () => shareFile(project.base + 'all-files.zip', `${project.name.replace(/\s+/g, '-')}-print-files.zip`);
+$('#b-all').onclick = () => project && shareFile(project.base + 'all-files.zip', `${project.name.replace(/\s+/g, '-')}-print-files.zip`);
 $('#b-list').onclick = () => {
+  if (!project) return;
   const rows = [['part', 'count', 'filament', 'plates', 'size_mm', 'grams_each'],
     ...project.types.map(t => [t.name, t.count, t.filament, t.plates.join(' '), t.size_mm.join('x'), t.grams_each])];
   const csv = rows.map(r => r.map(v => /[",]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v).join(',')).join('\n');
@@ -265,7 +299,7 @@ $('#b-list').onclick = () => {
 function showTab(name) {
   document.querySelectorAll('#tabs [data-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === name));
   $('#parts').hidden = name !== 'parts'; $('#plates').hidden = name !== 'plates';
-  (name === 'parts' ? renderParts : renderPlates)();
+  if (project) (name === 'parts' ? renderParts : renderPlates)();   // nothing to list before the first load
 }
 function setSheet(s) { $('#sheet').dataset.state = s; resize(); }
 document.querySelectorAll('#tabs [data-tab]').forEach(b => b.onclick = () => {
@@ -274,7 +308,7 @@ document.querySelectorAll('#tabs [data-tab]').forEach(b => b.onclick = () => {
 (() => {
   const sheet = $('#sheet'), grip = $('#grip');
   let y0 = 0, t0 = 0, base = 0, dragging = false;
-  const states = () => ({ peek: innerHeight * 0.86 - 118, half: innerHeight * 0.86 - innerHeight * 0.48, full: 0 });
+  const states = () => ({ peek: innerHeight * 0.86 - peekPx(), half: innerHeight * 0.86 - innerHeight * 0.48, full: 0 });
   grip.addEventListener('pointerdown', e => {
     dragging = true; y0 = e.clientY; t0 = performance.now(); base = states()[sheet.dataset.state];
     sheet.classList.add('dragging'); grip.setPointerCapture(e.pointerId);
@@ -313,12 +347,13 @@ canvas.addEventListener('pointerup', e => {
 });
 
 // ---------------- header buttons ----------------
-$('#b-home').onclick = () => { clearSelection(); filter = null; renderHeader(); applyFades(); frameBox(homeBox, 1000, new THREE.Vector3(0.55, 0.62, 0.95)); };
+$('#b-home').onclick = () => { if (!project) return; clearSelection(); filter = null; renderHeader(); applyFades(); frameBox(homeBox, 1000, homeDir(homeBox)); };
 $('#b-projects').onclick = async () => {
   const list = await (await fetch('projects/index.json?v=' + Date.now())).json();
   const box = $('#projects'); box.hidden = false;
-  box.querySelector('ul').innerHTML = list.map(p => `<li data-id="${esc(p.id)}">${esc(p.name)}</li>`).join('');
-  box.onclick = e => { box.hidden = true; const li = e.target.closest('li'); if (li) { history.replaceState(null, '', '?p=' + li.dataset.id); load(li.dataset.id); } };
+  box.querySelector('ul').innerHTML = list.map(p => `<li data-id="${esc(p.id)}">${ICON.plate}${esc(p.name)}</li>`).join('')
+    + `<li class="tool" data-tool="1">${ICON.open}</li>`;
+  box.onclick = e => { box.hidden = true; const li = e.target.closest('li'); if (li && li.dataset.tool) { location.href = 'tool.html'; return; } if (li) { history.replaceState(null, '', '?p=' + li.dataset.id); load(li.dataset.id); } };
 };
 
 // ---------------- loop ----------------
@@ -330,7 +365,7 @@ renderer.setAnimationLoop(now => {
     const u = m.userData;
     u.fade += (u.fadeTo - u.fade) * Math.min(1, dt * 9);
     m.material.opacity = u.fade; m.material.depthWrite = u.fade > 0.6; m.castShadow = u.fade > 0.6;
-    const pulse = selected && u.type === selected ? 0.18 + 0.12 * Math.sin(now / 260) : 0;
+    const pulse = 0;   // the selected part keeps its true colour; fading the rest is the highlight
     u.glow = Math.max(0, u.glow - dt * 1.4);
     m.material.emissive.setRGB(1, 0.42, 0.1).multiplyScalar(Math.max(pulse, u.glow * 0.6));
   }

@@ -11,7 +11,7 @@
   567,
   248
  ],
- "grams": 1359,
+ "grams": 2000,
  "plates": [
   {
    "n": 1,
@@ -21,8 +21,8 @@
    "pieces": {
     "junction_hall": 1
    },
-   "grams": 291,
-   "png": null,
+   "grams": 446,
+   "png": "plates/1.png",
    "file": "station.3mf"
   },
   {
@@ -41,7 +41,7 @@
     "brio_buffer_A2": 1,
     "brio_peg_pair": 3
    },
-   "grams": 333,
+   "grams": 447,
    "png": "plates/2.png",
    "file": "plates/2.3mf"
   },
@@ -54,7 +54,7 @@
     "brio_straight_A": 7,
     "brio_curve_E1_l": 2
    },
-   "grams": 161,
+   "grams": 232,
    "png": "plates/3.png",
    "file": "plates/3.3mf"
   },
@@ -66,7 +66,7 @@
    "pieces": {
     "brio_curve_E1_l": 5
    },
-   "grams": 60,
+   "grams": 87,
    "png": "plates/4.png",
    "file": "plates/4.3mf"
   },
@@ -80,7 +80,7 @@
     "curve_r120_90r": 2,
     "straight_253.1": 1
    },
-   "grams": 224,
+   "grams": 331,
    "png": "plates/5.png",
    "file": "plates/5.3mf"
   },
@@ -95,7 +95,7 @@
     "koaxke_bridge_track": 1,
     "straight_173.3": 1
    },
-   "grams": 212,
+   "grams": 327,
    "png": null,
    "file": null
   },
@@ -110,7 +110,7 @@
     "koaxke_bridge_connector_upper": 2,
     "koaxke_bridge_connector_lower": 2
    },
-   "grams": 78,
+   "grams": 130,
    "png": null,
    "file": null
   }
@@ -136,7 +136,7 @@
     40,
     15
    ],
-   "grams_each": 25,
+   "grams_each": 41,
    "personal": false,
    "stl": "parts/straight_253.1.stl"
   },
@@ -157,7 +157,7 @@
     40,
     58
    ],
-   "grams_each": 35,
+   "grams_each": 52,
    "personal": false,
    "stl": "parts/viaduct_193_+44.stl"
   },
@@ -178,7 +178,7 @@
     174,
     103
    ],
-   "grams_each": 104,
+   "grams_each": 140,
    "personal": false,
    "stl": "parts/viaduct_r120_90r_-44.stl"
   },
@@ -199,7 +199,7 @@
     174,
     15
    ],
-   "grams_each": 25,
+   "grams_each": 42,
    "personal": false,
    "stl": "parts/curve_r120_90r.stl"
   },
@@ -219,7 +219,7 @@
     40,
     15
    ],
-   "grams_each": 17,
+   "grams_each": 28,
    "personal": false,
    "stl": "parts/straight_173.3.stl"
   },
@@ -248,7 +248,7 @@
     40,
     12
    ],
-   "grams_each": 20,
+   "grams_each": 28,
    "personal": false,
    "stl": "parts/brio_straight_A.stl"
   },
@@ -277,7 +277,7 @@
     67,
     12
    ],
-   "grams_each": 12,
+   "grams_each": 17,
    "personal": false,
    "stl": "parts/brio_curve_E1_l.stl"
   },
@@ -295,7 +295,7 @@
     12,
     12
    ],
-   "grams_each": 1,
+   "grams_each": 2,
    "personal": false,
    "stl": "parts/brio_peg_pair.stl"
   },
@@ -315,7 +315,7 @@
     40,
     12
    ],
-   "grams_each": 29,
+   "grams_each": 41,
    "personal": false,
    "stl": "parts/brio_straight_D.stl"
   },
@@ -335,7 +335,7 @@
     94,
     12
    ],
-   "grams_each": 29,
+   "grams_each": 42,
    "personal": false,
    "stl": "parts/brio_switch_E_r.stl"
   },
@@ -355,7 +355,7 @@
     40,
     66
    ],
-   "grams_each": 58,
+   "grams_each": 76,
    "personal": false,
    "stl": "parts/brio_ascending_+54.stl"
   },
@@ -375,7 +375,7 @@
     40,
     66
    ],
-   "grams_each": 91,
+   "grams_each": 114,
    "personal": false,
    "stl": "parts/brio_overpass.stl"
   },
@@ -395,7 +395,7 @@
     40,
     66
    ],
-   "grams_each": 59,
+   "grams_each": 78,
    "personal": false,
    "stl": "parts/brio_ascending_-54.stl"
   },
@@ -415,7 +415,7 @@
     40,
     38
    ],
-   "grams_each": 11,
+   "grams_each": 16,
    "personal": false,
    "stl": "parts/brio_buffer_A2.stl"
   },
@@ -433,7 +433,7 @@
     26,
     3
    ],
-   "grams_each": 2,
+   "grams_each": 3,
    "personal": true,
    "stl": null
   },
@@ -454,7 +454,7 @@
     50,
     180
    ],
-   "grams_each": 61,
+   "grams_each": 106,
    "personal": true,
    "stl": null
   },
@@ -474,7 +474,7 @@
     172,
     248
    ],
-   "grams_each": 291,
+   "grams_each": 446,
    "personal": false,
    "stl": null
   }
