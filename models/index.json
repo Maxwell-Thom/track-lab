@@ -1,0 +1,57 @@
+[
+ {
+  "name": "Junction Hall (print-ready, 4 filaments)",
+  "file": "junction-hall.3mf",
+  "note": "Blue rail \u00b7 black cast iron, roof and road \u00b7 white platform \u00b7 rainbow-glow lanterns and safety edge \u00b7 306\u00d7172\u00d7248 mm \u00b7 Hot Wheels ends take the standard removable connector"
+ },
+ {
+  "name": "Junction Hall (preview)",
+  "file": "junction-hall.glb",
+  "note": "Coloured preview"
+ },
+ {
+  "name": "Layout: tonight's loops",
+  "file": "layout-tonight.glb",
+  "note": "Junction Hall + 8 small Brio curves + 2 straights; Hot Wheels loop with a hump-back hill. Both close to 0.0 mm"
+ },
+ {
+  "name": "Layout: Junction Hall test loops",
+  "file": "layout-junction-loops.glb",
+  "note": "Both loops close to 0.0 mm"
+ },
+ {
+  "name": "Layout: Brio oval",
+  "file": "layout-brio-oval.glb",
+  "note": "A straights + large E curves"
+ },
+ {
+  "name": "Layout: Brio small circle",
+  "file": "layout-brio-small-circle.glb",
+  "note": "8 \u00d7 E1"
+ },
+ {
+  "name": "Layout: Hot Wheels test loop",
+  "file": "layout-hw-test.glb",
+  "note": "Banked turns, hill, S-bends"
+ },
+ {
+  "name": "Brio long straight D (216 mm)",
+  "file": "brio-straight-D.stl",
+  "note": "Female in, male out"
+ },
+ {
+  "name": "Brio straight A (144 mm)",
+  "file": "brio-straight-A.stl",
+  "note": ""
+ },
+ {
+  "name": "Brio large curve E (45\u00b0)",
+  "file": "brio-curve-E-l.stl",
+  "note": "Centre-line radius 202 mm"
+ },
+ {
+  "name": "Brio small curve E1 (45\u00b0)",
+  "file": "brio-curve-E1-l.stl",
+  "note": "Centre-line radius 110 mm"
+ }
+]
