@@ -2,18 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#eef1f5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="build" content="814acc18">
+<meta name="build" content="d617faad">
 <title>Track Lab</title>
-<link rel="stylesheet" href="app.css?v=814acc18">
+<link rel="stylesheet" href="app.css?v=d617faad">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
-  "#model": "./model.js?v=814acc18", "#view": "./view.js?v=814acc18", "#icons": "./icons.js?v=814acc18"
+  "#model": "./model.js?v=d617faad", "#view": "./view.js?v=d617faad", "#nav": "./nav.js?v=d617faad", "#icons": "./icons.js?v=d617faad"
 } }
 </script>
 </head>
@@ -28,6 +28,7 @@
 <button id="chip" hidden></button>
 <div id="side">
   <button class="ib" id="b-fit" aria-label="See all of it"></button>
+  <button class="ib" id="b-spin" aria-label="Spin the view a quarter turn"></button>
   <button class="ib" id="b-plan" aria-pressed="false">Plan</button>
   <button class="ib" id="b-run" aria-label="Send a car and a train round"></button>
 </div>
@@ -38,6 +39,6 @@
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="loader"><span></span></div>
 <input type="file" id="f-open" accept=".yaml,.yml,.json,.txt" hidden>
-<script type="module" src="app.js?v=814acc18"></script>
+<script type="module" src="app.js?v=d617faad"></script>
 </body>
 </html>

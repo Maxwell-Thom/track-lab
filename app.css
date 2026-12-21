@@ -6,16 +6,17 @@
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 [hidden] { display: none !important; }
+html { touch-action: pan-x pan-y; }      /* scrolls inside sheets and strips, never zooms the page: applies to everything in it */
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); overscroll-behavior: none;
-  font: 500 15px/1.3 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; }
+  font: 500 15px/1.3 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 button, input { font: inherit; color: inherit; }
-button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+button { border: 0; background: none; padding: 0; cursor: pointer; }
 button:focus-visible, input:focus-visible { outline: 3px solid #7FA6F0; outline-offset: 2px; }
 .ic { width: 22px; height: 22px; flex: none; }
 h1, h2, p { margin: 0; }
 h1 { font-size: 22px; font-weight: 700; } h2 { font-size: 15px; font-weight: 700; color: #3B414B; margin: 14px 4px 2px; }
 
-#stage { position: fixed; inset: 0; background: radial-gradient(120% 80% at 50% 22%, #FBFCFD 0%, #E8ECF1 70%, #DCE1E8 100%); }
+#stage { position: fixed; inset: 0; touch-action: none; background: radial-gradient(120% 80% at 50% 22%, #FBFCFD 0%, #E8ECF1 70%, #DCE1E8 100%); }
 #c { width: 100%; height: 100%; display: block; touch-action: none; }
 #marks { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .end, .flag { position: absolute; left: 0; top: 0; width: 46px; height: 46px; margin: -23px 0 0 -23px; pointer-events: auto; display: grid; place-items: center; }
@@ -56,15 +57,17 @@ h1 { font-size: 22px; font-weight: 700; } h2 { font-size: 15px; font-weight: 700
 .sys button { height: 42px; min-width: 56px; padding: 0 12px; border-radius: 10px; font-size: 13.5px; font-weight: 600; color: #3B414B; }
 .sys button[aria-pressed=true] { background: #23262B; color: #fff; font-weight: 700; } .sys button.rl[aria-pressed=true] { background: var(--rail); }
 .row { display: flex; gap: 8px; padding: 0 12px; }
-.row.end .tool:first-child { flex: 1; justify-content: center; }
+.row.solo .tool:first-child { flex: 1; justify-content: center; }
 .seg { flex: 1; min-width: 0; display: flex; gap: 2px; background: var(--bg); border-radius: 14px; padding: 3px; overflow-x: auto; scrollbar-width: none; }
 .seg::-webkit-scrollbar, .strip::-webkit-scrollbar { display: none; }
 .seg button { flex: 1 0 auto; min-width: 46px; height: 42px; padding: 0 10px; border-radius: 11px; font-size: 14px; font-weight: 600; color: #3B414B; white-space: nowrap; }
 .seg button[aria-pressed=true] { background: var(--ink); color: #fff; font-weight: 700; }
 .tool { height: 48px; padding: 0 14px; border-radius: 14px; background: var(--bg); display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; flex: none; }
+.tool.wide { flex: 1; justify-content: center; }
 .tool .ic { width: 20px; height: 20px; } .tool.sq { width: 48px; padding: 0; justify-content: center; } .danger { color: var(--bad); }
 .strip { display: flex; gap: 7px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
 .tile { flex: none; width: 70px; height: 80px; border-radius: 17px; background: #F4F6F9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12.5px; font-weight: 600; scroll-snap-align: start; scroll-margin-left: 12px; transition: transform .12s; }
+.tile.wide { width: 108px; } .tile.more { position: sticky; right: 0; z-index: 1; width: 62px; background: #E3E8EF; box-shadow: 0 0 0 5px var(--card), -14px 0 14px 2px var(--card); }
 .tile.no { opacity: .42; } .tile .ic { width: 28px; height: 28px; }
 .acts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 0 12px; }
 .act { height: 56px; border-radius: 16px; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; font-weight: 600; transition: transform .12s; }

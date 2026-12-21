@@ -2,6 +2,7 @@
 // tap a piece to change it. The rules live in model.js, the 3D in view.js; this file is the hands-on part.
 import { Catalogue, Layout, TILES, tileOf, sizeLabel, PARTNER, kindOf, newUid, sameParams, rowMajor } from '#model';
 import { View, THREE } from '#view';
+import { pinPage } from '#nav';
 import { shape, ico } from '#icons';
 
 const $ = s => document.querySelector(s);
@@ -126,10 +127,10 @@ function put(c, at) {                             // place one piece; what alrea
   return pc;
 }
 function matrixTo(q, p) { const f = x => new THREE.Matrix4().makeBasis(x.dir, new THREE.Vector3().crossVectors(x.up, x.dir), x.up).setPosition(x.pos); return f({ ...q, dir: q.dir.clone().negate() }).multiply(f(p).invert()); }
-function done(fresh, joinsBefore) {
+function done(fresh, joinsBefore, slid) {
   const closed = !active && L.graph().joints.length > joinsBefore + fresh.length - (joinsBefore ? 0 : 1);
   changed(fresh); buzz(closed ? 24 : 8);
-  if (!active) { const o = L.graph().open; if (closed) { if (!o.length) { toast('Loop closed', { label: 'Test run', do: startRun }); } else toast('Joined up'); } active = closed ? pickEnd(sys) || null : pickEnd(sys); if (active) refresh([]); }
+  if (!active) { const o = L.graph().open; if (closed) { if (!o.length) { toast(slid ? 'It all closes: one loop moved over to fit' : 'Loop closed', { label: 'Test run', do: startRun }); } else toast('Joined up'); } active = closed ? pickEnd(sys) || null : pickEnd(sys); if (active) refresh([]); }
   setTimeout(() => { if (L.pieces.length <= 1 || (closed && !L.graph().open.length)) view.fit(600, L.pieces.length > 1); else if (active) view.follow(endPos(active)); else if (last && L.get(last)) view.follow(L.boxOf(L.get(last)).getCenter(new THREE.Vector3())); }, 40);
 }
 function tap(id) {
@@ -139,7 +140,7 @@ function tap(id) {
   if (tile.section) return section(tile, at);
   const r = choose(L, at, tile);
   if (!r.c) return explain(tile, at, r);
-  snap(); const pc = put(r.c, at); sel = null; mode = 'build'; done([pc.uid], J);
+  snap(); const pc = put(r.c, at), slid = at && r.c.e.P.length > 2 && L.snug(pc.uid); if (slid && active && !L.graph().open.some(p => p.uid === active.uid && p.name === active.port)) active = null; sel = null; mode = 'build'; done([pc.uid], J, slid);
 }
 function section(tile, at) {
   const t = new Layout(CAT, [...L.pieces]), list = []; let p = at;
@@ -190,7 +191,7 @@ function current(uid) {                           // how this piece sits: from i
 }
 function sizes(uid) {
   const cur = current(uid), tile = tileOf(cur.e, cur); if (!tile) return [];
-  const m = new Map(); for (const o of L.optionsFor(uid, tile.of)) { if (!o.ok || (tile.want && !tile.want(o)) || !sameWay(o, tile, cur)) continue; const k = sizeLabel(o.e), was = m.get(k), sc = (o.port === cur.port ? 0 : 2) + (o.mirror === cur.mirror ? 0 : 1); if (!was || sc < was.sc) m.set(k, { o, sc, on: o.e === cur.e }); }
+  const m = new Map(); for (const o of L.optionsFor(uid, tile.kin || tile.of)) { if (!o.ok || (tile.want && !tile.want(o)) || !sameWay(o, tile, cur)) continue; const k = sizeLabel(o.e), was = m.get(k), sc = (o.port === cur.port ? 0 : 2) + (o.mirror === cur.mirror ? 0 : 1); if (!was || sc < was.sc) m.set(k, { o, sc, on: o.e === cur.e }); }
   const ord = ['54', '72', '108', '144', '216', 'S', 'M', 'L', '45°', 'Brio', 'Brio small'];
   return [...m].map(([k, v]) => ({ k, ...v })).sort((a, b) => (ord.indexOf(a.k) + 99 * (ord.indexOf(a.k) < 0)) - (ord.indexOf(b.k) + 99 * (ord.indexOf(b.k) < 0)));
 }
@@ -263,8 +264,8 @@ const strip = rail => {
   const at = spot(), s = rail ? 'rail' : 'road';
   return `<div class="strip">` + TILES.filter(t => (!t.only || t.only === s) && !(swapping && t.section)).map(t => {
     let no = false; if (!swapping && at && t.of) no = !L.options(sys, at, t.of).some(c => c.ok && (!t.want || t.want(c))); if (!swapping && at && t.section) no = L.sloped(at) || L.level(at) > 6;
-    return `<button class="tile${no ? ' no' : ''}" data-tile="${t.id}">${shape(t.id, rail)}${t.label}</button>`;
-  }).join('') + (swapping ? '' : `<button class="tile" data-tile="all">${ico('grid', 1.8)}All pieces</button>`) + '</div>';
+    return `<button class="tile${no ? ' no' : ''}${t.wide ? ' wide' : ''}" data-tile="${t.id}">${shape(t.id, rail)}${t.label}</button>`;
+  }).join('') + (swapping ? '' : `<button class="tile more" data-tile="all">${ico('grid', 1.8)}More</button>`) + '</div>';
 };
 let stripX = 0;
 function drawDock() {
@@ -273,14 +274,14 @@ function drawDock() {
   if (mode === 'piece' && sel && L.get(sel)) {
     const pc = L.get(sel), e = L.e(pc), rail = sysOf(L.holder(pc).kind) === 'rail';
     h = `<div class="hd"><div class="nm"><b>${swapping ? 'Swap it for' : esc(e.name)}</b><span>${swapping ? esc(e.name) : esc((pc.mirror && !/straight/i.test(e.name) && e.mirror ? 'Flipped. ' : '') + (e.note || `${e.grams} g`))}</span></div><button class="ib soft" data-do="${swapping ? 'unswap' : 'close'}" aria-label="Done">${ico('x')}</button></div>`;
-    h += swapping ? strip(rail) : (sizes(sel).length > 1 ? `<div class="row">${segHTML(sel)}</div>` : '') + `<div class="acts"><button class="act" data-do="swap">${ico('swap')}Swap</button><button class="act" data-do="flip"${e.sym ? ' disabled' : ''}>${ico('flip')}Flip</button><button class="act" data-do="turn">${ico('turn')}Turn</button><button class="act danger" data-do="rm">${ico('bin')}Remove</button></div>
+    h += swapping ? strip(rail) : (sizes(sel).length > 1 ? `<div class="row">${segHTML(sel)}</div>` : '') + (e.moves ? `<div class="row"><button class="tool wide" data-do="lift">${ico(view.isUp(sel) ? 'lower' : 'lift')}${view.isUp(sel) ? 'Lower the bridge' : 'Raise the bridge'}</button></div>` : '') + `<div class="acts"><button class="act" data-do="swap">${ico('swap')}Swap</button><button class="act" data-do="flip"${e.sym ? ' disabled' : ''}>${ico('flip')}Flip</button><button class="act" data-do="turn">${ico('turn')}Turn</button><button class="act danger" data-do="rm">${ico('bin')}Remove</button></div>
       <div class="two" style="padding:0 12px"><button data-do="from" style="background:var(--bg);justify-content:center">Build from here</button><button data-do="about" style="background:var(--bg);justify-content:center">Print file</button></div>`;
   } else {
     const at = spot(), lp = last && L.get(last), le = lp && L.e(lp), both = `<div class="sys"><button data-sys="road" aria-pressed="${sys === 'road'}">Road</button><button class="rl" data-sys="rail" aria-pressed="${sys === 'rail'}">Rail</button></div>`;
-    const where = !at ? `New ${sys === 'rail' ? 'train track' : 'road'}, beside the rest` : L.sloped(at) ? 'On a slope' : L.level(at) > 6 ? `${Math.round(L.level(at))} mm up` : 'On the floor';
-    const mine = lp && active && active.uid === last;
+    const where = lp && !active ? (L.graph().open.length ? 'Tap an open end to go on' : 'All joined up') : !at ? `New ${sys === 'rail' ? 'train track' : 'road'}, beside the rest` : L.sloped(at) ? 'On a slope' : L.level(at) > 6 ? `${Math.round(L.level(at))} mm up` : 'On the floor';
+    const mine = lp && (!active || active.uid === last);
     h = `<div class="hd"><div class="nm"><b>${mine ? esc(le.name) : at ? `Add to the ${sys === 'rail' ? 'train track' : 'road'}` : 'Add'}</b><span>${active && active.insert ? 'Going in after this piece' : where}</span></div>${both}</div>`;
-    if (mine && !active.insert) h += `<div class="row${sizes(last).length > 1 ? '' : ' end'}">${segHTML(last)}${le.sym ? '' : `<button class="tool" data-do="flipl">${ico('flip')}Flip</button>`}<button class="tool sq danger" data-do="rml" aria-label="Remove ${esc(le.name)}">${ico('bin')}</button></div>`;
+    if (mine && !active?.insert) h += `<div class="row${sizes(last).length > 1 ? '' : ' solo'}">${segHTML(last)}${le.sym ? '' : `<button class="tool" data-do="flipl">${ico('flip')}Flip</button>`}<button class="tool sq danger" data-do="rml" aria-label="Remove ${esc(le.name)}">${ico('bin')}</button></div>`;
     h += strip(sys === 'rail');
     if (fin) h += `<button id="finish">${fin.loop ? 'Finish the loop' : 'Join them up'}: ${plural(fin.s.length, 'piece')}</button>`;
   }
@@ -293,7 +294,7 @@ $('#dock').addEventListener('click', e => {
   if (d.tile) return d.tile === 'all' ? drawPieces() : tap(d.tile);
   if (d.size) return resize(mode === 'piece' ? sel : last, d.size);
   if (d.sys) { sys = d.sys; const p = active && L.port(active.uid, active.port); if (!p || sysOf(p.kind) !== sys) active = pickEnd(sys); refresh([]); if (active) view.follow(endPos(active)); return; }
-  ({ flipl: () => flip(last), rml: () => remove(last), close: () => select(null), swap: () => { swapping = true; stripX = 0; drawDock(); }, unswap: () => { swapping = false; drawDock(); }, flip: () => flip(sel), turn: () => turn(sel), rm: () => remove(sel), from: () => buildFrom(sel), about: () => drawPiece(L.e(L.get(sel)), true, L.get(sel).mirror),
+  ({ lift: () => { const up = !view.isUp(sel); view.lift(sel, up); buzz(12); drawDock(); }, flipl: () => flip(last), rml: () => remove(last), close: () => select(null), swap: () => { swapping = true; stripX = 0; drawDock(); }, unswap: () => { swapping = false; drawDock(); }, flip: () => flip(sel), turn: () => turn(sel), rm: () => remove(sel), from: () => buildFrom(sel), about: () => drawPiece(L.e(L.get(sel)), true, L.get(sel).mirror),
     pause: () => { view.run.paused = !view.run.paused; drawRun(); }, fast: () => { view.run.speed = view.run.speed === 1 ? 2 : view.run.speed === 2 ? .5 : 1; drawRun(); }, ride: () => ride(), stop: () => stopRun(true) })[d.do]?.();
 });
 
@@ -327,23 +328,23 @@ function sheet(id, title, html, half, wire, back) {
 function closeSheet() { $('#sheets').innerHTML = ''; document.body.classList.remove('busy'); }
 const dots = e => `<span class="dots">${e.colours.map(c => `<i style="background:${DOT[c]}"></i>`).join('')}</span>`;
 
-const FAMS = [['Straight', 'straight', ['straight']], ['Curve', 'left', ['curve']], ['Climb', 'up', ['climb']], ['Bridge', 'bridge', ['bridge', 'lift']], ['Tunnel', 'tunnel', ['tunnel', 'tunnel climb']], ['Cliff', 'cliff', ['cliff']], ['S-bend', 'sbend', ['sbend']], ['Fork', 'fork', ['fork']], ['Merge', 'merge', ['merge']], ['Crossing', 'crossing', ['crossing']], ['Station', 'station', ['station']], ['Adapter', 'adapter', ['adapter']], ['End stop', 'stop', ['end']], ['Start tower', 'start', ['start']]];
+const FAMS = [['Straight', 'straight', ['straight']], ['Curve', 'left', ['curve']], ['Climb', 'up', ['climb']], ['Station', 'station', ['station']], ['Bridge', 'bridge', ['bridge']], ['Lift bridge', 'lift', ['lift']], ['Tunnel', 'tunnel', ['tunnel', 'tunnel climb']], ['Cliff', 'cliff', ['cliff']], ['S-bend', 'sbend', ['sbend']], ['Fork', 'fork', ['fork']], ['Merge', 'merge', ['merge']], ['Crossing', 'crossing', ['crossing']], ['Adapter', 'adapter', ['adapter']], ['End stop', 'stop', ['end']], ['Start tower', 'start', ['start']]];
 let pcSys = null, pcQ = '';
 function drawPieces() {
   pcSys = pcSys || sys;
-  sheet('pieces', 'Every piece', `<label class="find">${ico('find')}<input type="search" placeholder="Search" aria-label="Search pieces" value="${esc(pcQ)}"></label><div class="tabs">${[['road', 'Road'], ['rail', 'Rail'], ['both', 'Both']].map(([k, l]) => `<button data-s="${k}" aria-pressed="${pcSys === k}">${l}</button>`).join('')}</div><div id="fams" style="display:flex;flex-direction:column;gap:9px"></div>`, false, b => {
+  sheet('pieces', 'Every piece', `<label class="find">${ico('find')}<input type="search" placeholder="Search" aria-label="Search pieces" value="${esc(pcQ)}"></label><div class="tabs">${[['road', 'Road'], ['rail', 'Rail']].map(([k, l]) => `<button data-s="${k}" aria-pressed="${pcSys === k}">${l}</button>`).join('')}</div><div id="fams" style="display:flex;flex-direction:column;gap:9px"></div>`, false, b => {
     const inp = b.querySelector('input'); inp.oninput = () => { pcQ = inp.value; list(); };
     b.querySelectorAll('[data-s]').forEach(x => x.onclick = () => { pcSys = x.dataset.s; b.querySelectorAll('[data-s]').forEach(y => y.setAttribute('aria-pressed', y === x)); list(); });
     const list = () => {
-      const q = pcQ.trim().toLowerCase(), hit = e => !e.hidden && (q ? `${e.name} ${e.note} ${e.type} ${e.size} ${e.sys}`.toLowerCase().includes(q) : e.sys === pcSys);
-      const html = FAMS.map(([n, ic, ty]) => { const P = CAT.pieces.filter(e => ty.includes(e.type) && hit(e)); if (!P.length) return ''; const g = q ? [...new Set(P.map(e => e.sys))] : [pcSys];
+      const q = pcQ.trim().toLowerCase(), hit = e => !e.hidden && (q ? `${e.name} ${e.note} ${e.type} ${e.size} ${e.sys}`.toLowerCase().includes(q) : e.sys === pcSys || e.sys === 'both');
+      const html = FAMS.map(([n, ic, ty]) => { const P = CAT.pieces.filter(e => ty.includes(e.type) && hit(e)); if (!P.length) return ''; const g = q ? [...new Set(P.map(e => e.sys))] : [pcSys, 'both'];
         return g.map(s => { const ps = P.filter(e => e.sys === s); return ps.length ? `<div class="fam"><div class="sw">${shape(s === 'both' && ic === 'crossing' ? 'level' : ic, s === 'rail', 40)}</div><div class="r"><b>${n}${q && s !== 'both' ? `, ${s}` : ''}</b><div class="sz">${ps.map(e => `<button data-id="${e.id}">${esc(shortName(e))}</button>`).join('')}</div></div></div>` : ''; }).join(''); }).join('');
       b.querySelector('#fams').innerHTML = html || '<p class="note">Nothing by that name. Try “bridge” or “curve”.</p>'; b.querySelectorAll('[data-id]').forEach(x => x.onclick = () => drawPiece(CAT.byId.get(x.dataset.id)));
     }; list();
   });
 }
 function shortName(e) {
-  const s = sizeLabel(e), up = /^Raised/.test(e.name); if (e.type === 'climb' || e.type === 'tunnel climb') return `${s}, ${/up$|up,/.test(e.name) ? 'up' : /down/.test(e.name) ? 'down' : /low/.test(e.name) ? 'low half' : 'high half'}`; return up ? `${s} raised` : s;
+  if (e.type === 'station') return e.name; const s = sizeLabel(e), up = /^Raised/.test(e.name); if (e.type === 'climb' || e.type === 'tunnel climb') return `${s}, ${/up$|up,/.test(e.name) ? 'up' : /down/.test(e.name) ? 'down' : /low/.test(e.name) ? 'low half' : 'high half'}`; return up ? `${s} raised` : s;
 }
 function drawPiece(e, placed, mirrored) {
   const f = e.files || {}, at = !placed && spot(), dl = mirrored && f['3mf_mirror'];
@@ -469,6 +470,7 @@ function routes() {
 }
 let runs = [];
 function startRun() {
+  view.allDown();
   hush(); closeSheet(); runs = routes(); if (!runs.length) return toast('Add a few more pieces first');
   sel = null; mode = 'run'; view.ghosts(null); view.mark(null, null); drawTop(); drawMarks();
   view.startRun(runs, (what, v) => { v.note = what === 'lap' ? 'round' : 'end'; if (mode === 'run') drawRun(); }); view.run.rideN = 0; drawRun(); view.fit(600);
@@ -476,7 +478,9 @@ function startRun() {
 function drawRun() {
   const R = view.run; if (!R) return; const say = v => { const n = v.rail ? 'Train' : 'Car'; return v.loop ? `${n}: ${v.laps ? plural(v.laps, 'lap') : 'off it goes'}` : v.note === 'end' ? `${n}: end of the line, coming back` : `${n}: this track isn't a loop yet`; };
   const blocked = issues.filter(i => i.type === 'low' || i.type === 'hit').length;
-  $('#dock').innerHTML = `<div class="hd"><div class="nm"><b>${R.v.map(say).join('. ')}</b><span>${blocked ? `${plural(blocked, 'spot')} would stop them for real: see what to fix` : R.v.map(v => `${(v.len / 1000).toFixed(1)} m${v.loop ? ' a lap' : ''}`).join(', ')}</span></div></div><div class="acts"><button class="act" data-do="pause">${ico(R.paused ? 'play' : 'pause')}${R.paused ? 'Go' : 'Pause'}</button><button class="act" data-do="fast">${ico('fast')}${R.speed === 1 ? 'Normal' : R.speed === 2 ? 'Fast' : 'Slow'}</button><button class="act" data-do="ride">${ico('seat')}${R.ride ? (R.v.length > 1 && R.rideN === 0 ? 'Ride train' : 'Look on') : 'Ride along'}</button><button class="act" data-do="stop">${ico('x')}Stop</button></div>`; sizeDock();
+  const hd = `<div class="hd"><div class="nm"><b>${R.v.map(say).join('. ')}</b><span>${blocked ? `${plural(blocked, 'spot')} would stop them for real: see what to fix` : R.v.map(v => `${(v.len / 1000).toFixed(1)} m${v.loop ? ' a lap' : ''}`).join(', ')}</span></div></div>`, acts = `<div class="acts"><button class="act" data-do="pause">${ico(R.paused ? 'play' : 'pause')}${R.paused ? 'Go' : 'Pause'}</button><button class="act" data-do="fast">${ico('fast')}${R.speed === 1 ? 'Normal' : R.speed === 2 ? 'Fast' : 'Slow'}</button><button class="act" data-do="ride">${ico('seat')}${R.ride ? (R.v.length > 1 && R.rideN === 0 ? 'Ride train' : 'Look on') : 'Ride along'}</button><button class="act" data-do="stop">${ico('x')}Stop</button></div>`, d = $('#dock');
+  if (d.dataset.acts === acts && d.querySelector('.run')) d.querySelector('.run').innerHTML = hd; else { d.innerHTML = `<div class="run">${hd}</div>${acts}`; d.dataset.acts = acts; }      // the buttons stay put while the words change
+  sizeDock();
 }
 function ride() { const R = view.run; if (!R.ride) { R.ride = true; R.rideN = 0; view.controls.enabled = false; } else if (R.rideN + 1 < R.v.length) R.rideN++; else { R.ride = false; view.controls.enabled = true; view.fit(600); } drawRun(); }
 function stopRun(fit) { if (!view || mode !== 'run') return; view.controls.enabled = true; view.stopRun(); mode = 'build'; refresh([]); if (fit) view.fit(500, !view.run); }
@@ -484,8 +488,8 @@ function stopRun(fit) { if (!view || mode !== 'run') return; view.controls.enabl
 // ------------------------------------------------------------------ start screen
 function drawStart() {
   const s = $('#start'), p = (id, i, t, d, rail) => `<button class="pickb" data-start="${id}"><div class="sw">${shape(i, rail, 46)}</div><div><b>${t}</b><span>${d}</span></div></button>`;
-  s.innerHTML = `<div class="in"><h1>Start with</h1>${p('station', 'station', 'A station', 'Road and rail through one hall')}${p('road', 'straight', 'Road', 'For Hot Wheels')}${p('rail', 'straight', 'Rail', 'For Brio and Thomas', true)}${p('loops', 'loops', 'A road loop and a rail loop', 'They cross on the level. Change them how you like')}<h2>Or open one</h2><div class="exs">${CAT.examples.map(x => `<button data-ex="${x.id}"><img src="${x.thumb || ''}" alt="">${esc(x.name)}</button>`).join('')}</div></div>`;
-  s.querySelectorAll('[data-start]').forEach(b => b.onclick = () => { const k = b.dataset.start; if (k === 'loops') return openExample(CAT.examples.find(x => x.id === 'crossroads')); sys = k === 'rail' ? 'rail' : 'road'; active = null; D = { id: null, name: 'My layout', source: null }; opened = '[]'; tap(k === 'station' ? 'station' : 'straight'); });
+  s.innerHTML = `<div class="in"><h1>Start with</h1>${p('station', 'station', 'Junction Hall', 'Road and rail through one hall')}${p('central', 'central', 'Central Station', 'Clock tower, road and rail under canopies')}${p('road', 'straight', 'Road', 'For Hot Wheels')}${p('rail', 'straight', 'Rail', 'For Brio and Thomas', true)}${p('loops', 'loops', 'A road loop and a rail loop', 'They cross on the level. Change them how you like')}<h2>Or open one</h2><div class="exs">${CAT.examples.map(x => `<button data-ex="${x.id}"><img src="${x.thumb || ''}" alt="">${esc(x.name)}</button>`).join('')}</div></div>`;
+  s.querySelectorAll('[data-start]').forEach(b => b.onclick = () => { const k = b.dataset.start; if (k === 'loops') return openExample(CAT.examples.find(x => x.id === 'crossroads')); sys = k === 'rail' ? 'rail' : 'road'; active = null; D = { id: null, name: 'My layout', source: null }; opened = '[]'; tap(k === 'station' || k === 'central' ? k : 'straight'); });
   s.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => openExample(CAT.examples.find(x => x.id === b.dataset.ex)));
 }
 
@@ -498,13 +502,11 @@ async function checkVersion() {
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(); else if (D.id) save(true); }); addEventListener('pageshow', checkVersion);
 
 // ------------------------------------------------------------------ go
-for (const [id, i] of [['b-menu', 'menu'], ['b-undo', 'undo'], ['b-redo', 'redo'], ['b-fit', 'fit'], ['b-run', 'play']]) $('#' + id).innerHTML = ico(i);
+for (const [id, i] of [['b-menu', 'menu'], ['b-undo', 'undo'], ['b-redo', 'redo'], ['b-fit', 'fit'], ['b-spin', 'spin'], ['b-run', 'play']]) $('#' + id).innerHTML = ico(i);
 $('#b-menu').onclick = drawDesigns; $('#title').onclick = rename; $('#b-undo').onclick = doUndo; $('#b-redo').onclick = doRedo; $('#chip').onclick = drawIssues;
 $('#b-fit').onclick = () => view.fit(); $('#b-run').onclick = startRun; $('#b-plan').onclick = () => { const on = !view.planMode; view.plan(on); $('#b-plan').setAttribute('aria-pressed', on); $('#b-plan').textContent = on ? '3D' : 'Plan'; };
-{ let d = null; const c = $('#c'), n = new Set();
-  c.addEventListener('pointerdown', e => { n.add(e.pointerId); d = n.size === 1 ? { x: e.clientX, y: e.clientY, t: performance.now() } : null; });
-  c.addEventListener('pointercancel', e => { n.delete(e.pointerId); d = null; });
-  c.addEventListener('pointerup', e => { n.delete(e.pointerId); if (!d || mode === 'run') { d = null; return; } const far = Math.hypot(e.clientX - d.x, e.clientY - d.y), dt = performance.now() - d.t; d = null; if (far > 9 || dt > 550) return; const u = view.pick(e.clientX, e.clientY); if (u && swapping && u === sel) return; if (u || sel) select(u === sel ? null : u); }); }
+function tapped(x, y) { if (mode === 'run') return; const u = view.pick(x, y); if (u && swapping && u === sel) return; if (u || sel) select(u === sel ? null : u); }
+$('#b-spin').onclick = () => { view.controls.turn(90); }; pinPage();
 addEventListener('keydown', e => {
   if (e.target.matches('input')) return; const z = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'; if (z) { e.preventDefault(); return e.shiftKey ? doRedo() : doUndo(); }
   if (e.key === 'Escape') { if ($('#sheets').firstElementChild) closeSheet(); else if (mode === 'run') stopRun(true); else select(null); }
@@ -516,7 +518,7 @@ addEventListener('resize', () => { sizeDock(); });
   const insets = () => ({ top: 60, bottom: $('#dock').hidden ? 0 : $('#dock').offsetHeight + (fin ? 58 : 0) });
   try {
     CAT = new Catalogue(await (await fetch('catalog/catalog.json?t=' + Date.now())).json());
-    L = new Layout(CAT); view = new View($('#c'), insets); view.onFrame = () => marks.length && placeMarks();
+    L = new Layout(CAT); view = new View($('#c'), insets); view.onFrame = () => marks.length && placeMarks(); view.onTap = tapped;
     if (!view.renderer) toast("3D isn't available in this browser");
     const h = location.hash.match(/#d=([\w-]+)/), cur = store.get(LS.current, null), all = store.get(LS.designs, []); let ok = false;
     if (h) try { open(await fromLink(h[1]), 'Opened from a link'); own(); save(true); drawTop(); history.replaceState(null, '', location.pathname); ok = true; } catch (e) { toast("That link didn't open"); }
@@ -530,6 +532,7 @@ addEventListener('resize', () => { sizeDock(); });
     fetch('catalog/' + CAT.json.shapes).then(r => r.json()).then(j => { CAT.setShapes(j); L.touch(); refresh([]); });
   } catch (e) { console.error(e); toast("Couldn't load. Check your connection and try again."); }
   finally { $('#loader').classList.add('done'); }
+  if (matchMedia('(pointer: coarse)').matches && L?.pieces.length && !$('#toast').classList.contains('on') && !store.get('tracklab.hands.v1', 0)) { store.set('tracklab.hands.v1', 1); toast('One finger slides. Two zoom, twist and tilt.', null, 6000); }
 })();
 // for automated checks
 window.__tl = { THREE, get L() { return L; }, get D() { return D; }, get active() { return active; }, get last() { return last; }, get sel() { return sel; }, get mode() { return mode; }, get issues() { return issues; }, get fin() { return fin; }, get sys() { return sys; }, get view() { return view; }, get CAT() { return CAT; }, toYAML, open, openExample, tap, finishLoop, select, fromLink, routes };

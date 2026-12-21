@@ -1,9 +1,9 @@
 // The 3D view: pieces, camera, picking, ghosts and the test run. Draws only when something changes, so an idle
 // phone stays cool.
 import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { Nav } from '#nav';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const FIL = { blue: '#1E5AC8', black: '#2b2e34', green: '#1C7846', white: '#e9e9e4' };
@@ -29,14 +29,14 @@ export class View {
     this.floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: 0.18 })); this.floor.rotation.x = -Math.PI / 2; this.floor.receiveShadow = true;
     this.grid = new THREE.GridHelper(1, 1, 0xc4cad3, 0xd5dae1); this.scene.add(this.floor);
     this.camera = new THREE.PerspectiveCamera(36, 1, 4, 60000); this.camera.position.set(600, 700, 900);
-    const c = this.controls = new OrbitControls(this.camera, canvas);
-    c.enableDamping = true; c.dampingFactor = 0.12; c.maxPolarAngle = Math.PI * 0.49; c.minDistance = 120; c.maxDistance = 9000; c.zoomToCursor = true;
-    c.addEventListener('change', () => { this.dirty = true; }); c.addEventListener('start', () => { this.stopCam(); });
-    this.touch(); this.gltf = new GLTFLoader(); this.mats = {};
+    this.controls = new Nav(this.camera, canvas.parentElement, {
+      change: () => { this.dirty = true; }, start: () => this.stopCam(), tap: (x, y) => this.onTap && this.onTap(x, y), rect: () => this.rect(),
+      floor: () => this.layout && this.layout.pieces.length ? this.layout.floor() : 0, box: () => this.worldBox(),
+    });
+    this.gltf = new GLTFLoader(); this.mats = {};
     addEventListener('resize', () => this.resize()); this.resize();
     const loop = now => { requestAnimationFrame(loop); this.frame(now); }; requestAnimationFrame(loop);
   }
-  touch() { this.controls.touches = { ONE: this.planMode ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN }; this.controls.mouseButtons = { LEFT: this.planMode ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN }; }
   resize() { const w = innerWidth, h = innerHeight; if (this.renderer) this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.dirty = true; }
   tween(dur, step, done, tag) { if (calm.matches) dur = 1; const t = { t0: performance.now(), dur, step, done, tag }; this.tweens.add(t); return t; }
   stopCam() { for (const t of this.tweens) if (t.tag === 'cam') this.tweens.delete(t); }
@@ -60,7 +60,7 @@ export class View {
         o.updateWorldMatrix(true, false); const g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld); g.deleteAttribute('color');
         // rock, trees and water print as flat facets and are shown as flat facets; round shapes are smoothed across
         // the tiny steps of their mesh only. Nothing else is changed: this is the print file's own surface.
-        const m = new THREE.Mesh(toCreasedNormals(g, THREE.MathUtils.degToRad((e.faceted || []).includes(col) ? 0.5 : 14)), this.mat(col)); m.name = col; grp.add(m);
+        const m = new THREE.Mesh(toCreasedNormals(g, THREE.MathUtils.degToRad((e.faceted || []).includes(col) ? 0.5 : 14)), this.mat(col)); m.name = col; m.userData.mv = !!(e.moves && e.moves.parts.includes(col)); grp.add(m);
       });
       return grp;
     }));
@@ -100,8 +100,22 @@ export class View {
     }
     this.dirty = true;
   }
+  // a lift bridge: turn its one moving part about its axle, `deg` up
+  pose(o, mv, deg) {
+    const [x, y, z] = mv.pivot, T = new THREE.Matrix4().makeTranslation(x, y, z).multiply(new THREE.Matrix4().makeRotationY(-THREE.MathUtils.degToRad(deg))).multiply(new THREE.Matrix4().makeTranslation(-x, -y, -z));
+    o.userData.lift = deg; o.traverse(m => { if (m.isMesh && m.userData.mv) { m.matrixAutoUpdate = false; m.matrix.copy(T); m.matrixWorldNeedsUpdate = true; } }); this.shadows();
+  }
+  isUp(uid) { const o = this.objs.get(uid); return !!o && (o.userData.goal || 0) > 0; }
+  lift(uid, up, dur = 900) {
+    const o = this.objs.get(uid), mv = o && this.layout.e(this.layout.get(uid)).moves; if (!mv) return;
+    const from = o.userData.lift || 0, to = o.userData.goal = up ? mv.open : 0; if (from === to) return;
+    for (const t of this.tweens) if (t.tag === 'lift' + uid) this.tweens.delete(t);
+    this.tween(dur, k => this.pose(o, mv, from + (to - from) * k), null, 'lift' + uid);
+  }
+  allDown() { for (const u of this.objs.keys()) if (this.isUp(u)) this.lift(u, false, 500); }
   shadows() { if (this.renderer) this.renderer.shadowMap.needsUpdate = true; this.dirty = true; }
   box() { const L = this.layout, b = L && L.pieces.length ? L.box() : new THREE.Box3(new THREE.Vector3(-150, -150, 0), new THREE.Vector3(150, 150, 60)); return b; }
+  worldBox() { if (this.wbL !== this.layout || this.wbN !== this.syncN) { this.wbL = this.layout; this.wbN = this.syncN; this.wb = new THREE.Box3().setFromPoints(this.corners(this.box())); } return this.wb; }
   toWorld(v) { return this.world.localToWorld(v.clone()); }
   corners(b) { const out = []; for (let i = 0; i < 8; i++) out.push(this.toWorld(new THREE.Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z))); return out; }
   lights() {
@@ -125,7 +139,7 @@ export class View {
   screen(v) { const p = this.toWorld(v).project(this.camera); return { x: (p.x + 1) / 2 * innerWidth, y: (1 - p.y) / 2 * innerHeight, off: p.z > 1 }; }
   rect() { const i = this.insets(); return { l: 40, r: innerWidth - 40, t: i.top + 44, b: innerHeight - i.bottom - 40 }; }
   move(pos, tgt, dur = 450) {
-    const p0 = this.camera.position.clone(), t0 = this.controls.target.clone(); this.stopCam();
+    const p0 = this.camera.position.clone(), t0 = this.controls.target.clone(); this.stopCam(); this.controls.halt();
     if (!dur) { this.camera.position.copy(pos); this.controls.target.copy(tgt); this.dirty = true; return; }
     this.tween(dur, k => { this.camera.position.lerpVectors(p0, pos, k); this.controls.target.lerpVectors(t0, tgt, k); }, null, 'cam');
   }
@@ -157,7 +171,7 @@ export class View {
   }
   look(box) { const b = box.clone().expandByScalar(70); this.fit(550, true, b); }
   plan(on) {
-    this.planMode = on; this.controls.enableRotate = !on; this.controls.minPolarAngle = 0; this.controls.maxPolarAngle = on ? 0.002 : Math.PI * 0.49; this.touch(); this.fit(on ? 0 : 500);
+    this.planMode = this.controls.flat = on; this.fit(on ? 0 : 500);
   }
   pick(x, y) {
     const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2), this.camera);

@@ -226,6 +226,24 @@ export class Layout {
     this.pieces = this.pieces.filter(p => p.uid !== uid); this.touch();
     return { from: hold ? { uid: hold.other.uid, port: hold.other.name } : null, far: far.map(n => ({ uid: n.other.uid, port: n.other.name })) };
   }
+  // a piece with two lines (a station) put into a gap: if its other line's loose ends are a hand's width off, that
+  // loop slides over to meet it, as it would on the floor. Not if that puts anything in the way.
+  snug(uid, reach = 130) {
+    const flat = p => Math.abs(p.dir.z) < 0.01, bad = () => this.issues(null).filter(i => i.type !== 'high').length; let moved = 0;
+    for (let k = 0; k < 3; k++) {
+      const G = this.graph(), mine = this.reach(uid, null), my = G.open.filter(p => p.uid === uid && flat(p)); let best = null;
+      for (const q of my) for (const p of G.open) {
+        if (mine.has(p.uid) || p.kind !== q.kind || !fits(p, q) || !flat(p) || p.dir.dot(q.dir) > -0.9999) continue;
+        const d = q.pos.clone().sub(p.pos); if (Math.abs(d.z) > 1 || d.length() > reach) continue;
+        const set = this.reach(p.uid, null), n = my.filter(a => G.open.some(b => set.has(b.uid) && b.kind === a.kind && b.dir.dot(a.dir) < -0.9999 && b.pos.clone().add(d).distanceTo(a.pos) < PLAY)).length;
+        if (!best || n > best.n || (n === best.n && d.length() < best.d.length())) best = { d, set, n };
+      }
+      if (!best) break; const was = [...best.set].map(u => [this.get(u), JSON.stringify(this.get(u).matrix)]), b0 = bad();
+      for (const [o] of was) { o.matrix = o.matrix.map(r => [...r]); ['x', 'y', 'z'].forEach((c, i) => { o.matrix[i][3] = Math.round((o.matrix[i][3] + best.d[c]) * 1e5) / 1e5; }); }
+      this.touch(); if (bad() > b0) { for (const [o, m] of was) o.matrix = JSON.parse(m); this.touch(); break; } moved += best.set.size;
+    }
+    return moved;
+  }
   pull(a, b) {                                  // bring b's side over so that it joins a
     const A = this.port(a.uid, a.port), B = this.port(b.uid, b.port);
     if (!A || !B || !fits(A, B)) return false;
@@ -395,8 +413,11 @@ export const TILES = [
   { id: 'right', label: 'Right', of: is('curve'), want: o => o.turn < 0 },
   { id: 'up', label: 'Up', of: is('climb'), want: o => o.rise > 1 },
   { id: 'down', label: 'Down', of: is('climb'), want: o => o.rise < -1 },
-  { id: 'bridge', label: 'Bridge', of: is('bridge', 'lift') },
+  { id: 'bridge', label: 'Bridge', of: is('bridge') },
+  { id: 'lift', label: 'Lift bridge', of: is('lift') },
   { id: 'over', label: 'Over', section: { road: ['up', 'up', 'bridge', 'down', 'down'], rail: ['up', 'bridge', 'down'] } },
+  { id: 'station', label: 'Junction Hall', of: e => e.type === 'station' && e.size === 'Junction', kin: is('station'), wide: true },
+  { id: 'central', label: 'Central Station', of: e => e.type === 'station' && e.size === 'Central', kin: is('station'), wide: true },
   { id: 'tunnel', label: 'Tunnel', of: is('tunnel', 'tunnel climb') },
   { id: 'cliff', label: 'Cliff', of: is('cliff') },
   { id: 'sbend', label: 'S-bend', of: is('sbend') },
@@ -404,7 +425,6 @@ export const TILES = [
   { id: 'merge', label: 'Merge', of: e => e.type === 'merge' || (e.type === 'fork' && e.sys === 'road'), want: o => o.port !== 'in' },
   { id: 'crossing', label: 'Crossing', of: e => e.type === 'crossing' && e.sys !== 'both' },
   { id: 'level', label: 'Level', of: e => e.type === 'crossing' && e.sys === 'both' },
-  { id: 'station', label: 'Station', of: is('station') },
   { id: 'stop', label: 'End stop', of: is('end') },
   { id: 'start', label: 'Start tower', of: is('start'), only: 'road' },
   { id: 'adapter', label: 'Adapter', of: is('adapter'), only: 'rail' },
