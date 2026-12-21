@@ -76,7 +76,8 @@
    "slot": 2,
    "personal": false,
    "pieces": {
-    "viaduct_r120_90r_-44": 2,
+    "viaduct_r120_90r_-44_g-0.257to0": 1,
+    "viaduct_r120_90r_-44_g0to-0.257": 1,
     "curve_r120_90r": 2,
     "straight_253.1": 1
    },
@@ -91,7 +92,8 @@
    "personal": true,
    "pieces": {
     "straight_253.1": 3,
-    "viaduct_193_+44": 2,
+    "viaduct_193_+44_g0to0.342": 1,
+    "viaduct_193_+44_g0.342to0": 1,
     "koaxke_bridge_track": 1,
     "straight_173.3": 1
    },
@@ -141,48 +143,6 @@
    "stl": "parts/straight_253.1.stl"
   },
   {
-   "type": "viaduct_193_+44",
-   "name": "Climb viaduct",
-   "count": 2,
-   "instances": [
-    "p24",
-    "p25"
-   ],
-   "plates": [
-    6
-   ],
-   "filament": "black",
-   "size_mm": [
-    210,
-    40,
-    58
-   ],
-   "grams_each": 52,
-   "personal": false,
-   "stl": "parts/viaduct_193_+44.stl"
-  },
-  {
-   "type": "viaduct_r120_90r_-44",
-   "name": "Spiral viaduct",
-   "count": 2,
-   "instances": [
-    "p27",
-    "p28"
-   ],
-   "plates": [
-    5
-   ],
-   "filament": "black",
-   "size_mm": [
-    177,
-    174,
-    103
-   ],
-   "grams_each": 140,
-   "personal": false,
-   "stl": "parts/viaduct_r120_90r_-44.stl"
-  },
-  {
    "type": "curve_r120_90r",
    "name": "Road curve r120",
    "count": 2,
@@ -202,6 +162,86 @@
    "grams_each": 42,
    "personal": false,
    "stl": "parts/curve_r120_90r.stl"
+  },
+  {
+   "type": "viaduct_193_+44_g0to0.342",
+   "name": "Climb viaduct (low half)",
+   "count": 1,
+   "instances": [
+    "p24"
+   ],
+   "plates": [
+    6
+   ],
+   "filament": "black",
+   "size_mm": [
+    210,
+    40,
+    58
+   ],
+   "grams_each": 52,
+   "personal": false,
+   "stl": "parts/viaduct_193_+44_g0to0.342.stl"
+  },
+  {
+   "type": "viaduct_193_+44_g0.342to0",
+   "name": "Climb viaduct (high half)",
+   "count": 1,
+   "instances": [
+    "p25"
+   ],
+   "plates": [
+    6
+   ],
+   "filament": "black",
+   "size_mm": [
+    196,
+    40,
+    103
+   ],
+   "grams_each": 94,
+   "personal": false,
+   "stl": "parts/viaduct_193_+44_g0.342to0.stl"
+  },
+  {
+   "type": "viaduct_r120_90r_-44_g0to-0.257",
+   "name": "Spiral viaduct (high half)",
+   "count": 1,
+   "instances": [
+    "p27"
+   ],
+   "plates": [
+    5
+   ],
+   "filament": "black",
+   "size_mm": [
+    177,
+    174,
+    103
+   ],
+   "grams_each": 140,
+   "personal": false,
+   "stl": "parts/viaduct_r120_90r_-44_g0to-0.257.stl"
+  },
+  {
+   "type": "viaduct_r120_90r_-44_g-0.257to0",
+   "name": "Spiral viaduct (low half)",
+   "count": 1,
+   "instances": [
+    "p28"
+   ],
+   "plates": [
+    5
+   ],
+   "filament": "black",
+   "size_mm": [
+    187,
+    174,
+    59
+   ],
+   "grams_each": 67,
+   "personal": false,
+   "stl": "parts/viaduct_r120_90r_-44_g-0.257to0.stl"
   },
   {
    "type": "straight_173.3",
