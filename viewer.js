@@ -143,7 +143,7 @@ async function load(pid) {
     renderHeader(); renderParts(); renderPlates(); setSheet('half');
     $('#loader').classList.add('done'); return;
   }
-  const g = await loader.loadAsync(base + 'scene.glb');
+  const g = await loader.loadAsync(base + 'scene.glb' + (project.scene_v ? '?v=' + project.scene_v : ''));
   root = g.scene;
   const trimeshMade = /trimesh/i.test(g.parser.json.asset?.generator || '');
   meshes = [];
