@@ -1,0 +1,226 @@
+// The 3D view: pieces, camera, picking, ghosts and the test run. Draws only when something changes, so an idle
+// phone stays cool.
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const FIL = { blue: '#1E5AC8', black: '#2b2e34', green: '#1C7846', white: '#e9e9e4' };
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const ease = t => 1 - Math.pow(1 - t, 3);
+
+export class View {
+  constructor(canvas, insets) {
+    this.canvas = canvas; this.insets = insets; this.objs = new Map(); this.tpl = new Map(); this.tweens = new Set(); this.dirty = true; this.onFrame = null; this.planMode = false;
+    try { this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { this.renderer = null; }
+    const r = this.renderer;
+    this.scene = new THREE.Scene(); this.world = new THREE.Group(); this.world.rotation.x = -Math.PI / 2; this.scene.add(this.world);       // engine z-up -> y-up
+    this.group = new THREE.Group(); this.ghostGroup = new THREE.Group(); this.carGroup = new THREE.Group(); this.world.add(this.group, this.ghostGroup, this.carGroup);
+    this.world.updateMatrixWorld(true);
+    if (r) {
+      r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.toneMapping = THREE.NeutralToneMapping;
+      r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate = false;
+      this.scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture; this.scene.environmentIntensity = 0.5;
+    }
+    this.scene.add(new THREE.HemisphereLight(0xffffff, 0xb9b2a6, 0.75));
+    this.SM = r && r.capabilities.maxTextureSize >= 8192 ? 4096 : 2048;
+    const sun = this.sun = new THREE.DirectionalLight(0xfff6ea, 2.2); sun.castShadow = true; sun.shadow.mapSize.set(this.SM, this.SM); sun.shadow.bias = -0.0002; this.scene.add(sun, sun.target);
+    this.floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: 0.18 })); this.floor.rotation.x = -Math.PI / 2; this.floor.receiveShadow = true;
+    this.grid = new THREE.GridHelper(1, 1, 0xc4cad3, 0xd5dae1); this.scene.add(this.floor);
+    this.camera = new THREE.PerspectiveCamera(36, 1, 4, 60000); this.camera.position.set(600, 700, 900);
+    const c = this.controls = new OrbitControls(this.camera, canvas);
+    c.enableDamping = true; c.dampingFactor = 0.12; c.maxPolarAngle = Math.PI * 0.49; c.minDistance = 120; c.maxDistance = 9000; c.zoomToCursor = true;
+    c.addEventListener('change', () => { this.dirty = true; }); c.addEventListener('start', () => { this.stopCam(); });
+    this.touch(); this.gltf = new GLTFLoader(); this.mats = {};
+    addEventListener('resize', () => this.resize()); this.resize();
+    const loop = now => { requestAnimationFrame(loop); this.frame(now); }; requestAnimationFrame(loop);
+  }
+  touch() { this.controls.touches = { ONE: this.planMode ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN }; this.controls.mouseButtons = { LEFT: this.planMode ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN }; }
+  resize() { const w = innerWidth, h = innerHeight; if (this.renderer) this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.dirty = true; }
+  tween(dur, step, done, tag) { if (calm.matches) dur = 1; const t = { t0: performance.now(), dur, step, done, tag }; this.tweens.add(t); return t; }
+  stopCam() { for (const t of this.tweens) if (t.tag === 'cam') this.tweens.delete(t); }
+  frame(now) {
+    for (const t of [...this.tweens]) { const k = Math.min(1, Math.max(0, (now - t.t0) / t.dur)); t.step(ease(k)); if (k >= 1) { this.tweens.delete(t); t.done && t.done(); } this.dirty = true; }
+    if (this.run) { this.stepRun(now); this.dirty = true; }
+    this.controls.update();
+    if (!this.dirty) return; this.dirty = false;
+    this.onFrame && this.onFrame();
+    if (this.renderer) this.renderer.render(this.scene, this.camera);
+  }
+
+  // ---------------------------------------------------------------- pieces
+  mat(col) { return this.mats[col] ||= new THREE.MeshStandardMaterial({ color: FIL[col] || '#999', roughness: col === 'white' ? .75 : .55, metalness: 0 }); }
+  template(e) {
+    if (!this.tpl.has(e.id)) this.tpl.set(e.id, this.gltf.loadAsync('catalog/' + e.mesh).then(gl => {
+      const grp = new THREE.Group();
+      gl.scene.traverse(o => {
+        if (!o.isMesh) return;
+        const key = (o.name || '').split('_')[0], col = FIL[key] ? key : (e.colours[0] || 'white');
+        o.updateWorldMatrix(true, false); const g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld); g.deleteAttribute('color');
+        // rock, trees and water print as flat facets and are shown as flat facets; round shapes are smoothed across
+        // the tiny steps of their mesh only. Nothing else is changed: this is the print file's own surface.
+        const m = new THREE.Mesh(toCreasedNormals(g, THREE.MathUtils.degToRad((e.faceted || []).includes(col) ? 0.5 : 14)), this.mat(col)); m.name = col; grp.add(m);
+      });
+      return grp;
+    }));
+    return this.tpl.get(e.id);
+  }
+  async sync(layout, fresh = []) {
+    this.layout = layout; const n = this.syncN = (this.syncN || 0) + 1;
+    const keep = new Set(layout.pieces.map(p => p.uid));
+    for (const [u, o] of this.objs) if (!keep.has(u)) { this.group.remove(o); this.objs.delete(u); }
+    await Promise.all(layout.pieces.map(async pc => {
+      const e = layout.e(pc); let o = this.objs.get(pc.uid);
+      if (!o || o.userData.eid !== e.id) {
+        const tpl = await this.template(e); if (!layout.get(pc.uid) || this.layout !== layout) return;
+        const was = this.objs.get(pc.uid); if (was && was.userData.eid === layout.e(layout.get(pc.uid)).id) o = was;
+        else {
+          if (was) this.group.remove(was);
+          o = tpl.clone(true); o.userData = { uid: pc.uid, eid: e.id };
+          o.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.userData.uid = pc.uid; } });
+          o.matrixAutoUpdate = false; this.group.add(o); this.objs.set(pc.uid, o);
+        }
+      }
+      const cur = layout.get(pc.uid); if (!cur) return;
+      const M = layout.matrix(cur), k = fresh.indexOf(pc.uid);
+      if (k >= 0 && !o.userData.dropped) {
+        o.userData.dropped = true; const up = new THREE.Matrix4(); const t0 = performance.now() + k * 90; o.visible = k === 0;
+        const t = this.tween(260, s => { o.visible = performance.now() >= t0; up.makeTranslation(0, 0, 46 * (1 - s)); o.matrix.copy(up.multiply(layout.get(pc.uid) ? layout.matrix(layout.get(pc.uid)) : M)); o.matrixWorldNeedsUpdate = true; }, () => this.shadows()); t.t0 = t0;
+      } else { o.matrix.copy(M); o.matrixWorldNeedsUpdate = true; }
+    }));
+    if (n !== this.syncN) return;
+    this.mark(this.sel, this.bad); this.lights();
+  }
+  mark(sel, bad) {
+    this.sel = sel; this.bad = bad;
+    for (const [u, o] of this.objs) {
+      const st = u === sel ? 1 : (bad && bad.has(u)) ? 2 : 0; if (o.userData.st === st) continue; o.userData.st = st;
+      o.traverse(m => { if (!m.isMesh) return; const base = this.mat(m.name); if (!st) { m.material = base; return; } const k = m.name + st; m.material = this.mats[k] ||= Object.assign(base.clone(), { emissive: new THREE.Color(st === 1 ? 0xf26a1b : 0xe09a00), emissiveIntensity: st === 1 ? .38 : .3 }); });
+    }
+    this.dirty = true;
+  }
+  shadows() { if (this.renderer) this.renderer.shadowMap.needsUpdate = true; this.dirty = true; }
+  box() { const L = this.layout, b = L && L.pieces.length ? L.box() : new THREE.Box3(new THREE.Vector3(-150, -150, 0), new THREE.Vector3(150, 150, 60)); return b; }
+  toWorld(v) { return this.world.localToWorld(v.clone()); }
+  corners(b) { const out = []; for (let i = 0; i < 8; i++) out.push(this.toWorld(new THREE.Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z))); return out; }
+  lights() {
+    const b = this.box(), c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()), R = Math.max(s.x, s.y, 400) * 0.75 + 200;
+    const C = this.toWorld(new THREE.Vector3(c.x, c.y, b.min.z)), sun = this.sun;
+    this.floor.position.set(C.x, C.y - 0.15, C.z); this.floor.scale.setScalar(R * 6);          // the floor is where the pieces stand
+    sun.position.set(C.x + R * .6, C.y + R * 1.6, C.z + R * .8); sun.target.position.copy(C); sun.updateMatrixWorld(); sun.target.updateMatrixWorld();
+    const view = new THREE.Matrix4().lookAt(sun.position, C, new THREE.Vector3(0, 1, 0)).setPosition(sun.position).invert(), lb = new THREE.Box3();
+    for (const p of this.corners(b)) lb.expandByPoint(p.applyMatrix4(view));
+    const sc = sun.shadow.camera, m = 20; sc.left = lb.min.x - m; sc.right = lb.max.x + m; sc.bottom = lb.min.y - m; sc.top = lb.max.y + m; sc.near = Math.max(1, -lb.max.z - 60); sc.far = -lb.min.z + 60; sc.updateProjectionMatrix();
+    sun.shadow.normalBias = 1.6 * Math.max(sc.right - sc.left, sc.top - sc.bottom) / this.SM; this.shadows();
+  }
+  async ghosts(list) {                           // [{ e, M (with the mirror already in it) }]
+    const n = this.ghostN = (this.ghostN || 0) + 1; this.ghostGroup.clear(); this.dirty = true; if (!list || !list.length) return;
+    const mat = this.ghostMat ||= new THREE.MeshBasicMaterial({ color: 0xE8590C, transparent: true, opacity: .26, depthWrite: false });
+    for (const g of list) { const tpl = await this.template(g.e); if (n !== this.ghostN) return; const o = tpl.clone(true); o.traverse(m => { if (m.isMesh) m.material = mat; }); o.matrixAutoUpdate = false; o.matrix.copy(g.M); this.ghostGroup.add(o); }
+    this.world.updateMatrixWorld(true); this.dirty = true;
+  }
+
+  // ---------------------------------------------------------------- camera
+  screen(v) { const p = this.toWorld(v).project(this.camera); return { x: (p.x + 1) / 2 * innerWidth, y: (1 - p.y) / 2 * innerHeight, off: p.z > 1 }; }
+  rect() { const i = this.insets(); return { l: 40, r: innerWidth - 40, t: i.top + 44, b: innerHeight - i.bottom - 40 }; }
+  move(pos, tgt, dur = 450) {
+    const p0 = this.camera.position.clone(), t0 = this.controls.target.clone(); this.stopCam();
+    if (!dur) { this.camera.position.copy(pos); this.controls.target.copy(tgt); this.dirty = true; return; }
+    this.tween(dur, k => { this.camera.position.lerpVectors(p0, pos, k); this.controls.target.lerpVectors(t0, tgt, k); }, null, 'cam');
+  }
+  shiftFor(cam, tgt, wp, sx, sy) {               // how far to slide the camera, level with the floor, so that world point wp shows at (sx, sy)
+    const c = this.camera.clone(); c.position.copy(cam); c.up.set(0, 1, 0); c.lookAt(tgt); c.updateMatrixWorld(true);
+    const far = new THREE.Vector3(sx / innerWidth * 2 - 1, 1 - sy / innerHeight * 2, .5).unproject(c).sub(cam).normalize();
+    if (far.y > -0.06) far.y = -0.06;
+    return wp.clone().sub(cam.clone().addScaledVector(far, (wp.y - cam.y) / far.y)).setY(0);
+  }
+  fit(dur = 600, keep = false, box = this.box()) {
+    const pts = this.corners(box), bb = new THREE.Box3().setFromPoints(pts), c = bb.getCenter(new THREE.Vector3()), s = bb.getSize(new THREE.Vector3()), r = this.rect();
+    const wide = s.x >= s.z, tall = innerHeight - this.insets().bottom > innerWidth, d = new THREE.Vector3();
+    if (this.planMode) d.set(tall === wide ? 0.0008 : 0, 1, tall === wide ? 0 : 0.0008);
+    else if (keep) d.copy(this.camera.position).sub(this.controls.target).normalize();
+    else { const long = wide ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1), short = wide ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0), far = Math.max(s.x, s.z) > 1.5 * Math.min(s.x, s.z);
+      if (tall && far) d.addScaledVector(long, .55).addScaledVector(short, .16).add(new THREE.Vector3(0, .8, 0)); else d.addScaledVector(short, .75).addScaledVector(long, .3).add(new THREE.Vector3(0, .66, 0)); }
+    d.normalize();
+    const f = d.clone().negate(), right = new THREE.Vector3().crossVectors(f, this.camera.up).normalize(), up = new THREE.Vector3().crossVectors(right, f).normalize();
+    const tv = Math.tan(THREE.MathUtils.degToRad(this.camera.fov) / 2), ty = tv * (r.b - r.t) / innerHeight, tx = tv * this.camera.aspect * (r.r - r.l) / innerWidth;
+    let dist = 230 / tx; for (const p of pts) { const q = p.clone().sub(c), z = q.dot(f); dist = Math.max(dist, Math.abs(q.dot(right)) / tx - z, Math.abs(q.dot(up)) / ty - z); }
+    const cam = c.clone().addScaledVector(d, dist), sh = this.shiftFor(cam, c, c, (r.l + r.r) / 2, (r.t + r.b) / 2);
+    this.move(cam.add(sh), c.clone().add(sh), dur);
+  }
+  follow(v, dur = 420, force = false) {          // slide just enough to keep an engine point in the clear part of the screen
+    const p = this.screen(v), r = this.rect(); if (!force && !p.off && p.x > r.l && p.x < r.r && p.y > r.t && p.y < r.b) return;
+    const cx = force ? (r.l + r.r) / 2 : Math.min(Math.max(p.x, r.l + (r.r - r.l) * .3), r.r - (r.r - r.l) * .3), cy = force ? (r.t + r.b) / 2 : Math.min(Math.max(p.y, r.t + (r.b - r.t) * .3), r.b - (r.b - r.t) * .3);
+    const sh = this.shiftFor(this.camera.position, this.controls.target, this.toWorld(v), p.off ? (r.l + r.r) / 2 : cx, p.off ? (r.t + r.b) / 2 : cy);
+    this.move(this.camera.position.clone().add(sh), this.controls.target.clone().add(sh), dur);
+  }
+  look(box) { const b = box.clone().expandByScalar(70); this.fit(550, true, b); }
+  plan(on) {
+    this.planMode = on; this.controls.enableRotate = !on; this.controls.minPolarAngle = 0; this.controls.maxPolarAngle = on ? 0.002 : Math.PI * 0.49; this.touch(); this.fit(on ? 0 : 500);
+  }
+  pick(x, y) {
+    const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2), this.camera);
+    const h = ray.intersectObjects([...this.objs.values()], true)[0]; return h ? h.object.userData.uid : null;
+  }
+  thumb(w = 220, h = 160) {                      // a small picture of the whole layout
+    if (!this.renderer || !this.layout || !this.layout.pieces.length) return null;
+    try {
+      const rt = new THREE.WebGLRenderTarget(w * 2, h * 2, { samples: 4 }), cam = new THREE.PerspectiveCamera(30, w / h, 4, 60000), b = this.box(), pts = this.corners(b), c = new THREE.Box3().setFromPoints(pts).getCenter(new THREE.Vector3());
+      const low = b.max.z - b.min.z > .35 * Math.max(b.max.x - b.min.x, b.max.y - b.min.y), d = new THREE.Vector3(.45, low ? .5 : .95, .8).normalize(), f = d.clone().negate(), right = new THREE.Vector3().crossVectors(f, new THREE.Vector3(0, 1, 0)).normalize(), up = new THREE.Vector3().crossVectors(right, f), t = Math.tan(Math.PI / 12) * .92; let dist = 100;
+      for (const p of pts) { const q = p.clone().sub(c), z = q.dot(f); dist = Math.max(dist, Math.abs(q.dot(right)) / (t * w / h) - z, Math.abs(q.dot(up)) / t - z); }
+      cam.position.copy(c).addScaledVector(d, dist); cam.lookAt(c); const g = this.ghostGroup.visible; this.ghostGroup.visible = false; const bg = this.scene.background; this.scene.background = new THREE.Color(0xe9edf2);
+      this.renderer.setRenderTarget(rt); this.renderer.render(this.scene, cam); const px = new Uint8Array(w * h * 16); this.renderer.readRenderTargetPixels(rt, 0, 0, w * 2, h * 2, px); this.renderer.setRenderTarget(null); this.ghostGroup.visible = g; this.scene.background = bg; rt.dispose();
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const x = cv.getContext('2d'), im = x.createImageData(w, h), g8 = v => 255 * Math.pow(v / 255 * .74, 1 / 2.2);
+      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) for (let k = 0; k < 3; k++) { const o = ((h - 1 - j) * 2 * w * 2 + i * 2) * 4 + k, s = w * 8; im.data[(j * w + i) * 4 + k] = g8((px[o] + px[o + 4] + px[o + s] + px[o + s + 4]) / 4); im.data[(j * w + i) * 4 + 3] = 255; }
+      x.putImageData(im, 0, 0); this.dirty = true; return cv.toDataURL('image/jpeg', .72);
+    } catch (e) { return null; }
+  }
+
+  // ---------------------------------------------------------------- test run
+  vehicle(rail) {
+    const g = new THREE.Group(), add = (parent, geo, col, x, y, z, rough = .4) => { const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: col, roughness: rough })); m.position.set(x, y, z); m.castShadow = true; parent.add(m); return m; };
+    const wheels = (o, xs, y, r, w) => xs.forEach(x => [-y, y].forEach(s => { const c = add(o, new THREE.CylinderGeometry(r, r, w, 20), 0x17191d, x, s, r); return c; }));
+    const cars = [];
+    const body = (len, wid, hgt, r) => { const s = new THREE.Shape(), a = len / 2; s.moveTo(-a + r, 0); s.lineTo(a - r, 0); s.quadraticCurveTo(a, 0, a, r); s.lineTo(a, hgt - r); s.quadraticCurveTo(a, hgt, a - r, hgt); s.lineTo(-a + r, hgt); s.quadraticCurveTo(-a, hgt, -a, hgt - r); s.lineTo(-a, r); s.quadraticCurveTo(-a, 0, -a + r, 0); const e = new THREE.ExtrudeGeometry(s, { depth: wid - 3, bevelSize: 1.5, bevelThickness: 1.5, bevelSegments: 2 }); e.rotateX(Math.PI / 2); e.translate(0, (wid - 3) / 2, 0); return e; };
+    if (!rail) {
+      const c = new THREE.Group(); add(c, body(66, 27, 11, 4), 0xE8590C, 0, 0, 4, .25); add(c, body(32, 22, 10, 5), 0x1b2430, -5, 0, 13, .15); wheels(c, [-20, 20], 12.5, 6, 5); cars.push({ o: c, back: 0, base: 26 });
+    } else {
+      const loco = new THREE.Group(); add(loco, body(64, 30, 9, 3), 0x17191d, 0, 0, 6); add(loco, new THREE.CylinderGeometry(12, 12, 38, 24).rotateZ(Math.PI / 2), 0xC9400A, 9, 0, 26, .3); add(loco, body(22, 30, 34, 4), 0xC9400A, -20, 0, 15, .3); add(loco, new THREE.CylinderGeometry(4.5, 3.6, 13, 16).rotateX(Math.PI / 2), 0x17191d, 20, 0, 43); wheels(loco, [-20, 0, 20], 13, 8, 5);
+      cars.push({ o: loco, back: 0, base: 40 });
+      [0x1C7846, 0xE0A000].forEach((c, i) => { const w = new THREE.Group(); add(w, body(56, 30, 9, 3), 0x17191d, 0, 0, 6); add(w, body(50, 28, 16, 3), c, 0, 0, 15, .4); wheels(w, [-17, 17], 13, 7, 5); cars.push({ o: w, back: 72 + i * 64, base: 36 }); });
+    }
+    cars.forEach(c => { c.o.matrixAutoUpdate = false; g.add(c.o); }); return { g, cars };
+  }
+  startRun(routes, cb) {                          // routes: [{ rail, pts: [Vector3], loop, len }]
+    this.stopRun(); this.run = { t: performance.now(), speed: 1, paused: false, ride: false, cb, v: routes.map(r => {
+      const cum = [0]; for (let i = 1; i < r.pts.length; i++) cum.push(cum[i - 1] + r.pts[i].distanceTo(r.pts[i - 1]));
+      const m = this.vehicle(r.rail); this.carGroup.add(m.g); return { ...r, ...m, cum, L: cum[cum.length - 1], s: r.loop ? 0 : 150, dir: 1, laps: 0 }; }) };
+  }
+  at(v, s) {
+    if (v.loop) s = ((s % v.L) + v.L) % v.L; else s = Math.min(Math.max(s, 0), v.L);
+    let lo = 0, hi = v.cum.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (v.cum[m] <= s) lo = m; else hi = m; }
+    return v.pts[lo].clone().lerp(v.pts[hi], (s - v.cum[lo]) / Math.max(1e-6, v.cum[hi] - v.cum[lo]));
+  }
+  stepRun(now) {
+    const R = this.run, dt = Math.min(.05, (now - R.t) / 1000); R.t = now; if (R.paused) return;
+    for (const v of R.v) {
+      const a = this.at(v, v.s - 12 * v.dir), b = this.at(v, v.s + 12 * v.dir), fall = (a.z - b.z) / 24;
+      const goal = (v.rail ? 210 : 330) * (1 + Math.max(-.45, Math.min(1.1, fall * (v.rail ? .6 : 2.2)))); v.vel = (v.vel || goal) + (goal - (v.vel || goal)) * Math.min(1, dt * 2.2);
+      v.s += v.vel * dt * v.dir * R.speed;
+      if (v.loop) { if (Math.abs(v.s) >= v.L) { v.s -= Math.sign(v.s) * v.L; v.laps++; R.cb && R.cb('lap', v); } }
+      else { const tail = v.cars[v.cars.length - 1].back + 40; if (v.dir > 0 && v.s > v.L - 34) { v.dir = -1; v.s = v.L - 34; R.cb && R.cb('end', v); } else if (v.dir < 0 && v.s < tail) { v.dir = 1; v.s = tail; R.cb && R.cb('end', v); } }
+      for (const c of v.cars) {
+        const s = v.s - c.back, p = this.at(v, s - c.base / 2), q = this.at(v, s + c.base / 2), x = q.clone().sub(p); if (x.lengthSq() < 1e-6) continue; x.normalize();
+        const y = new THREE.Vector3(0, 0, 1).cross(x).normalize(), z = x.clone().cross(y); c.o.matrix.makeBasis(x, y, z).setPosition(p.add(q).multiplyScalar(.5)); c.o.matrixWorldNeedsUpdate = true;
+      }
+    }
+    if (R.ride && R.v.length) {
+      const v = R.v[R.rideN % R.v.length] || R.v[0], h = this.toWorld(this.at(v, v.s + 110 * v.dir)), b = this.at(v, v.s - 330 * v.dir), t = this.at(v, v.s); b.z = Math.max(b.z, t.z) + 190; const c = this.toWorld(b);
+      const k = Math.min(1, dt * 4); this.camera.position.lerp(c, k); this.controls.target.lerp(h, Math.min(1, dt * 7));
+    }
+    if (!R.sh || now - R.sh > 45) { R.sh = now; this.shadows(); }
+  }
+  stopRun() { if (!this.run) return; this.carGroup.clear(); this.run = null; this.shadows(); }
+}
+export { THREE };

@@ -3,9 +3,9 @@ phones notice a new version (app.js checkVersion) and never mix old and new file
 import hashlib, json, re
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent
-h = re.sub(r'content="[^"]*">\n<title>', 'content="0">\n<title>', re.sub(r'(app\.(?:js|css))\?v=\w+', r'\1?v=0', (R / "index.html").read_text()))
-v = hashlib.sha1(h.encode() + b"".join((R / f).read_bytes() for f in ("app.js", "app.css", "catalog/catalog.json"))).hexdigest()[:8]
-h = h.replace('content="0">\n<title>', f'content="{v}">\n<title>')
-h = re.sub(r'(app\.(?:js|css))\?v=0', rf'\1?v={v}', h)
+h = (R / "index.html").read_text()
+h = re.sub(r'(<meta name="build" content=")\w*', r'\g<1>0', re.sub(r'((?:app|model|view|icons)\.(?:js|css))\?v=\w+', r'\1?v=0', h))
+v = hashlib.sha1(h.encode() + b"".join((R / f).read_bytes() for f in ("app.js", "app.css", "model.js", "view.js", "icons.js", "catalog/catalog.json"))).hexdigest()[:8]
+h = re.sub(r'(<meta name="build" content=")0', rf'\g<1>{v}', h).replace("?v=0", f"?v={v}")
 (R / "index.html").write_text(h); (R / "version.json").write_text(json.dumps({"v": v}) + "\n")
 print(v)
