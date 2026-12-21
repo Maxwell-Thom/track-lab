@@ -123,10 +123,13 @@ async function addFile(name, buf) {
     if (!o.isMesh) return;
     const keep = o.material && (o.material.vertexColors || o.material.userData?.fileColor || (o.material.color && ext !== 'stl' && ext !== 'ply' && o.material.color.getHex() !== 0xffffff));
     const vc = !!o.geometry.attributes.color && ext !== 'stl';
+    const noNormals = !o.geometry.attributes.normal;               // e.g. trimesh GLBs: shade facets crisply
+    if (noNormals) o.geometry.computeVertexNormals();
     const base = vc ? new THREE.Color(0xffffff) : keep ? (o.material.userData?.fileColor || o.material.color) : new THREE.Color(color);
     // printed PLA: matte, non-metallic
     o.material = new THREE.MeshStandardMaterial({ color: base, roughness: 0.62, metalness: 0, side: THREE.DoubleSide,
-      vertexColors: vc, clippingPlanes: [clip], wireframe: wire, polygonOffset: true, polygonOffsetFactor: 1 });
+      vertexColors: vc, clippingPlanes: [clip], wireframe: wire, polygonOffset: true, polygonOffsetFactor: 1,
+      flatShading: noNormals });
     o.castShadow = o.receiveShadow = true;
     o.userData.keepColor = !!keep;
     const g = o.geometry; tris += g.index ? g.index.count / 3 : g.attributes.position.count / 3;
