@@ -1,13 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Track Lab Viewer</title>
-<meta name="description" content="A fast 3D model viewer for 3D printing: drop STL, 3MF, OBJ, GLB, PLY or STEP files to inspect, measure, section and check them against a printer bed.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#e9edf2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Track Lab</title>
+<link rel="stylesheet" href="viewer.css?v=1">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -16,62 +16,36 @@
 </script>
 </head>
 <body>
-<header>
-  <h1>Track Lab <span>viewer</span></h1>
-  <nav>
-    <label class="btn primary">Open files<input id="file" type="file" multiple accept=".stl,.3mf,.obj,.glb,.gltf,.ply,.step,.stp" hidden></label>
-    <button id="clear" class="btn">Clear</button>
-  </nav>
+<div id="stage"><canvas id="c"></canvas></div>
+
+<header id="top">
+  <button class="ico" id="b-projects" aria-label="Projects"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <div id="title"></div>
+  <div id="fils" role="group" aria-label="Filaments"></div>
+  <button class="ico" id="b-home" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></button>
+  <a class="ico" id="b-tool" href="tool.html" aria-label="Open a file"><svg viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg></a>
 </header>
-<main>
-  <section id="stage">
-    <div id="drop">Drop STL, 3MF, OBJ, GLB, PLY or STEP files anywhere</div>
-    <div id="toolbar">
-      <button data-view="iso" class="btn">Iso</button>
-      <button data-view="top" class="btn">Top</button>
-      <button data-view="front" class="btn">Front</button>
-      <button data-view="side" class="btn">Side</button>
-      <button id="ortho" class="btn" aria-pressed="false">Ortho</button>
-      <button id="wire" class="btn" aria-pressed="false">Wireframe</button>
-      <button id="measure" class="btn" aria-pressed="false">Measure</button>
-      <button id="shot" class="btn">PNG</button>
-    </div>
-    <div id="hud"></div>
-  </section>
-  <aside>
-    <details open>
-      <summary>Models</summary>
-      <ul id="list"><li class="muted">Nothing loaded yet. Open a file or pick one from the gallery.</li></ul>
-    </details>
-    <details open>
-      <summary>Section</summary>
-      <div class="row">
-        <select id="secAxis"><option value="">Off</option><option value="x">X</option><option value="y">Y</option><option value="z">Z</option></select>
-        <input id="secPos" type="range" min="0" max="1000" value="500" disabled>
-        <button id="secFlip" class="btn small">Flip</button>
-      </div>
-    </details>
-    <details open>
-      <summary>Printer bed</summary>
-      <div class="row">
-        <select id="bed">
-          <option value="">None</option>
-          <option value="325,320,320" selected>Bambu H2C · left nozzle 325×320×320</option>
-          <option value="305,320,325">Bambu H2C · right (Vortek) 305×320×325</option>
-          <option value="300,320,325">Bambu H2C · both nozzles 300×320×325</option>
-          <option value="256,256,256">Bambu X1 / P1 / P2S 256³</option>
-          <option value="180,180,180">Bambu A1 mini 180³</option>
-        </select>
-      </div>
-      <p id="fit" class="muted"></p>
-    </details>
-    <details open>
-      <summary>Gallery</summary>
-      <ul id="gallery"><li class="muted">Loading…</li></ul>
-    </details>
-    <p class="muted foot">Units are millimetres. Files you open stay in your browser and are never uploaded.</p>
-  </aside>
-</main>
-<script type="module" src="app.js?v=8"></script>
+
+<section id="sheet" data-state="peek" aria-label="Parts and plates">
+  <div id="grip"><span></span></div>
+  <div id="card" hidden></div>
+  <nav id="tabs">
+    <button data-tab="parts" aria-pressed="true" aria-label="Parts"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="3" cy="7" r=".6"/><circle cx="3" cy="12" r=".6"/><circle cx="3" cy="17" r=".6"/></svg><b id="n-parts"></b></button>
+    <button data-tab="plates" aria-pressed="false" aria-label="Plates"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><b id="n-plates"></b></button>
+    <span class="spacer"></span>
+    <button id="b-list" aria-label="Share parts list"><svg viewBox="0 0 24 24"><path d="M7 4h7l4 4v12H7z"/><path d="M14 4v4h4M10 12h5M10 16h5"/></svg></button>
+    <button id="b-all" aria-label="Share all print files"><svg viewBox="0 0 24 24"><path d="M12 3v11M7 9l5 5 5-5"/><path d="M5 15v4h14v-4"/></svg></button>
+  </nav>
+  <div id="panes">
+    <ul id="parts" class="pane"></ul>
+    <ul id="plates" class="pane" hidden></ul>
+  </div>
+</section>
+
+<div id="projects" hidden><ul></ul></div>
+<div id="toast" role="status"></div>
+<div id="loader"><span></span></div>
+
+<script type="module" src="viewer.js?v=1"></script>
 </body>
 </html>

@@ -1,0 +1,482 @@
+{
+ "name": "Over and Under",
+ "filaments": {
+  "blue": "#1E5AC8",
+  "black": "#1C1C1E",
+  "green": "#1C7846",
+  "white": "#F0F0EC"
+ },
+ "size_mm": [
+  1791,
+  567,
+  248
+ ],
+ "grams": 1359,
+ "plates": [
+  {
+   "n": 1,
+   "filament": "multi",
+   "slot": null,
+   "personal": false,
+   "pieces": {
+    "junction_hall": 1
+   },
+   "grams": 291,
+   "png": null,
+   "file": "station.3mf"
+  },
+  {
+   "n": 2,
+   "filament": "blue",
+   "slot": 1,
+   "personal": false,
+   "pieces": {
+    "brio_ascending_-54": 1,
+    "brio_switch_E_r": 1,
+    "brio_straight_D": 1,
+    "brio_overpass": 1,
+    "brio_ascending_+54": 1,
+    "brio_straight_A": 2,
+    "brio_curve_E1_l": 1,
+    "brio_buffer_A2": 1,
+    "brio_peg_pair": 3
+   },
+   "grams": 333,
+   "png": "plates/2.png",
+   "file": "plates/2.3mf"
+  },
+  {
+   "n": 3,
+   "filament": "blue",
+   "slot": 1,
+   "personal": false,
+   "pieces": {
+    "brio_straight_A": 7,
+    "brio_curve_E1_l": 2
+   },
+   "grams": 161,
+   "png": "plates/3.png",
+   "file": "plates/3.3mf"
+  },
+  {
+   "n": 4,
+   "filament": "blue",
+   "slot": 1,
+   "personal": false,
+   "pieces": {
+    "brio_curve_E1_l": 5
+   },
+   "grams": 60,
+   "png": "plates/4.png",
+   "file": "plates/4.3mf"
+  },
+  {
+   "n": 5,
+   "filament": "black",
+   "slot": 2,
+   "personal": false,
+   "pieces": {
+    "viaduct_r120_90r_-44": 2,
+    "curve_r120_90r": 2,
+    "straight_253.1": 1
+   },
+   "grams": 224,
+   "png": "plates/5.png",
+   "file": "plates/5.3mf"
+  },
+  {
+   "n": 6,
+   "filament": "black",
+   "slot": 2,
+   "personal": true,
+   "pieces": {
+    "straight_253.1": 3,
+    "viaduct_193_+44": 2,
+    "koaxke_bridge_track": 1,
+    "straight_173.3": 1
+   },
+   "grams": 212,
+   "png": null,
+   "file": null
+  },
+  {
+   "n": 7,
+   "filament": "green",
+   "slot": 3,
+   "personal": true,
+   "pieces": {
+    "koaxke_bridge_side_extended": 2,
+    "koaxke_connector": 14,
+    "koaxke_bridge_connector_upper": 2,
+    "koaxke_bridge_connector_lower": 2
+   },
+   "grams": 78,
+   "png": null,
+   "file": null
+  }
+ ],
+ "types": [
+  {
+   "type": "straight_253.1",
+   "name": "Road straight 253.1",
+   "count": 4,
+   "instances": [
+    "p29",
+    "p30",
+    "p31",
+    "p32"
+   ],
+   "plates": [
+    5,
+    6
+   ],
+   "filament": "black",
+   "size_mm": [
+    253,
+    40,
+    15
+   ],
+   "grams_each": 25,
+   "personal": false,
+   "stl": "parts/straight_253.1.stl"
+  },
+  {
+   "type": "viaduct_193_+44",
+   "name": "Climb viaduct",
+   "count": 2,
+   "instances": [
+    "p24",
+    "p25"
+   ],
+   "plates": [
+    6
+   ],
+   "filament": "black",
+   "size_mm": [
+    210,
+    40,
+    58
+   ],
+   "grams_each": 35,
+   "personal": false,
+   "stl": "parts/viaduct_193_+44.stl"
+  },
+  {
+   "type": "viaduct_r120_90r_-44",
+   "name": "Spiral viaduct",
+   "count": 2,
+   "instances": [
+    "p27",
+    "p28"
+   ],
+   "plates": [
+    5
+   ],
+   "filament": "black",
+   "size_mm": [
+    177,
+    174,
+    103
+   ],
+   "grams_each": 104,
+   "personal": false,
+   "stl": "parts/viaduct_r120_90r_-44.stl"
+  },
+  {
+   "type": "curve_r120_90r",
+   "name": "Road curve r120",
+   "count": 2,
+   "instances": [
+    "p33",
+    "p34"
+   ],
+   "plates": [
+    5
+   ],
+   "filament": "black",
+   "size_mm": [
+    174,
+    174,
+    15
+   ],
+   "grams_each": 25,
+   "personal": false,
+   "stl": "parts/curve_r120_90r.stl"
+  },
+  {
+   "type": "straight_173.3",
+   "name": "Road straight 173.3",
+   "count": 1,
+   "instances": [
+    "p35"
+   ],
+   "plates": [
+    6
+   ],
+   "filament": "black",
+   "size_mm": [
+    173,
+    40,
+    15
+   ],
+   "grams_each": 17,
+   "personal": false,
+   "stl": "parts/straight_173.3.stl"
+  },
+  {
+   "type": "brio_straight_A",
+   "name": "Straight 144",
+   "count": 9,
+   "instances": [
+    "p2",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p12",
+    "p13",
+    "p14",
+    "p15"
+   ],
+   "plates": [
+    2,
+    3
+   ],
+   "filament": "blue",
+   "size_mm": [
+    162,
+    40,
+    12
+   ],
+   "grams_each": 20,
+   "personal": false,
+   "stl": "parts/brio_straight_A.stl"
+  },
+  {
+   "type": "brio_curve_E1_l",
+   "name": "Small curve",
+   "count": 8,
+   "instances": [
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p16",
+    "p17",
+    "p18",
+    "p19"
+   ],
+   "plates": [
+    2,
+    3,
+    4
+   ],
+   "filament": "blue",
+   "size_mm": [
+    92,
+    67,
+    12
+   ],
+   "grams_each": 12,
+   "personal": false,
+   "stl": "parts/brio_curve_E1_l.stl"
+  },
+  {
+   "type": "brio_peg_pair",
+   "name": "Double peg",
+   "count": 3,
+   "instances": [],
+   "plates": [
+    2
+   ],
+   "filament": "blue",
+   "size_mm": [
+    36,
+    12,
+    12
+   ],
+   "grams_each": 1,
+   "personal": false,
+   "stl": "parts/brio_peg_pair.stl"
+  },
+  {
+   "type": "brio_straight_D",
+   "name": "Straight 216",
+   "count": 1,
+   "instances": [
+    "p1"
+   ],
+   "plates": [
+    2
+   ],
+   "filament": "blue",
+   "size_mm": [
+    234,
+    40,
+    12
+   ],
+   "grams_each": 29,
+   "personal": false,
+   "stl": "parts/brio_straight_D.stl"
+  },
+  {
+   "type": "brio_switch_E_r",
+   "name": "Switch",
+   "count": 1,
+   "instances": [
+    "switch"
+   ],
+   "plates": [
+    2
+   ],
+   "filament": "blue",
+   "size_mm": [
+    162,
+    94,
+    12
+   ],
+   "grams_each": 29,
+   "personal": false,
+   "stl": "parts/brio_switch_E_r.stl"
+  },
+  {
+   "type": "brio_ascending_+54",
+   "name": "Ramp up",
+   "count": 1,
+   "instances": [
+    "p20"
+   ],
+   "plates": [
+    2
+   ],
+   "filament": "blue",
+   "size_mm": [
+    216,
+    40,
+    66
+   ],
+   "grams_each": 58,
+   "personal": false,
+   "stl": "parts/brio_ascending_+54.stl"
+  },
+  {
+   "type": "brio_overpass",
+   "name": "Train bridge",
+   "count": 1,
+   "instances": [
+    "overpass"
+   ],
+   "plates": [
+    2
+   ],
+   "filament": "blue",
+   "size_mm": [
+    216,
+    40,
+    66
+   ],
+   "grams_each": 91,
+   "personal": false,
+   "stl": "parts/brio_overpass.stl"
+  },
+  {
+   "type": "brio_ascending_-54",
+   "name": "Ramp down",
+   "count": 1,
+   "instances": [
+    "p22"
+   ],
+   "plates": [
+    2
+   ],
+   "filament": "blue",
+   "size_mm": [
+    234,
+    40,
+    66
+   ],
+   "grams_each": 59,
+   "personal": false,
+   "stl": "parts/brio_ascending_-54.stl"
+  },
+  {
+   "type": "brio_buffer_A2",
+   "name": "Buffer stop",
+   "count": 1,
+   "instances": [
+    "p23"
+   ],
+   "plates": [
+    2
+   ],
+   "filament": "blue",
+   "size_mm": [
+    54,
+    40,
+    38
+   ],
+   "grams_each": 11,
+   "personal": false,
+   "stl": "parts/brio_buffer_A2.stl"
+  },
+  {
+   "type": "koaxke_connector",
+   "name": "Road connector",
+   "count": 14,
+   "instances": [],
+   "plates": [
+    7
+   ],
+   "filament": "green",
+   "size_mm": [
+    66,
+    26,
+    3
+   ],
+   "grams_each": 2,
+   "personal": true,
+   "stl": null
+  },
+  {
+   "type": "koaxke_bridge",
+   "name": "Koaxke bridge",
+   "count": 1,
+   "instances": [
+    "bridge"
+   ],
+   "plates": [
+    6,
+    7
+   ],
+   "filament": "green",
+   "size_mm": [
+    165,
+    50,
+    180
+   ],
+   "grams_each": 61,
+   "personal": true,
+   "stl": null
+  },
+  {
+   "type": "junction_hall",
+   "name": "Junction Hall",
+   "count": 1,
+   "instances": [
+    "hall"
+   ],
+   "plates": [
+    1
+   ],
+   "filament": "multi",
+   "size_mm": [
+    306,
+    172,
+    248
+   ],
+   "grams_each": 291,
+   "personal": false,
+   "stl": null
+  }
+ ]
+}

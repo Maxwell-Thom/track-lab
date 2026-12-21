@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Lab Viewer</title>
+<meta name="description" content="A fast 3D model viewer for 3D printing: drop STL, 3MF, OBJ, GLB, PLY or STEP files to inspect, measure, section and check them against a printer bed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=8">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header>
+  <h1>Track Lab <span>viewer</span></h1>
+  <nav>
+    <label class="btn primary">Open files<input id="file" type="file" multiple accept=".stl,.3mf,.obj,.glb,.gltf,.ply,.step,.stp" hidden></label>
+    <button id="clear" class="btn">Clear</button>
+  </nav>
+</header>
+<main>
+  <section id="stage">
+    <div id="drop">Drop STL, 3MF, OBJ, GLB, PLY or STEP files anywhere</div>
+    <div id="toolbar">
+      <button data-view="iso" class="btn">Iso</button>
+      <button data-view="top" class="btn">Top</button>
+      <button data-view="front" class="btn">Front</button>
+      <button data-view="side" class="btn">Side</button>
+      <button id="ortho" class="btn" aria-pressed="false">Ortho</button>
+      <button id="wire" class="btn" aria-pressed="false">Wireframe</button>
+      <button id="measure" class="btn" aria-pressed="false">Measure</button>
+      <button id="shot" class="btn">PNG</button>
+    </div>
+    <div id="hud"></div>
+  </section>
+  <aside>
+    <details open>
+      <summary>Models</summary>
+      <ul id="list"><li class="muted">Nothing loaded yet. Open a file or pick one from the gallery.</li></ul>
+    </details>
+    <details open>
+      <summary>Section</summary>
+      <div class="row">
+        <select id="secAxis"><option value="">Off</option><option value="x">X</option><option value="y">Y</option><option value="z">Z</option></select>
+        <input id="secPos" type="range" min="0" max="1000" value="500" disabled>
+        <button id="secFlip" class="btn small">Flip</button>
+      </div>
+    </details>
+    <details open>
+      <summary>Printer bed</summary>
+      <div class="row">
+        <select id="bed">
+          <option value="">None</option>
+          <option value="325,320,320" selected>Bambu H2C · left nozzle 325×320×320</option>
+          <option value="305,320,325">Bambu H2C · right (Vortek) 305×320×325</option>
+          <option value="300,320,325">Bambu H2C · both nozzles 300×320×325</option>
+          <option value="256,256,256">Bambu X1 / P1 / P2S 256³</option>
+          <option value="180,180,180">Bambu A1 mini 180³</option>
+        </select>
+      </div>
+      <p id="fit" class="muted"></p>
+    </details>
+    <details open>
+      <summary>Gallery</summary>
+      <ul id="gallery"><li class="muted">Loading…</li></ul>
+    </details>
+    <p class="muted foot">Units are millimetres. Files you open stay in your browser and are never uploaded.</p>
+  </aside>
+</main>
+<script type="module" src="tool.js?v=8"></script>
+</body>
+</html>
