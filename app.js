@@ -285,7 +285,7 @@ addEventListener('drop', e => { e.preventDefault(); document.body.classList.remo
 let galleryItems = [];
 async function loadGallery() {
   try {
-    const items = galleryItems = await (await fetch('models/index.json')).json();
+    const items = galleryItems = await (await fetch('models/index.json?v=8')).json();
     $('gallery').innerHTML = items.map((m, i) => `<li data-i="${i}"><span class="name">${esc(m.name)}<br><small>${esc(m.note || '')}</small></span></li>`).join('');
     $('gallery').onclick = async e => { const li = e.target.closest('li'); if (!li) return; const m = items[+li.dataset.i];
       const want = 'm=' + encodeURIComponent(m.file);
