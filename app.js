@@ -44,12 +44,14 @@ if (renderer) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false;          // redrawn when the design changes, not every frame
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.5;
 }
 scene.add(new THREE.HemisphereLight(0xffffff, 0xb9b2a6, 0.75));
 const sun = new THREE.DirectionalLight(0xfff6ea, 2.2); sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 1.0;
+const SM = renderer && renderer.capabilities.maxTextureSize >= 8192 ? 4096 : 2048;
+sun.shadow.mapSize.set(SM, SM); sun.shadow.bias = -0.0002;
 scene.add(sun, sun.target);
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: 0.18 }));
 floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
@@ -100,9 +102,6 @@ const fits = (a, b) => a.kind === b.kind && (a.kind !== 'brio' || !a.gender || !
 
 // ------------------------------------------------------------------ catalogue
 let CAT = null; const byId = new Map();
-const HW_PROFILE = [[18.75, -4.8], [19.36, 2.21], [19.97, 9.16], [19.78, 9.83], [19.21, 10.22], [18.37, 10.25], [17.54, 10.22], [16.97, 9.83], [16.78, 9.16], [17.18, 4.58], [17.48, 0.85], [17.15, 0.24], [16.49, 0.0], [-16.49, 0.0], [-17.15, 0.24], [-17.48, 0.85], [-17.18, 4.58], [-16.78, 9.16], [-16.97, 9.83], [-17.54, 10.22], [-18.37, 10.25], [-19.21, 10.22], [-19.78, 9.83], [-19.97, 9.16], [-19.36, 2.21], [-18.75, -4.8]];
-const RAIL_PROFILE = [[-20, -1.06], [-20, -10.94], [-18.94, -12], [18.94, -12], [20, -10.94], [20, -1.06], [18.94, 0], [16.217, 0], [15.225, -2.9], [10.475, -2.9], [9.483, 0], [-9.483, 0], [-10.475, -2.9], [-15.225, -2.9], [-16.217, 0], [-18.94, 0]];
-
 function entryFor(ref) {                      // ref: {piece, gen, params}
   if (ref.piece && byId.has(ref.piece)) return byId.get(ref.piece);
   if (ref.gen === 'straight' || ref.gen === 'brio_straight') return customStraight(ref.gen, +ref.params.length);
@@ -118,29 +117,27 @@ function customStraight(gen, L) {
     id, custom: true, gen, params: { length: L }, name: `${rail ? 'Straight' : 'Road straight'} ${L}`, category: rail ? 'Rail' : 'Road',
     family: rail ? 'Rail straight' : 'Road straight', note: 'Made to measure', mirror: true, personal: false, files: {},
     colours: [rail ? 'blue' : 'black'], size_mm: [Math.round(L + (rail ? 18 : 0)), 40, rail ? 12 : 15],
-    grams: Math.round(L * (rail ? 0.19 : 0.163)), custom_length: [30, 300],
+    grams: Math.round(L * (rail ? 0.19 : 0.163)), custom_length: rail ? [45, 300] : [68, 300],
+    bounds: rail ? [[0, -20, -12], [L + 18, 20, 0]] : [[0, -19.97, -4.8], [L, 19.97, 10.25]],
     ports: [{ name: 'in', pos: [0, 0, 0], dir: [-1, 0, 0], up: [0, 0, 1], kind: rail ? 'brio' : 'hw', gender: rail ? 'female' : null },
             { name: 'out', pos: [L, 0, 0], dir: [1, 0, 0], up: [0, 0, 1], kind: rail ? 'brio' : 'hw', gender: rail ? 'male' : null }],
     thumb: (CAT.pieces.find(p => p.gen === gen && !p.hidden) || {}).thumb,
   };
   customCache.set(id, e); return e;
 }
-function straightGeometry(gen, L) {
-  const rail = gen === 'brio_straight';
-  const sh = new THREE.Shape((rail ? RAIL_PROFILE : HW_PROFILE).map(([y, z]) => new THREE.Vector2(y, z)));
-  const g = new THREE.ExtrudeGeometry(sh, { depth: L, bevelEnabled: false });
-  g.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0)));
-  if (!rail) return g;
-  const neck = new THREE.BoxGeometry(14, 6, 10); neck.translate(L + 5, 0, -6.5);
-  const peg = new THREE.CylinderGeometry(6, 6, 10, 28); peg.rotateX(Math.PI / 2); peg.translate(L + 12, 0, -6.5);
-  return mergeGeos([g, neck, peg]);
-}
-function mergeGeos(gs) {
-  const parts = gs.map(g => g.index ? g.toNonIndexed() : g);
-  const n = parts.reduce((a, g) => a + g.attributes.position.count, 0);
-  const pos = new Float32Array(n * 3); let o = 0;
-  for (const g of parts) { pos.set(g.attributes.position.array, o); o += g.attributes.position.array.length; }
-  const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.BufferAttribute(pos, 3)); return out;
+// Made-to-measure straights are the engine's own 216 mm mesh, slots, holes, peg and all, lengthened or
+// shortened in its plain middle: vertex for vertex what the engine prints at that length.
+async function straightTemplate(e) {
+  const base = CAT.pieces.find(p => p.gen === e.gen && p.params.length === 216);
+  const src = await template(base); const d = e.params.length - 216;
+  const grp = new THREE.Group();
+  src.children.forEach(o => {
+    const g = o.geometry.clone(); const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) if (p.getX(i) > 108) p.setX(i, p.getX(i) + d);
+    p.needsUpdate = true; g.computeBoundingSphere(); g.computeBoundingBox();
+    const m = new THREE.Mesh(g, o.material); m.name = o.name; grp.add(m);
+  });
+  return grp;
 }
 
 const MATS = {};
@@ -153,9 +150,7 @@ function template(e) {
   if (templates.has(e.id)) return templates.get(e.id);
   let p;
   if (e.custom) {
-    const g = toCreasedNormals(straightGeometry(e.gen, e.params.length), 0.5);
-    const grp = new THREE.Group(); const m = new THREE.Mesh(g, mat(e.colours[0])); m.name = e.colours[0];
-    grp.add(m); p = Promise.resolve(grp);
+    p = straightTemplate(e);
   } else {
     p = gltf.loadAsync(e.mesh).then(gl => {
       const grp = new THREE.Group();
@@ -165,7 +160,10 @@ function template(e) {
         const col = FIL[key] ? key : (e.colours[0] || 'white');
         o.updateWorldMatrix(true, false);
         const g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld); g.deleteAttribute('color');
-        const m = new THREE.Mesh(toCreasedNormals(g, THREE.MathUtils.degToRad(28)), mat(col)); m.name = col;
+        // rock, trees and water print as flat facets, so they are shown as flat facets; round shapes
+        // (curves, holes) get smooth shading across the tiny steps of their mesh only
+        const crease = (e.faceted || []).includes(col) ? 0.5 : 14;
+        const m = new THREE.Mesh(toCreasedNormals(g, THREE.MathUtils.degToRad(crease)), mat(col)); m.name = col;
         grp.add(m);
       });
       return grp;
@@ -350,8 +348,8 @@ function doDelete(uid) {
 function designBox() {
   const b = new THREE.Box3();
   for (const pc of design.pieces) {
-    const e = entryFor(pc.ref); if (!e || !e.bounds && !e.custom) continue;
-    const bb = e.custom ? [[0, -20, -12], [e.params.length + 18, 20, 10.25]] : e.bounds;
+    const e = entryFor(pc.ref); if (!e || !e.bounds) continue;
+    const bb = e.bounds;
     const box = new THREE.Box3(V(bb[0]), V(bb[1])).applyMatrix4(objectMatrix(pc)); b.union(box);
   }
   if (b.isEmpty()) b.set(new THREE.Vector3(-150, -150, 0), new THREE.Vector3(150, 150, 50));
@@ -387,11 +385,21 @@ function highlight() {
 function layoutLights() {
   const b = designBox(); const c = b.getCenter(new THREE.Vector3()); const s = b.getSize(new THREE.Vector3());
   const R = Math.max(s.x, s.y, 400) * 0.75 + 200;
-  const C = new THREE.Vector3(c.x, c.y, 0); world.localToWorld(C);
-  floor.position.set(C.x, 0, C.z); floor.scale.setScalar(R * 4);
-  grid.position.set(C.x, 0.05, C.z); grid.scale.setScalar(Math.ceil(R * 4 / 100) * 100);
-  sun.position.set(C.x + R * .6, R * 1.6, C.z + R * .8); sun.target.position.copy(C);
-  const sc = sun.shadow.camera; sc.left = sc.bottom = -R * 1.2; sc.right = sc.top = R * 1.2; sc.near = 10; sc.far = R * 5; sc.updateProjectionMatrix();
+  const C = new THREE.Vector3(c.x, c.y, b.min.z); world.localToWorld(C);
+  // the floor is where the pieces stand: the lowest underside, not the height of a rail or a deck
+  floor.position.set(C.x, C.y - 0.15, C.z); floor.scale.setScalar(R * 4);
+  grid.position.set(C.x, C.y - 0.1, C.z); grid.scale.setScalar(Math.ceil(R * 4 / 100) * 100);
+  sun.position.set(C.x + R * .6, C.y + R * 1.6, C.z + R * .8); sun.target.position.copy(C);
+  sun.updateMatrixWorld(); sun.target.updateMatrixWorld();
+  // shadow camera wrapped tightly round the design as the sun sees it: finer shadows, no saw-teeth
+  const view = new THREE.Matrix4().lookAt(sun.position, C, new THREE.Vector3(0, 1, 0)).setPosition(sun.position).invert();
+  const lb = new THREE.Box3();
+  for (let i = 0; i < 8; i++) lb.expandByPoint(world.localToWorld(new THREE.Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z)).applyMatrix4(view));
+  const sc = sun.shadow.camera, m = 20;
+  sc.left = lb.min.x - m; sc.right = lb.max.x + m; sc.bottom = lb.min.y - m; sc.top = lb.max.y + m;
+  sc.near = Math.max(1, -lb.max.z - 60); sc.far = -lb.min.z + 60; sc.updateProjectionMatrix();
+  sun.shadow.normalBias = 1.6 * Math.max(sc.right - sc.left, sc.top - sc.bottom) / SM;
+  if (renderer) renderer.shadowMap.needsUpdate = true;
 }
 function fitView(dur = 700, keepDir = false) {
   const b = designBox(); const pts = [];
@@ -421,7 +429,7 @@ function fitView(dur = 700, keepDir = false) {
 }
 function inView(pc) {
   const e = entryFor(pc.ref); if (!e) return true;
-  const bb = e.custom ? [[0, -20, -12], [e.params.length + 18, 20, 10.25]] : e.bounds;
+  const bb = e.bounds;
   const box = new THREE.Box3(V(bb[0]), V(bb[1])).applyMatrix4(objectMatrix(pc));
   for (let i = 0; i < 8; i++) {
     const v = world.localToWorld(new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z)).project(camera);
@@ -564,9 +572,11 @@ function renderFill(ap) {
     if (b.uid === ap.uid || b.kind !== ap.kind) continue;
     const d = b.pos.clone().sub(ap.pos); const L = d.dot(ap.dir);
     const side = d.clone().addScaledVector(ap.dir, -L).length();
-    if (L < 25 || L > 320 || side > 0.6 || ap.dir.dot(b.dir) > -0.9998) continue;
+    if (L < 5 || L > 320 || side > 0.6 || ap.dir.dot(b.dir) > -0.9998) continue;
     if (ap.kind === 'brio' && ap.gender === b.gender) continue;
     const gen = ap.kind === 'brio' ? 'brio_straight' : 'straight';
+    const min = gen === 'straight' ? 68 : 45;
+    if (L < min) { box.innerHTML = `<div class="fill"><span>The gap here is ${Math.round(L * 10) / 10} mm, too short for a piece (${min} mm is the shortest). Make a neighbouring straight shorter with Size.</span></div>`; return; }
     box.innerHTML = `<div class="fill">${I.link}<span>Close the gap: a ${Math.round(L * 10) / 10} mm straight</span><button>Add</button></div>`;
     box.querySelector('button').onclick = () => {
       closeSheet('sh-pieces');
@@ -588,9 +598,11 @@ function openDetail(e) {
     <div class="stat"><span>${e.size_mm.join(' × ')} mm</span><span>≈ ${e.grams} g</span><span>${dots}</span></div>
     ${e.personal ? `<div class="warn">Koaxke's model is for personal use, so its print files stay on your PC (out\\print_tonight). The 3D view here is a plain stand-in.</div>` : ''}
     <button class="big accent" id="dt-add">${I.plus}${ap ? 'Add at the selected end' : design.pieces.length ? 'Add to the design' : 'Start a design with it'}</button>
-    ${e.files && e.files['3mf'] ? `<button class="big alt" id="dt-file">${I.down}Print file (3MF)</button>` : ''}`;
+    ${e.files && e.files['3mf'] ? `<button class="big alt" id="dt-file">${I.down}Print file (3MF)</button>` : ''}
+    ${e.files && e.files['3mf_mirror'] ? `<button class="big alt" id="dt-file-m">${I.down}Print file, mirrored</button>` : ''}`;
   $('#dt-add').onclick = () => { closeSheet('sh-detail'); closeSheet('sh-pieces'); addPiece(e, ap && e.ports.some(p => p.kind === ap.kind) ? ap : null); };
-  const f = $('#dt-file'); if (f) f.onclick = () => shareFile(e.files['3mf'], `${e.name}.3mf`);
+  const f = $('#dt-file'); if (f) f.onclick = () => shareFile(e.files['3mf'], `${e.name.replace(/[^\w .-]/g, '')}.3mf`);
+  const fm = $('#dt-file-m'); if (fm) fm.onclick = () => shareFile(e.files['3mf_mirror'], `${e.name.replace(/[^\w .-]/g, '')} mirrored.3mf`);
   openSheet('sh-detail', !$('#sh-pieces').hidden);
 }
 
@@ -624,7 +636,7 @@ function openSize(uid) {
 // ------------------------------------------------------------------ parts
 function counts() {
   const m = new Map();
-  for (const pc of design.pieces) { const e = entryFor(pc.ref); if (!e) continue; const r = m.get(e.id) || { e, n: 0, mir: 0 }; r.n++; r.mir += pc.mirror ? 1 : 0; m.set(e.id, r); }
+  for (const pc of design.pieces) { const e = entryFor(pc.ref); if (!e) continue; const mir = !!pc.mirror && !/straight$/.test(e.gen); const k = e.id + (mir ? '|m' : ''); const r = m.get(k) || { e, n: 0, mir: 0, file: e.files?.[mir ? '3mf_mirror' : '3mf'] }; r.n++; r.mir += mir ? 1 : 0; m.set(k, r); }
   return [...m.values()].sort((a, b) => a.e.category.localeCompare(b.e.category) || a.e.name.localeCompare(b.e.name));
 }
 async function openParts() {
@@ -633,9 +645,9 @@ async function openParts() {
   let html = `<div class="stat"><span>${design.pieces.length} pieces</span><span>${rows.length} kinds</span><span>≈ ${(g / 1000).toFixed(2)} kg</span></div>
     <div class="two"><button class="big" id="pt-claude">${I.share}Send to Claude</button><button class="big alt" id="pt-list">${I.file}Parts list</button></div>
     <ul class="rows">` + rows.map(r => `<li class="row"><img src="${esc(r.e.thumb)}" alt=""><div class="tx"><b>${r.n} × ${esc(r.e.name)}</b>
-      <small>${r.e.size_mm.join('×')} mm · ${r.e.grams} g each${r.mir ? ` · ${r.mir} mirrored` : ''}${r.e.custom ? ' · made to measure' : ''}</small></div>
-      ${r.e.files?.['3mf'] ? `<button class="act" data-f="${esc(r.e.files['3mf'])}" data-n="${esc(r.e.name)}" aria-label="Print file">${I.down}</button>` : ''}</li>`).join('') + '</ul>';
-  html += `<p class="note">Mirrored pieces print as the mirror image: Claude makes those files when you send the design. Made-to-measure straights too.</p>`;
+      <small>${r.e.size_mm.join('×')} mm · ${r.e.grams} g each${r.mir ? ' · mirrored' : ''}${r.e.custom ? ' · made to measure' : ''}</small></div>
+      ${r.file ? `<button class="act" data-f="${esc(r.file)}" data-n="${esc(r.e.name)}${r.mir ? ' mirrored' : ''}" aria-label="Print file">${I.down}</button>` : ''}</li>`).join('') + '</ul>';
+  html += `<p class="note">Made-to-measure straights have no file yet: Claude makes those when you send the design.</p>`;
   if (design.source === 'over_and_under' && !design.dirty) {
     try {
       const pj = await (await fetch('projects/over-and-under/project.json')).json();
@@ -648,7 +660,7 @@ async function openParts() {
   $('#pt-body').querySelectorAll('[data-f]').forEach(b => b.onclick = () => shareFile(b.dataset.f, b.dataset.n.replace(/[^\w .-]/g, '') + (b.dataset.n.endsWith('.3mf') ? '' : '.3mf')));
   $('#pt-claude').onclick = sendToClaude;
   $('#pt-list').onclick = () => {
-    const txt = `${design.name}\n` + rows.map(r => `${r.n} x ${r.e.name}${r.mir ? ` (${r.mir} mirrored)` : ''}`).join('\n') + `\n≈ ${(g / 1000).toFixed(2)} kg`;
+    const txt = `${design.name}\n` + rows.map(r => `${r.n} x ${r.e.name}${r.mir ? ' (mirrored)' : ''}`).join('\n') + `\n≈ ${(g / 1000).toFixed(2)} kg`;
     shareText(txt, `${design.name} parts.txt`);
   };
   openSheet('sh-parts');
@@ -837,22 +849,40 @@ function frameLoop(now) {
   if (renderer) renderer.render(scene, camera);
 }
 
+// ------------------------------------------------------------------ stay up to date
+// Phones keep an open tab (and GitHub's 10 minute cache) long after a new version is out. On opening
+// and on coming back to the tab, ask which version is current and reload if it isn't this one. The
+// design on screen is a saved draft, so nothing is lost.
+const BUILD = document.querySelector('meta[name=build]')?.content || '';
+let lastCheck = 0;
+async function checkVersion() {
+  if (!BUILD || Date.now() - lastCheck < 20000) return; lastCheck = Date.now();
+  try {
+    const { v } = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json();
+    if (v && v !== BUILD && new URLSearchParams(location.search).get('v') !== v) location.replace(location.pathname + '?v=' + v + location.hash);
+  } catch (e) { }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(); });
+addEventListener('pageshow', checkVersion);
+
 // ------------------------------------------------------------------ start
 (async function start() {
   try {
     CAT = await (await fetch('catalog/catalog.json?v=' + Date.now())).json();
-    CAT.pieces.forEach(p => { p.mesh = 'catalog/' + p.mesh; p.thumb = 'catalog/' + p.thumb; if (p.files?.['3mf']) p.files['3mf'] = 'catalog/' + p.files['3mf']; byId.set(p.id, p); });
+    CAT.pieces.forEach(p => { p.mesh = 'catalog/' + p.mesh; p.thumb = 'catalog/' + p.thumb; for (const k in p.files || {}) p.files[k] = 'catalog/' + p.files[k]; byId.set(p.id, p); });
     CAT.examples.forEach(x => x.file = 'catalog/' + x.file);
     requestAnimationFrame(frameLoop);
     const h = location.hash.match(/#d=([\w-]+)/);
     if (h) { loadDesign(fromLink(await unpack(h[1])), 'Opened from a link: Save keeps it'); history.replaceState(null, '', location.pathname); }
     else {
       const cur = store.get(LS.current, null);
-      if (cur && cur.pieces?.length && cur.pieces.every(p => entryFor(p.ref))) loadDesign(cur);
+      const ex = cur && !cur.id && !cur.dirty && CAT.examples.find(x => x.id === cur.source);
+      if (ex) await openExample(ex);            // an example you haven't changed: always the latest version
+      else if (cur && cur.pieces?.length && cur.pieces.every(p => entryFor(p.ref))) loadDesign(cur);
       else await openExample(CAT.examples.find(x => x.id === 'cliffs_and_tunnels') || CAT.examples[0]);
     }
   } catch (e) { console.error(e); toast("Couldn't load the catalogue"); }
   finally { $('#loader').classList.add('done'); }
 })();
 // for automated checks
-window.__tl = { get design() { return design; }, toYAML, graph: () => { const G = graph(); return { open: G.open.length, joints: G.joints.length }; } };
+window.__tl = { THREE, camera, controls, scene, renderer, layoutLights, get design() { return design; }, toYAML, graph: () => { const G = graph(); return { open: G.open.length, joints: G.joints.length }; } };

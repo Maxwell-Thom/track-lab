@@ -1,5 +1,5 @@
 {
-"version": 1,
+"version": 2,
 "filaments": {
 "blue": "#1E5AC8",
 "black": "#1C1C1E",
@@ -8,13 +8,13 @@
 },
 "pieces": [
 {
-"id": "straight-5e98815b",
-"name": "Road straight 64",
+"id": "straight-a7f50e3b",
+"name": "Road straight 68",
 "category": "Road",
 "family": "Road straight",
 "gen": "straight",
 "params": {
-"length": 64,
+"length": 68,
 "rise": 0.0
 },
 "note": "",
@@ -42,7 +42,7 @@
 {
 "name": "out",
 "pos": [
-64.0,
+68.0,
 0.0,
 0.0
 ],
@@ -67,17 +67,17 @@
 -4.8
 ],
 [
-64.0,
+68.0,
 20.0,
 10.2
 ]
 ],
 "size_mm": [
-64,
+68,
 40,
 15
 ],
-"grams": 10,
+"grams": 11,
 "colours": [
 "black"
 ],
@@ -85,16 +85,17 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/straight-5e98815b.3mf"
+"3mf": "files/straight-a7f50e3b.3mf?v=f44535c1"
 },
 "custom_length": [
-30,
+68,
 300
 ],
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/straight-5e98815b.glb",
-"thumb": "thumbs/straight-5e98815b.png"
+"faceted": [],
+"mesh": "pieces/straight-a7f50e3b.glb?v=d35de9cf",
+"thumb": "thumbs/straight-a7f50e3b.png?v=475373eb"
 },
 {
 "id": "straight-844e472e",
@@ -174,16 +175,17 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/straight-844e472e.3mf"
+"3mf": "files/straight-844e472e.3mf?v=6ab6bae4"
 },
 "custom_length": [
-30,
+68,
 300
 ],
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/straight-844e472e.glb",
-"thumb": "thumbs/straight-844e472e.png"
+"faceted": [],
+"mesh": "pieces/straight-844e472e.glb?v=5ad4ca03",
+"thumb": "thumbs/straight-844e472e.png?v=f6687dbe"
 },
 {
 "id": "straight-7f6a6ebf",
@@ -263,16 +265,17 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/straight-7f6a6ebf.3mf"
+"3mf": "files/straight-7f6a6ebf.3mf?v=f7762b81"
 },
 "custom_length": [
-30,
+68,
 300
 ],
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/straight-7f6a6ebf.glb",
-"thumb": "thumbs/straight-7f6a6ebf.png"
+"faceted": [],
+"mesh": "pieces/straight-7f6a6ebf.glb?v=66971488",
+"thumb": "thumbs/straight-7f6a6ebf.png?v=a5378383"
 },
 {
 "id": "straight-452dd2bb",
@@ -352,16 +355,17 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/straight-452dd2bb.3mf"
+"3mf": "files/straight-452dd2bb.3mf?v=5a86da35"
 },
 "custom_length": [
-30,
+68,
 300
 ],
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/straight-452dd2bb.glb",
-"thumb": "thumbs/straight-452dd2bb.png"
+"faceted": [],
+"mesh": "pieces/straight-452dd2bb.glb?v=3dc20e40",
+"thumb": "thumbs/straight-452dd2bb.png?v=e0fa6d0d"
 },
 {
 "id": "straight-1c61c2ab",
@@ -441,16 +445,17 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/straight-1c61c2ab.3mf"
+"3mf": "files/straight-1c61c2ab.3mf?v=466741d3"
 },
 "custom_length": [
-30,
+68,
 300
 ],
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/straight-1c61c2ab.glb",
-"thumb": "thumbs/straight-1c61c2ab.png"
+"faceted": [],
+"mesh": "pieces/straight-1c61c2ab.glb?v=71b529fc",
+"thumb": "thumbs/straight-1c61c2ab.png?v=7af86302"
 },
 {
 "id": "straight-36c28a39",
@@ -530,16 +535,17 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/straight-36c28a39.3mf"
+"3mf": "files/straight-36c28a39.3mf?v=708fdb75"
 },
 "custom_length": [
-30,
+68,
 300
 ],
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/straight-36c28a39.glb",
-"thumb": "thumbs/straight-36c28a39.png"
+"faceted": [],
+"mesh": "pieces/straight-36c28a39.glb?v=ea481d43",
+"thumb": "thumbs/straight-36c28a39.png?v=9516dd24"
 },
 {
 "id": "curve-78b76326",
@@ -623,13 +629,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/curve-78b76326.3mf"
+"3mf": "files/curve-78b76326.3mf?v=8c03aa5d",
+"3mf_mirror": "files/curve-78b76326-mirror.3mf?v=ff8e6fa2"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/curve-78b76326.glb",
-"thumb": "thumbs/curve-78b76326.png"
+"faceted": [],
+"mesh": "pieces/curve-78b76326.glb?v=6541b1b9",
+"thumb": "thumbs/curve-78b76326.png?v=028eb472"
 },
 {
 "id": "curve-c7c11e92",
@@ -713,13 +721,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/curve-c7c11e92.3mf"
+"3mf": "files/curve-c7c11e92.3mf?v=58686cf7",
+"3mf_mirror": "files/curve-c7c11e92-mirror.3mf?v=2aa5d4d0"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/curve-c7c11e92.glb",
-"thumb": "thumbs/curve-c7c11e92.png"
+"faceted": [],
+"mesh": "pieces/curve-c7c11e92.glb?v=3f32c88d",
+"thumb": "thumbs/curve-c7c11e92.png?v=d93f081d"
 },
 {
 "id": "curve-cc7e49c0",
@@ -803,13 +813,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/curve-cc7e49c0.3mf"
+"3mf": "files/curve-cc7e49c0.3mf?v=a30be98b",
+"3mf_mirror": "files/curve-cc7e49c0-mirror.3mf?v=a883b1fe"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/curve-cc7e49c0.glb",
-"thumb": "thumbs/curve-cc7e49c0.png"
+"faceted": [],
+"mesh": "pieces/curve-cc7e49c0.glb?v=f8f5f2e4",
+"thumb": "thumbs/curve-cc7e49c0.png?v=475d1783"
 },
 {
 "id": "curve-91a153fb",
@@ -893,13 +905,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/curve-91a153fb.3mf"
+"3mf": "files/curve-91a153fb.3mf?v=465ff5f6",
+"3mf_mirror": "files/curve-91a153fb-mirror.3mf?v=8ad833eb"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/curve-91a153fb.glb",
-"thumb": "thumbs/curve-91a153fb.png"
+"faceted": [],
+"mesh": "pieces/curve-91a153fb.glb?v=a4ed6e21",
+"thumb": "thumbs/curve-91a153fb.png?v=351db75d"
 },
 {
 "id": "curve-c0af50fe",
@@ -983,13 +997,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/curve-c0af50fe.3mf"
+"3mf": "files/curve-c0af50fe.3mf?v=641cfa09",
+"3mf_mirror": "files/curve-c0af50fe-mirror.3mf?v=2d50aba0"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/curve-c0af50fe.glb",
-"thumb": "thumbs/curve-c0af50fe.png"
+"faceted": [],
+"mesh": "pieces/curve-c0af50fe.glb?v=f7a3e5b5",
+"thumb": "thumbs/curve-c0af50fe.png?v=16c98db8"
 },
 {
 "id": "s_bend-42a57d51",
@@ -1069,13 +1085,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/s_bend-42a57d51.3mf"
+"3mf": "files/s_bend-42a57d51.3mf?v=2edc77ae",
+"3mf_mirror": "files/s_bend-42a57d51-mirror.3mf?v=c8d35767"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/s_bend-42a57d51.glb",
-"thumb": "thumbs/s_bend-42a57d51.png"
+"faceted": [],
+"mesh": "pieces/s_bend-42a57d51.glb?v=4bd3663f",
+"thumb": "thumbs/s_bend-42a57d51.png?v=107ffae2"
 },
 {
 "id": "viaduct-3a2c9b89",
@@ -1162,13 +1180,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/viaduct-3a2c9b89.3mf"
+"3mf": "files/viaduct-3a2c9b89.3mf?v=c20dd235",
+"3mf_mirror": "files/viaduct-3a2c9b89-mirror.3mf?v=2c507bc7"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/viaduct-3a2c9b89.glb",
-"thumb": "thumbs/viaduct-3a2c9b89.png"
+"faceted": [],
+"mesh": "pieces/viaduct-3a2c9b89.glb?v=c5930c3e",
+"thumb": "thumbs/viaduct-3a2c9b89.png?v=897f26f0"
 },
 {
 "id": "viaduct-dad8ad8d",
@@ -1255,13 +1275,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/viaduct-dad8ad8d.3mf"
+"3mf": "files/viaduct-dad8ad8d.3mf?v=3be9c322",
+"3mf_mirror": "files/viaduct-dad8ad8d-mirror.3mf?v=c74b59de"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/viaduct-dad8ad8d.glb",
-"thumb": "thumbs/viaduct-dad8ad8d.png"
+"faceted": [],
+"mesh": "pieces/viaduct-dad8ad8d.glb?v=66514afa",
+"thumb": "thumbs/viaduct-dad8ad8d.png?v=dd84b47c"
 },
 {
 "id": "viaduct-2777e46c",
@@ -1348,13 +1370,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/viaduct-2777e46c.3mf"
+"3mf": "files/viaduct-2777e46c.3mf?v=aae1c827",
+"3mf_mirror": "files/viaduct-2777e46c-mirror.3mf?v=b992958a"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": true,
-"mesh": "pieces/viaduct-2777e46c.glb",
-"thumb": "thumbs/viaduct-2777e46c.png"
+"faceted": [],
+"mesh": "pieces/viaduct-2777e46c.glb?v=e966b952",
+"thumb": "thumbs/viaduct-2777e46c.png?v=430c96f9"
 },
 {
 "id": "viaduct-c1bb9519",
@@ -1441,13 +1465,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/viaduct-c1bb9519.3mf"
+"3mf": "files/viaduct-c1bb9519.3mf?v=b0c3233d",
+"3mf_mirror": "files/viaduct-c1bb9519-mirror.3mf?v=9d1911bc"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": true,
-"mesh": "pieces/viaduct-c1bb9519.glb",
-"thumb": "thumbs/viaduct-c1bb9519.png"
+"faceted": [],
+"mesh": "pieces/viaduct-c1bb9519.glb?v=0e67fe24",
+"thumb": "thumbs/viaduct-c1bb9519.png?v=a284b586"
 },
 {
 "id": "start_tower-cf37cab0",
@@ -1508,13 +1534,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/start_tower-cf37cab0.3mf"
+"3mf": "files/start_tower-cf37cab0.3mf?v=b21faaa8",
+"3mf_mirror": "files/start_tower-cf37cab0-mirror.3mf?v=4bf96761"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/start_tower-cf37cab0.glb",
-"thumb": "thumbs/start_tower-cf37cab0.png"
+"faceted": [],
+"mesh": "pieces/start_tower-cf37cab0.glb?v=28992cf1",
+"thumb": "thumbs/start_tower-cf37cab0.png?v=fdde7351"
 },
 {
 "id": "end_bumper-7787df14",
@@ -1574,13 +1602,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/end_bumper-7787df14.3mf"
+"3mf": "files/end_bumper-7787df14.3mf?v=aa1969dd",
+"3mf_mirror": "files/end_bumper-7787df14-mirror.3mf?v=a0fc0f68"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/end_bumper-7787df14.glb",
-"thumb": "thumbs/end_bumper-7787df14.png"
+"faceted": [],
+"mesh": "pieces/end_bumper-7787df14.glb?v=45f364cf",
+"thumb": "thumbs/end_bumper-7787df14.png?v=0644cfb3"
 },
 {
 "id": "girder_bridge-82f01ee8",
@@ -1663,13 +1693,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/girder_bridge-82f01ee8.3mf"
+"3mf": "files/girder_bridge-82f01ee8.3mf?v=63a77272",
+"3mf_mirror": "files/girder_bridge-82f01ee8-mirror.3mf?v=a5145a82"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/girder_bridge-82f01ee8.glb",
-"thumb": "thumbs/girder_bridge-82f01ee8.png"
+"faceted": [],
+"mesh": "pieces/girder_bridge-82f01ee8.glb?v=5e9ae9a2",
+"thumb": "thumbs/girder_bridge-82f01ee8.png?v=4cb638cc"
 },
 {
 "id": "koaxke_bridge_65-eaa8d3ad",
@@ -1751,8 +1783,9 @@
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/koaxke_bridge_65-eaa8d3ad.glb",
-"thumb": "thumbs/koaxke_bridge_65-eaa8d3ad.png"
+"faceted": [],
+"mesh": "pieces/koaxke_bridge_65-eaa8d3ad.glb?v=d05336a0",
+"thumb": "thumbs/koaxke_bridge_65-eaa8d3ad.png?v=7ca0801f"
 },
 {
 "id": "cliff_road-de8dc3ad",
@@ -1842,13 +1875,19 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/cliff_road-de8dc3ad.3mf"
+"3mf": "files/cliff_road-de8dc3ad.3mf?v=ca9c55de",
+"3mf_mirror": "files/cliff_road-de8dc3ad-mirror.3mf?v=9276257f"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/cliff_road-de8dc3ad.glb",
-"thumb": "thumbs/cliff_road-de8dc3ad.png"
+"faceted": [
+"blue",
+"green",
+"white"
+],
+"mesh": "pieces/cliff_road-de8dc3ad.glb?v=c730ae61",
+"thumb": "thumbs/cliff_road-de8dc3ad.png?v=9f7e5c68"
 },
 {
 "id": "cliff_road-cc89a62b",
@@ -1927,7 +1966,7 @@
 237,
 178
 ],
-"grams": 987,
+"grams": 994,
 "colours": [
 "blue",
 "black",
@@ -1938,13 +1977,19 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/cliff_road-cc89a62b.3mf"
+"3mf": "files/cliff_road-cc89a62b.3mf?v=c5f0eec1",
+"3mf_mirror": "files/cliff_road-cc89a62b-mirror.3mf?v=a20c8271"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": true,
-"mesh": "pieces/cliff_road-cc89a62b.glb",
-"thumb": "thumbs/cliff_road-cc89a62b.png"
+"faceted": [
+"blue",
+"green",
+"white"
+],
+"mesh": "pieces/cliff_road-cc89a62b.glb?v=10c130cb",
+"thumb": "thumbs/cliff_road-cc89a62b.png?v=476c9f6b"
 },
 {
 "id": "rock_tunnel-215775d6",
@@ -2026,7 +2071,7 @@
 139,
 211
 ],
-"grams": 769,
+"grams": 767,
 "colours": [
 "black",
 "green",
@@ -2036,13 +2081,18 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-215775d6.3mf"
+"3mf": "files/rock_tunnel-215775d6.3mf?v=626489dd",
+"3mf_mirror": "files/rock_tunnel-215775d6-mirror.3mf?v=23f91ea1"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/rock_tunnel-215775d6.glb",
-"thumb": "thumbs/rock_tunnel-215775d6.png"
+"faceted": [
+"green",
+"white"
+],
+"mesh": "pieces/rock_tunnel-215775d6.glb?v=702f5097",
+"thumb": "thumbs/rock_tunnel-215775d6.png?v=df25140e"
 },
 {
 "id": "rock_tunnel-f640d5d2",
@@ -2124,7 +2174,7 @@
 138,
 147
 ],
-"grams": 463,
+"grams": 460,
 "colours": [
 "black",
 "green",
@@ -2134,13 +2184,18 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-f640d5d2.3mf"
+"3mf": "files/rock_tunnel-f640d5d2.3mf?v=e3f00635",
+"3mf_mirror": "files/rock_tunnel-f640d5d2-mirror.3mf?v=391dc326"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/rock_tunnel-f640d5d2.glb",
-"thumb": "thumbs/rock_tunnel-f640d5d2.png"
+"faceted": [
+"green",
+"white"
+],
+"mesh": "pieces/rock_tunnel-f640d5d2.glb?v=410c6295",
+"thumb": "thumbs/rock_tunnel-f640d5d2.png?v=68980b69"
 },
 {
 "id": "rock_tunnel-b4bebbca",
@@ -2222,7 +2277,7 @@
 226,
 215
 ],
-"grams": 945,
+"grams": 943,
 "colours": [
 "black",
 "green",
@@ -2232,13 +2287,18 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-b4bebbca.3mf"
+"3mf": "files/rock_tunnel-b4bebbca.3mf?v=9d79cc54",
+"3mf_mirror": "files/rock_tunnel-b4bebbca-mirror.3mf?v=99d33243"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": true,
-"mesh": "pieces/rock_tunnel-b4bebbca.glb",
-"thumb": "thumbs/rock_tunnel-b4bebbca.png"
+"faceted": [
+"green",
+"white"
+],
+"mesh": "pieces/rock_tunnel-b4bebbca.glb?v=30173b3c",
+"thumb": "thumbs/rock_tunnel-b4bebbca.png?v=cd2c66dd"
 },
 {
 "id": "rock_tunnel-53b4c647",
@@ -2330,13 +2390,18 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-53b4c647.3mf"
+"3mf": "files/rock_tunnel-53b4c647.3mf?v=f021e1d9",
+"3mf_mirror": "files/rock_tunnel-53b4c647-mirror.3mf?v=98bd7a4e"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/rock_tunnel-53b4c647.glb",
-"thumb": "thumbs/rock_tunnel-53b4c647.png"
+"faceted": [
+"green",
+"white"
+],
+"mesh": "pieces/rock_tunnel-53b4c647.glb?v=af3ae738",
+"thumb": "thumbs/rock_tunnel-53b4c647.png?v=eddf613e"
 },
 {
 "id": "mountain_tunnel-4070f22f",
@@ -2420,13 +2485,18 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/mountain_tunnel-4070f22f.3mf"
+"3mf": "files/mountain_tunnel-4070f22f.3mf?v=4e93239d",
+"3mf_mirror": "files/mountain_tunnel-4070f22f-mirror.3mf?v=3b0e6ff4"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/mountain_tunnel-4070f22f.glb",
-"thumb": "thumbs/mountain_tunnel-4070f22f.png"
+"faceted": [
+"white",
+"green"
+],
+"mesh": "pieces/mountain_tunnel-4070f22f.glb?v=353f91c6",
+"thumb": "thumbs/mountain_tunnel-4070f22f.png?v=dfb7edc5"
 },
 {
 "id": "brio_straight-552dbdce",
@@ -2508,16 +2578,17 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_straight-552dbdce.3mf"
+"3mf": "files/brio_straight-552dbdce.3mf?v=9e353aa2"
 },
 "custom_length": [
-30,
+45,
 300
 ],
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/brio_straight-552dbdce.glb",
-"thumb": "thumbs/brio_straight-552dbdce.png"
+"faceted": [],
+"mesh": "pieces/brio_straight-552dbdce.glb?v=b1f4ce71",
+"thumb": "thumbs/brio_straight-552dbdce.png?v=4d1b74bc"
 },
 {
 "id": "brio_straight-c227df07",
@@ -2599,16 +2670,17 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_straight-c227df07.3mf"
+"3mf": "files/brio_straight-c227df07.3mf?v=357504bf"
 },
 "custom_length": [
-30,
+45,
 300
 ],
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/brio_straight-c227df07.glb",
-"thumb": "thumbs/brio_straight-c227df07.png"
+"faceted": [],
+"mesh": "pieces/brio_straight-c227df07.glb?v=6f14f06f",
+"thumb": "thumbs/brio_straight-c227df07.png?v=5b180958"
 },
 {
 "id": "brio_straight-545feb7f",
@@ -2690,16 +2762,17 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_straight-545feb7f.3mf"
+"3mf": "files/brio_straight-545feb7f.3mf?v=bc71ebe3"
 },
 "custom_length": [
-30,
+45,
 300
 ],
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/brio_straight-545feb7f.glb",
-"thumb": "thumbs/brio_straight-545feb7f.png"
+"faceted": [],
+"mesh": "pieces/brio_straight-545feb7f.glb?v=dacfc7a3",
+"thumb": "thumbs/brio_straight-545feb7f.png?v=e2c6a403"
 },
 {
 "id": "brio_straight-6f5b6557",
@@ -2781,16 +2854,17 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_straight-6f5b6557.3mf"
+"3mf": "files/brio_straight-6f5b6557.3mf?v=773b8fd5"
 },
 "custom_length": [
-30,
+45,
 300
 ],
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/brio_straight-6f5b6557.glb",
-"thumb": "thumbs/brio_straight-6f5b6557.png"
+"faceted": [],
+"mesh": "pieces/brio_straight-6f5b6557.glb?v=f1e3d4d2",
+"thumb": "thumbs/brio_straight-6f5b6557.png?v=37314fed"
 },
 {
 "id": "brio_curve-e569f4a7",
@@ -2871,13 +2945,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_curve-e569f4a7.3mf"
+"3mf": "files/brio_curve-e569f4a7.3mf?v=8f2c3acc",
+"3mf_mirror": "files/brio_curve-e569f4a7-mirror.3mf?v=1e9ad40b"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/brio_curve-e569f4a7.glb",
-"thumb": "thumbs/brio_curve-e569f4a7.png"
+"faceted": [],
+"mesh": "pieces/brio_curve-e569f4a7.glb?v=f86525f4",
+"thumb": "thumbs/brio_curve-e569f4a7.png?v=4f0f8331"
 },
 {
 "id": "brio_curve-4cfe7c3f",
@@ -2958,13 +3034,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_curve-4cfe7c3f.3mf"
+"3mf": "files/brio_curve-4cfe7c3f.3mf?v=d824d955",
+"3mf_mirror": "files/brio_curve-4cfe7c3f-mirror.3mf?v=d56a9a3b"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/brio_curve-4cfe7c3f.glb",
-"thumb": "thumbs/brio_curve-4cfe7c3f.png"
+"faceted": [],
+"mesh": "pieces/brio_curve-4cfe7c3f.glb?v=09ef271f",
+"thumb": "thumbs/brio_curve-4cfe7c3f.png?v=d73ae37b"
 },
 {
 "id": "brio_switch-235bfe87",
@@ -3064,13 +3142,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_switch-235bfe87.3mf"
+"3mf": "files/brio_switch-235bfe87.3mf?v=a0fce357",
+"3mf_mirror": "files/brio_switch-235bfe87-mirror.3mf?v=66f79394"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/brio_switch-235bfe87.glb",
-"thumb": "thumbs/brio_switch-235bfe87.png"
+"faceted": [],
+"mesh": "pieces/brio_switch-235bfe87.glb?v=5fbf5c6e",
+"thumb": "thumbs/brio_switch-235bfe87.png?v=8b8b12b6"
 },
 {
 "id": "brio_ascending-b5f2948d",
@@ -3152,13 +3232,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_ascending-b5f2948d.3mf"
+"3mf": "files/brio_ascending-b5f2948d.3mf?v=087929a8",
+"3mf_mirror": "files/brio_ascending-b5f2948d-mirror.3mf?v=e6254047"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/brio_ascending-b5f2948d.glb",
-"thumb": "thumbs/brio_ascending-b5f2948d.png"
+"faceted": [],
+"mesh": "pieces/brio_ascending-b5f2948d.glb?v=79f8ed5f",
+"thumb": "thumbs/brio_ascending-b5f2948d.png?v=6d2018e5"
 },
 {
 "id": "brio_ascending-5919407a",
@@ -3240,13 +3322,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_ascending-5919407a.3mf"
+"3mf": "files/brio_ascending-5919407a.3mf?v=f16867db",
+"3mf_mirror": "files/brio_ascending-5919407a-mirror.3mf?v=5202e7f8"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/brio_ascending-5919407a.glb",
-"thumb": "thumbs/brio_ascending-5919407a.png"
+"faceted": [],
+"mesh": "pieces/brio_ascending-5919407a.glb?v=e3a056c0",
+"thumb": "thumbs/brio_ascending-5919407a.png?v=77302fdc"
 },
 {
 "id": "brio_overpass-0704b7b2",
@@ -3328,13 +3412,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_overpass-0704b7b2.3mf"
+"3mf": "files/brio_overpass-0704b7b2.3mf?v=6f2a275d",
+"3mf_mirror": "files/brio_overpass-0704b7b2-mirror.3mf?v=7eba38e0"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/brio_overpass-0704b7b2.glb",
-"thumb": "thumbs/brio_overpass-0704b7b2.png"
+"faceted": [],
+"mesh": "pieces/brio_overpass-0704b7b2.glb?v=b85340fb",
+"thumb": "thumbs/brio_overpass-0704b7b2.png?v=7143fd8a"
 },
 {
 "id": "brio_buffer-a5f4ce76",
@@ -3393,13 +3479,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_buffer-a5f4ce76.3mf"
+"3mf": "files/brio_buffer-a5f4ce76.3mf?v=66050115",
+"3mf_mirror": "files/brio_buffer-a5f4ce76-mirror.3mf?v=070114aa"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/brio_buffer-a5f4ce76.glb",
-"thumb": "thumbs/brio_buffer-a5f4ce76.png"
+"faceted": [],
+"mesh": "pieces/brio_buffer-a5f4ce76.glb?v=b49c8d8a",
+"thumb": "thumbs/brio_buffer-a5f4ce76.png?v=bc1872b8"
 },
 {
 "id": "junction_hall-a31b941c",
@@ -3526,13 +3614,14 @@
 "mirror_note": "its name lettering would read backwards; turn it around instead (join it by its other ends)",
 "personal": false,
 "files": {
-"3mf": "files/junction_hall-a31b941c.3mf"
+"3mf": "files/junction_hall-a31b941c.3mf?v=6741d6bc"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/junction_hall-a31b941c.glb",
-"thumb": "thumbs/junction_hall-a31b941c.png"
+"faceted": [],
+"mesh": "pieces/junction_hall-a31b941c.glb?v=15f9cb82",
+"thumb": "thumbs/junction_hall-a31b941c.png?v=f6be340c"
 },
 {
 "id": "central_station-86156ae6",
@@ -3656,13 +3745,14 @@
 "mirror_note": "its name lettering would read backwards; turn it around instead (join it by its other ends)",
 "personal": false,
 "files": {
-"3mf": "files/central_station-86156ae6.3mf"
+"3mf": "files/central_station-86156ae6.3mf?v=3fb5dda4"
 },
 "custom_length": null,
 "hidden": false,
 "default_mirror": false,
-"mesh": "pieces/central_station-86156ae6.glb",
-"thumb": "thumbs/central_station-86156ae6.png"
+"faceted": [],
+"mesh": "pieces/central_station-86156ae6.glb?v=8c8fe5c0",
+"thumb": "thumbs/central_station-86156ae6.png?v=44961c5b"
 },
 {
 "id": "viaduct-be5fa5bc",
@@ -3749,38 +3839,40 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/viaduct-be5fa5bc.3mf"
+"3mf": "files/viaduct-be5fa5bc.3mf?v=c5a3ad59",
+"3mf_mirror": "files/viaduct-be5fa5bc-mirror.3mf?v=58d99820"
 },
 "custom_length": null,
 "hidden": true,
 "default_mirror": false,
-"mesh": "pieces/viaduct-be5fa5bc.glb",
-"thumb": "thumbs/viaduct-be5fa5bc.png"
+"faceted": [],
+"mesh": "pieces/viaduct-be5fa5bc.glb?v=eb9dc090",
+"thumb": "thumbs/viaduct-be5fa5bc.png?v=0fdab865"
 }
 ],
 "examples": [
 {
 "id": "cliffs_and_tunnels",
 "name": "Cliffs and Tunnels",
-"file": "examples/cliffs_and_tunnels.json",
+"file": "examples/cliffs_and_tunnels.json?v=146c90f1",
 "pieces": 37
 },
 {
 "id": "over_and_under",
 "name": "Over and Under",
-"file": "examples/over_and_under.json",
+"file": "examples/over_and_under.json?v=0674c4c1",
 "pieces": 36
 },
 {
 "id": "over_and_under_sturdy_bridge",
 "name": "Over and Under (sturdy bridge)",
-"file": "examples/over_and_under_sturdy_bridge.json",
+"file": "examples/over_and_under_sturdy_bridge.json?v=5f152662",
 "pieces": 36
 },
 {
 "id": "central_loops",
 "name": "Central Station test loops",
-"file": "examples/central_loops.json",
+"file": "examples/central_loops.json?v=0c2f035f",
 "pieces": 16
 }
 ],
