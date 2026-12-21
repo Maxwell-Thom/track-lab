@@ -84,9 +84,16 @@ h1 { font-size: 22px; font-weight: 700; } h2 { font-size: 15px; font-weight: 700
 .big.alt { background: var(--card); color: var(--ink); } .half .big.alt { background: var(--bg); }
 .find { display: flex; align-items: center; gap: 10px; height: 48px; background: var(--card); border-radius: 15px; padding: 0 14px; color: var(--mut); } .find input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-size: 16px; color: var(--ink); -webkit-user-select: text; user-select: text; }
 .tabs { display: flex; background: #DFE4EB; border-radius: 15px; padding: 3px; } .tabs button { flex: 1; height: 42px; border-radius: 12px; font-size: 15px; font-weight: 600; color: #3B414B; } .tabs button[aria-pressed=true] { background: #fff; color: var(--ink); font-weight: 700; }
-.fam { display: flex; gap: 12px; align-items: center; background: var(--card); border-radius: 19px; padding: 11px 12px; } .fam .sw { width: 50px; height: 50px; border-radius: 14px; background: #F4F6F9; display: grid; place-items: center; flex: none; }
-.fam .r { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; } .fam b { font-size: 15px; font-weight: 700; } .sz { display: flex; flex-wrap: wrap; gap: 6px; }
-.sz button { height: 44px; min-width: 48px; padding: 0 12px; border-radius: 12px; background: var(--bg); font-size: 14px; font-weight: 600; }
+.ftop { display: flex; gap: 8px; position: sticky; top: -4px; z-index: 2; background: var(--bg); margin: -4px -12px 0; padding: 4px 12px 8px; } .ftop .find { flex: 1; min-width: 0; } .ftop .sys { background: #DFE4EB; border-radius: 15px; } .ftop .sys button { min-width: 50px; padding: 0 10px; border-radius: 12px; }
+.cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 6px; } .cats button { height: 62px; border-radius: 15px; background: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 600; letter-spacing: -.1px; } .cats button .ic { width: 30px; height: 30px; }
+.cats button[aria-pressed=true] { background: var(--ink); color: #fff; }
+#found { display: flex; flex-direction: column; gap: 14px; } #found h2 { margin: 6px 4px 7px; font-size: 16px; color: var(--ink); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(106px, 1fr)); gap: 8px; } .lines { display: flex; flex-direction: column; gap: 7px; }
+.card { position: relative; background: var(--card); border-radius: 17px; overflow: hidden; } .card .see { display: flex; flex-direction: column; width: 100%; height: 100%; text-align: left; padding-bottom: 9px; }
+.card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #D3D8DF; margin-bottom: 7px; } .card b { font-size: 13.5px; font-weight: 700; line-height: 1.2; padding: 0 9px; } .card span { font-size: 12px; color: var(--mut); padding: 2px 9px 0; line-height: 1.2; }
+.card .add { position: absolute; right: 0; top: 0; width: 46px; height: 46px; display: grid; place-items: center; } .card .add .ic { width: 32px; height: 32px; padding: 7px; border-radius: 11px; background: var(--ink); color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.card.no img { opacity: .45; } .card.no .add .ic { background: #8E96A3; }
+.item .sw { width: 44px; height: 44px; border-radius: 13px; background: var(--bg); display: grid; place-items: center; flex: none; } button.item { width: 100%; }
 .item { display: flex; align-items: center; gap: 12px; background: var(--card); border-radius: 19px; padding: 9px; text-align: left; } .half .item { background: var(--bg); }
 .item img { width: 88px; height: 66px; border-radius: 13px; object-fit: cover; background: #E3E7ED; flex: none; } .item .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; text-align: left; } .item .tx b { font-size: 15.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .item .tx span { font-size: 13px; color: var(--mut); }
 .item > button.go { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; } .item .ib { width: 44px; height: 44px; }
@@ -94,7 +101,7 @@ h1 { font-size: 22px; font-weight: 700; } h2 { font-size: 15px; font-weight: 700
 .half .two button { background: var(--bg); }
 .wrn { display: flex; gap: 12px; padding: 12px; background: #FFF4DE; border-radius: 18px; } .wrn .sw { width: 46px; height: 46px; border-radius: 14px; background: #fff; display: grid; place-items: center; flex: none; } .wrn .r { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; } .wrn b { font-size: 15px; } .wrn p { font-size: 14px; line-height: 1.35; color: #5C3A06; margin-top: 2px; }
 .wrn .bt { display: flex; gap: 8px; } .wrn .bt button { height: 44px; padding: 0 15px; border-radius: 13px; font-size: 14px; font-weight: 600; } .wrn .bt button.do { background: var(--ink); color: #fff; font-weight: 700; }
-.hero { width: 100%; max-height: 38vh; object-fit: contain; border-radius: 19px; background: #F4F5F7; }
+.hero { width: 100%; height: min(38vh, 300px); object-fit: cover; border-radius: 19px; background: #F4F5F7; }
 .note { font-size: 14px; line-height: 1.4; color: var(--mut); padding: 0 4px; } .facts { display: flex; flex-wrap: wrap; gap: 7px; } .facts span { background: var(--card); border-radius: 11px; padding: 8px 12px; font-size: 14px; font-weight: 600; } .half .facts span { background: var(--bg); }
 .dots { display: inline-flex; gap: 4px; vertical-align: -2px; } .dots i { width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.16); }
 .name { width: 100%; height: 54px; border: 0; border-radius: 16px; background: var(--bg); padding: 0 16px; font-size: 17px; font-weight: 600; -webkit-user-select: text; user-select: text; }
