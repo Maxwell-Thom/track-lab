@@ -11,7 +11,7 @@
   567,
   248
  ],
- "grams": 2000,
+ "grams": 2004,
  "plates": [
   {
    "n": 1,
@@ -21,7 +21,7 @@
    "pieces": {
     "junction_hall": 1
    },
-   "grams": 446,
+   "grams": 448,
    "png": "plates/1.png",
    "file": "station.3mf"
   },
@@ -41,7 +41,7 @@
     "brio_buffer_A2": 1,
     "brio_peg_pair": 3
    },
-   "grams": 447,
+   "grams": 449,
    "png": "plates/2.png",
    "file": "plates/2.3mf"
   },
@@ -375,7 +375,7 @@
     40,
     66
    ],
-   "grams_each": 114,
+   "grams_each": 115,
    "personal": false,
    "stl": "parts/brio_overpass.stl"
   },
@@ -474,7 +474,7 @@
     172,
     248
    ],
-   "grams_each": 446,
+   "grams_each": 448,
    "personal": false,
    "stl": null
   }

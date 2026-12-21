@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -66,10 +67,7 @@ function runTweens(now) {
 let shift = 0, shiftTarget = 0;
 const SIDE = 428;                                    // desktop: the sheet is a panel on the right
 const side = () => innerWidth >= 900 ? SIDE : 0;
-function peekPx() {
-  const c = $('#card');
-  return 118 + (c && !c.hidden ? c.offsetHeight + 10 : 0);
-}
+function peekPx() { return 118; }
 function syncPeek() { $('#sheet').style.setProperty('--peek', `calc(${peekPx()}px + var(--safe-b))`); resize(); }
 function sheetCover() {
   if (innerWidth >= 900) return 0;
@@ -155,8 +153,8 @@ async function load(pid) {
     while (n && !inst) { const id = (n.name || '').split('~')[0]; if (typeOf.has(id)) inst = id; n = n.parent; }
     const c = o.material.color.clone();
     if (trimeshMade) c.convertSRGBToLinear();          // trimesh writes sRGB bytes where glTF wants linear
-    o.material = new THREE.MeshStandardMaterial({ color: c, roughness: 0.6, metalness: 0, transparent: true, opacity: 1,
-      flatShading: !o.geometry.attributes.normal });
+    o.geometry = toCreasedNormals(o.geometry, THREE.MathUtils.degToRad(28));   // sharp edges stay sharp
+    o.material = new THREE.MeshStandardMaterial({ color: c, roughness: 0.6, metalness: 0, transparent: true, opacity: 1 });
     o.castShadow = o.receiveShadow = true;
     o.userData = { inst, type: inst && typeOf.get(inst), fade: 1, fadeTo: 1, glow: 0 };
     meshes.push(o);
@@ -316,45 +314,68 @@ document.querySelectorAll('#tabs [data-tab]').forEach(b => b.onclick = () => {
   showTab(b.dataset.tab); if ($('#sheet').dataset.state === 'peek') setSheet('half');
 });
 (() => {
-  const sheet = $('#sheet'), grip = $('#grip');
-  let y0 = 0, t0 = 0, base = 0, dragging = false;
+  const sheet = $('#sheet');
+  const handles = [$('#grip'), $('#tabs')];
+  let y0 = 0, t0 = 0, base = 0, dragging = false, moved = false;
   const states = () => ({ peek: innerHeight * 0.86 - peekPx(), half: innerHeight * 0.86 - innerHeight * 0.48, full: 0 });
-  grip.addEventListener('pointerdown', e => {
-    dragging = true; y0 = e.clientY; t0 = performance.now(); base = states()[sheet.dataset.state];
-    sheet.classList.add('dragging'); grip.setPointerCapture(e.pointerId);
-  });
-  grip.addEventListener('pointermove', e => {
+  const start = (y, target) => {
+    if (innerWidth >= 900) return false;
+    if (target.closest('button') && target.closest('#tabs')) return false;   // buttons keep their tap
+    dragging = true; moved = false; y0 = y; t0 = performance.now(); base = states()[sheet.dataset.state];
+    sheet.classList.add('dragging'); return true;
+  };
+  const move = y => {
     if (!dragging) return;
-    const y = Math.max(0, base + e.clientY - y0); sheet.style.transform = `translateY(${y}px)`;
-  });
-  const end = e => {
+    if (Math.abs(y - y0) > 4) moved = true;
+    sheet.style.transform = `translateY(${Math.max(0, base + y - y0)}px)`;
+  };
+  const end = y => {
     if (!dragging) return; dragging = false; sheet.classList.remove('dragging'); sheet.style.transform = '';
-    const dy = e.clientY - y0, v = dy / Math.max(1, performance.now() - t0), y = base + dy, s = states();
+    const dy = y - y0, v = dy / Math.max(1, performance.now() - t0), s = states(), at = base + dy;
     let next;
-    if (Math.abs(dy) < 6) next = sheet.dataset.state === 'peek' ? 'half' : 'peek';
-    else if (v > 0.6) next = sheet.dataset.state === 'full' ? 'half' : 'peek';
-    else if (v < -0.6) next = sheet.dataset.state === 'peek' ? 'half' : 'full';
-    else next = Object.entries(s).sort((a, b) => Math.abs(a[1] - y) - Math.abs(b[1] - y))[0][0];
+    if (!moved) next = sheet.dataset.state === 'peek' ? 'half' : 'peek';
+    else if (v > 0.5) next = sheet.dataset.state === 'full' ? 'half' : 'peek';
+    else if (v < -0.5) next = sheet.dataset.state === 'peek' ? 'half' : 'full';
+    else next = Object.entries(s).sort((a, b) => Math.abs(a[1] - at) - Math.abs(b[1] - at))[0][0];
     setSheet(next);
   };
-  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+  const usePointer = 'PointerEvent' in window;
+  for (const h of handles) {
+    if (usePointer) h.addEventListener('pointerdown', e => { if (start(e.clientY, e.target)) e.preventDefault(); });
+    else h.addEventListener('touchstart', e => { if (start(e.touches[0].clientY, e.target)) e.preventDefault(); }, { passive: false });
+  }
+  if (usePointer) {
+    addEventListener('pointermove', e => move(e.clientY));
+    addEventListener('pointerup', e => end(e.clientY));
+    addEventListener('pointercancel', e => end(e.clientY));
+  } else {
+    addEventListener('touchmove', e => { if (dragging) { e.preventDefault(); move(e.touches[0].clientY); } }, { passive: false });
+    addEventListener('touchend', e => end(e.changedTouches[0].clientY));
+  }
 })();
 
 // ---------------- tap to pick ----------------
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
-let down = null;
-canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
-canvas.addEventListener('pointerup', e => {
-  if (!down) return;
-  const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null;
-  if (moved > 8 || dt > 450) return;
-  ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+let down = null, lastPick = 0;
+function pickAt(x, y) {
+  if (!renderer || !meshes.length) return;
+  lastPick = performance.now();
+  const r = canvas.getBoundingClientRect();
+  ndc.set((x - r.left) / r.width * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
   camera.updateMatrixWorld();
   ray.setFromCamera(ndc, camera);
   const hit = ray.intersectObjects(meshes.filter(m => m.userData.fade > 0.5), false)[0];
   if (hit && hit.object.userData.type) select(hit.object.userData.type);
   else if (selected) clearSelection();
+}
+canvas.addEventListener('pointerdown', e => { if (e.isPrimary) down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+canvas.addEventListener('pointerup', e => {
+  if (!down || !e.isPrimary) return;
+  const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), dt = performance.now() - down.t; down = null;
+  if (moved > 10 || dt > 600) return;
+  pickAt(e.clientX, e.clientY);
 });
+canvas.addEventListener('click', e => { if (performance.now() - lastPick > 400) pickAt(e.clientX, e.clientY); });
 
 // ---------------- header buttons ----------------
 $('#b-home').onclick = () => { if (!project || !homeBox) return; clearSelection(); filter = null; renderHeader(); applyFades(); frameBox(homeBox, 1000, homeDir(homeBox)); };
