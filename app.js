@@ -7,6 +7,7 @@ import { ThreeMFLoader } from 'three/addons/loaders/3MFLoader.js';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { PLYLoader } from 'three/addons/loaders/PLYLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 THREE.Object3D.DEFAULT_UP.set(0, 0, 1);
 const $ = id => document.getElementById(id);
@@ -18,11 +19,32 @@ const stage = $('stage');
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.localClippingEnabled = true;
+renderer.toneMapping = THREE.NeutralToneMapping;   // keeps filament colours true; no ACES crush on darks
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 stage.prepend(renderer.domElement);
 const scene = new THREE.Scene();
-scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.1));
-const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(300, -400, 600); scene.add(sun);
-const fill = new THREE.DirectionalLight(0xffffff, 0.5); fill.position.set(-300, 300, 200); scene.add(fill);
+// studio lighting: image-based room light for soft fill and reflections, plus key / fill / rim
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb9b2a6, 0.7));
+const sun = new THREE.DirectionalLight(0xfff6ea, 2.4); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.6; sun.shadow.radius = 4;
+scene.add(sun, sun.target);
+const fill = new THREE.DirectionalLight(0xe8f0ff, 0.7); scene.add(fill, fill.target);
+const rim = new THREE.DirectionalLight(0xffffff, 1.0); scene.add(rim, rim.target);
+const catcher = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: 0.22 }));
+catcher.receiveShadow = true; scene.add(catcher);
+function placeLights(box) {
+  // lights follow the model so every size gets the same look; the key comes from the front-left, high
+  const c = box.getCenter(new THREE.Vector3()), r = Math.max(box.getSize(new THREE.Vector3()).length() / 2, 50);
+  const aim = (l, x, y, z) => { l.position.set(c.x + x * r, c.y + y * r, c.z + z * r); l.target.position.copy(c); };
+  aim(sun, -1.2, -1.6, 2.4); aim(fill, 1.8, -0.6, 0.8); aim(rim, 0.6, 2.0, 1.4);
+  const sc = sun.shadow.camera; sc.left = sc.bottom = -r * 1.3; sc.right = sc.top = r * 1.3; sc.near = r * 0.5; sc.far = r * 8; sc.updateProjectionMatrix();
+  catcher.scale.set(r * 8, r * 8, 1); catcher.position.set(c.x, c.y, box.min.z - 0.05);
+}
 const persp = new THREE.PerspectiveCamera(35, 1, 0.5, 200000);
 const ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, -100000, 100000);
 let camera = persp;
@@ -49,7 +71,14 @@ const loaders = {
   ply: buf => { const g = new PLYLoader().parse(buf); g.computeVertexNormals(); return meshFrom(g); },
   obj: buf => new OBJLoader().parse(new TextDecoder().decode(buf)),
   '3mf': buf => new ThreeMFLoader().parse(buf),
-  glb: buf => new Promise((ok, bad) => new GLTFLoader().parse(buf, '', g => { g.scene.rotation.x = Math.PI / 2; ok(g.scene); }, bad)),
+  glb: buf => new Promise((ok, bad) => new GLTFLoader().parse(buf, '', g => {
+    if (/trimesh/i.test(g.parser.json.asset?.generator || '')) g.scene.traverse(o => {
+      const a = o.isMesh && o.geometry.attributes.color; if (!a) return;
+      const n = a.count, out = new Float32Array(n * 3), col = new THREE.Color();
+      for (let i = 0; i < n; i++) { col.setRGB(a.getX(i), a.getY(i), a.getZ(i), THREE.SRGBColorSpace); out[i * 3] = col.r; out[i * 3 + 1] = col.g; out[i * 3 + 2] = col.b; }
+      o.geometry.setAttribute('color', new THREE.BufferAttribute(out, 3));
+    });
+    g.scene.rotation.x = Math.PI / 2; ok(g.scene); }, bad)),
   gltf: buf => loaders.glb(buf),
   step: buf => loadStep(buf), stp: buf => loadStep(buf),
 };
@@ -93,10 +122,12 @@ async function addFile(name, buf) {
   obj.traverse(o => {
     if (!o.isMesh) return;
     const keep = o.material && (o.material.vertexColors || o.material.userData?.fileColor || (o.material.color && ext !== 'stl' && ext !== 'ply' && o.material.color.getHex() !== 0xffffff));
-    const base = keep ? (o.material.userData?.fileColor || o.material.color) : new THREE.Color(color);
-    o.material = new THREE.MeshStandardMaterial({ color: base, roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide,
-      vertexColors: !!o.geometry.attributes.color && ext !== 'stl', clippingPlanes: [clip], wireframe: wire,
-      polygonOffset: true, polygonOffsetFactor: 1 });
+    const vc = !!o.geometry.attributes.color && ext !== 'stl';
+    const base = vc ? new THREE.Color(0xffffff) : keep ? (o.material.userData?.fileColor || o.material.color) : new THREE.Color(color);
+    // printed PLA: matte, non-metallic
+    o.material = new THREE.MeshStandardMaterial({ color: base, roughness: 0.62, metalness: 0, side: THREE.DoubleSide,
+      vertexColors: vc, clippingPlanes: [clip], wireframe: wire, polygonOffset: true, polygonOffsetFactor: 1 });
+    o.castShadow = o.receiveShadow = true;
     o.userData.keepColor = !!keep;
     const g = o.geometry; tris += g.index ? g.index.count / 3 : g.attributes.position.count / 3;
   });
@@ -115,6 +146,7 @@ async function openFiles(fileList) {
 
 // ---------- list ----------
 function renderList() {
+  document.body.classList.toggle('has-models', models.length > 0);
   if (!models.length) { $('list').innerHTML = '<li class="muted">Nothing loaded yet. Open a file or pick one from the gallery.</li>'; return; }
   $('list').innerHTML = models.map((m, i) => `<li data-i="${i}">
       <input type="checkbox" ${m.visible ? 'checked' : ''} aria-label="Show ${esc(m.name)}">
@@ -155,7 +187,7 @@ function fitBox(b, v = view) {
   camera.near = dist / 1000; camera.far = dist * 100; camera.updateProjectionMatrix();
   controls.update();
 }
-function fitAll(v) { fitBox(allBox(), v); }
+function fitAll(v) { const b = allBox(); placeLights(b); fitBox(b, v); }
 document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => fitAll(b.dataset.view)));
 $('ortho').addEventListener('click', e => {
   const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on);
@@ -246,12 +278,14 @@ addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classLi
 addEventListener('drop', e => { e.preventDefault(); document.body.classList.remove('dragging'); openFiles(e.dataTransfer.files); });
 
 // ---------- gallery ----------
+let galleryItems = [];
 async function loadGallery() {
   try {
-    const items = await (await fetch('models/index.json')).json();
+    const items = galleryItems = await (await fetch('models/index.json')).json();
     $('gallery').innerHTML = items.map((m, i) => `<li data-i="${i}"><span class="name">${esc(m.name)}<br><small>${esc(m.note || '')}</small></span></li>`).join('');
     $('gallery').onclick = async e => { const li = e.target.closest('li'); if (!li) return; const m = items[+li.dataset.i];
-      location.hash = 'm=' + encodeURIComponent(m.file); await fetchModel(m.file, m.name); };
+      const want = 'm=' + encodeURIComponent(m.file);
+      if (location.hash.slice(1) === want) await fetchModel(m.file, m.name); else location.hash = want; };  // hashchange loads it
     const h = new URLSearchParams(location.hash.slice(1)).get('m');
     if (h) { const m = items.find(x => x.file === h); if (m) fetchModel(m.file, m.name); }
   } catch { $('gallery').innerHTML = '<li class="muted">No gallery on this site.</li>'; }
@@ -262,6 +296,11 @@ async function fetchModel(file, name) {
   await addFile(file.split('/').pop(), buf);
 }
 
+addEventListener('hashchange', () => {
+  const h = new URLSearchParams(location.hash.slice(1)).get('m');
+  const m = h && galleryItems.find(x => x.file === h);
+  if (m) fetchModel(m.file, m.name);
+});
 function hud(html) { $('hud').innerHTML = html || 'Drag to orbit · right-drag to pan · scroll to zoom'; $('hud').hidden = false; }
 hud();
 updateBed(); fitAll(); loadGallery();
