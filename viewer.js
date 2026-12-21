@@ -20,16 +20,22 @@ const ICON = {
 
 // ---------------- renderer, studio light ----------------
 const canvas = $('#c');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.toneMapping = THREE.NeutralToneMapping;
-renderer.toneMappingExposure = 1.05;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+// No WebGL (old phone, locked-down browser): the parts list, plates and file sharing still work.
+let renderer = null;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+} catch (e) { console.warn('3D off:', e); document.body.classList.add('no3d'); }
 const scene = new THREE.Scene();
-const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.55;
+if (renderer) {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.55;
+}
 scene.add(new THREE.HemisphereLight(0xffffff, 0xb9b2a6, 0.7));
 const sun = new THREE.DirectionalLight(0xfff6ea, 2.3); sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.8; sun.shadow.radius = 4;
@@ -72,7 +78,7 @@ function sheetCover() {
 }
 function resize() {
   const w = innerWidth, h = innerHeight;
-  renderer.setSize(w, h, false);
+  if (renderer) renderer.setSize(w, h, false);
   camera.aspect = w / h; camera.updateProjectionMatrix();
   shiftTarget = Math.min(sheetCover(), h * 0.5) / 2;
 }
@@ -135,6 +141,10 @@ async function load(pid) {
   project.base = base;
   typeOf.clear();
   for (const t of project.types) for (const i of t.instances) typeOf.set(i, t);
+  if (!renderer) {                      // lists and files only
+    renderHeader(); renderParts(); renderPlates(); setSheet('half');
+    $('#loader').classList.add('done'); return;
+  }
   const g = await loader.loadAsync(base + 'scene.glb');
   root = g.scene;
   const trimeshMade = /trimesh/i.test(g.parser.json.asset?.generator || '');
@@ -347,7 +357,7 @@ canvas.addEventListener('pointerup', e => {
 });
 
 // ---------------- header buttons ----------------
-$('#b-home').onclick = () => { if (!project) return; clearSelection(); filter = null; renderHeader(); applyFades(); frameBox(homeBox, 1000, homeDir(homeBox)); };
+$('#b-home').onclick = () => { if (!project || !homeBox) return; clearSelection(); filter = null; renderHeader(); applyFades(); frameBox(homeBox, 1000, homeDir(homeBox)); };
 $('#b-projects').onclick = async () => {
   const list = await (await fetch('projects/index.json?v=' + Date.now())).json();
   const box = $('#projects'); box.hidden = false;
@@ -358,7 +368,7 @@ $('#b-projects').onclick = async () => {
 
 // ---------------- loop ----------------
 const clock = new THREE.Clock();
-renderer.setAnimationLoop(now => {
+renderer?.setAnimationLoop(now => {
   runTweens(now);
   const dt = Math.min(clock.getDelta(), 0.05);
   for (const m of meshes) {
@@ -374,6 +384,9 @@ renderer.setAnimationLoop(now => {
   renderer.render(scene, camera);
 });
 
+// never leave the spinner up: any startup failure shows what can still be shown
+addEventListener('error', () => $('#loader').classList.add('done'));
+addEventListener('unhandledrejection', () => $('#loader').classList.add('done'));
 resize();
 showTab('parts');
 load(new URLSearchParams(location.search).get('p') || 'over-and-under').catch(err => {
