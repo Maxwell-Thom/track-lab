@@ -73,6 +73,7 @@ const loaders = {
   '3mf': buf => new ThreeMFLoader().parse(buf),
   glb: buf => new Promise((ok, bad) => new GLTFLoader().parse(buf, '', g => {
     if (/trimesh/i.test(g.parser.json.asset?.generator || '')) g.scene.traverse(o => {
+      if (o.isMesh && o.material?.color && !o.material.userData.srgbFixed) { o.material.color.convertSRGBToLinear(); o.material.userData.srgbFixed = true; }
       const a = o.isMesh && o.geometry.attributes.color; if (!a) return;
       const n = a.count, out = new Float32Array(n * 3), col = new THREE.Color();
       for (let i = 0; i < n; i++) { col.setRGB(a.getX(i), a.getY(i), a.getZ(i), THREE.SRGBColorSpace); out[i * 3] = col.r; out[i * 3 + 1] = col.g; out[i * 3 + 2] = col.b; }
