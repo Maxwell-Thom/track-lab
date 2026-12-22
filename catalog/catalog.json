@@ -2,8 +2,8 @@
 "version": 2,
 "grid": 36,
 "cell": 5.0,
-"shapes": "shapes.json?v=e968e0a0",
-"mech": "mech.json?v=82ed71a0",
+"shapes": "shapes.json?v=69b6e16d",
+"mech": "mech.json?v=27bd5322",
 "filaments": {
 "blue": "#1E5AC8",
 "black": "#1C1C1E",
@@ -2124,7 +2124,7 @@
 17
 ],
 "grams": 92,
-"hours": 2.16,
+"hours": 2.17,
 "stands": -4.8,
 "colours": [
 "black",
@@ -2135,16 +2135,16 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_fork-18aabaee.3mf?v=67b6ef26",
-"3mf_mirror": "files/road_fork-18aabaee-mirror.3mf?v=68e08d3b"
+"3mf": "files/road_fork-18aabaee.3mf?v=e0227fc9",
+"3mf_mirror": "files/road_fork-18aabaee-mirror.3mf?v=af42fb80"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
 "pull": 3,
 "mech": true,
-"mesh": "pieces/road_fork-18aabaee.glb?v=63d185fd",
-"thumb": "thumbs/road_fork-18aabaee.jpg?v=3a858547"
+"mesh": "pieces/road_fork-18aabaee.glb?v=778939d5",
+"thumb": "thumbs/road_fork-18aabaee.jpg?v=66a981c3"
 },
 {
 "id": "road_fork-16f9b876",
@@ -2422,8 +2422,8 @@
 97,
 17
 ],
-"grams": 57,
-"hours": 1.59,
+"grams": 58,
+"hours": 1.62,
 "stands": -4.8,
 "colours": [
 "black",
@@ -2434,16 +2434,16 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_fork-16f9b876.3mf?v=92b89ebf",
-"3mf_mirror": "files/road_fork-16f9b876-mirror.3mf?v=2d4ccc8e"
+"3mf": "files/road_fork-16f9b876.3mf?v=2f7c5c3b",
+"3mf_mirror": "files/road_fork-16f9b876-mirror.3mf?v=905bced8"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
 "pull": 3,
 "mech": true,
-"mesh": "pieces/road_fork-16f9b876.glb?v=d91f5418",
-"thumb": "thumbs/road_fork-16f9b876.jpg?v=1b7d9d66"
+"mesh": "pieces/road_fork-16f9b876.glb?v=22c9d764",
+"thumb": "thumbs/road_fork-16f9b876.jpg?v=31a84bbe"
 },
 {
 "id": "road_crossing-d35a0a5d",
@@ -5690,22 +5690,22 @@
 "bounds": [
 [
 0.0,
--68.0,
+-67.0,
 -4.8
 ],
 [
 216.0,
-71.4,
-124.0
+75.3,
+126.1
 ]
 ],
 "size_mm": [
 216,
-139,
-129
+142,
+131
 ],
 "grams": 363,
-"hours": 8.86,
+"hours": 8.85,
 "stands": -4.8,
 "colours": [
 "black",
@@ -5717,8 +5717,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-d5a19fe6.3mf?v=7707056e",
-"3mf_mirror": "files/rock_tunnel-d5a19fe6-mirror.3mf?v=eb156a25"
+"3mf": "files/rock_tunnel-d5a19fe6.3mf?v=cd3795fa",
+"3mf_mirror": "files/rock_tunnel-d5a19fe6-mirror.3mf?v=f86ba047"
 },
 "hidden": false,
 "default_mirror": false,
@@ -5727,8 +5727,8 @@
 "green"
 ],
 "pull": 2,
-"mesh": "pieces/rock_tunnel-d5a19fe6.glb?v=89c50c63",
-"thumb": "thumbs/rock_tunnel-d5a19fe6.jpg?v=1c9eca1d"
+"mesh": "pieces/rock_tunnel-d5a19fe6.glb?v=375e7dd0",
+"thumb": "thumbs/rock_tunnel-d5a19fe6.jpg?v=4a20e715"
 },
 {
 "id": "rock_tunnel-01c3d563",
@@ -5932,22 +5932,22 @@
 "bounds": [
 [
 0.0,
--72.5,
+-69.3,
 -4.8
 ],
 [
-248.0,
+248.8,
 180.0,
-124.6
+126.7
 ]
 ],
 "size_mm": [
-248,
-252,
-129
+249,
+249,
+131
 ],
-"grams": 538,
-"hours": 11.71,
+"grams": 553,
+"hours": 11.96,
 "stands": -4.8,
 "colours": [
 "black",
@@ -5959,8 +5959,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-01c3d563.3mf?v=cc806f41",
-"3mf_mirror": "files/rock_tunnel-01c3d563-mirror.3mf?v=625f1ee9"
+"3mf": "files/rock_tunnel-01c3d563.3mf?v=20f6dd39",
+"3mf_mirror": "files/rock_tunnel-01c3d563-mirror.3mf?v=51200a13"
 },
 "hidden": false,
 "default_mirror": true,
@@ -5969,8 +5969,8 @@
 "green"
 ],
 "pull": 2,
-"mesh": "pieces/rock_tunnel-01c3d563.glb?v=bb729842",
-"thumb": "thumbs/rock_tunnel-01c3d563.jpg?v=2c04d677"
+"mesh": "pieces/rock_tunnel-01c3d563.glb?v=3a475bd1",
+"thumb": "thumbs/rock_tunnel-01c3d563.jpg?v=3c088c66"
 },
 {
 "id": "rock_tunnel-83f68c5e",
@@ -6144,22 +6144,22 @@
 "bounds": [
 [
 0.0,
--68.7,
+-67.0,
 -92.8
 ],
 [
 218.9,
-71.6,
-81.6
+71.9,
+84.2
 ]
 ],
 "size_mm": [
 219,
-140,
-174
+139,
+177
 ],
-"grams": 517,
-"hours": 15.4,
+"grams": 518,
+"hours": 15.46,
 "stands": -92.8,
 "colours": [
 "black",
@@ -6171,8 +6171,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-83f68c5e.3mf?v=ad86d095",
-"3mf_mirror": "files/rock_tunnel-83f68c5e-mirror.3mf?v=cd74e874"
+"3mf": "files/rock_tunnel-83f68c5e.3mf?v=5115fa82",
+"3mf_mirror": "files/rock_tunnel-83f68c5e-mirror.3mf?v=28af8ca6"
 },
 "hidden": false,
 "default_mirror": false,
@@ -6181,8 +6181,8 @@
 "green"
 ],
 "pull": 2,
-"mesh": "pieces/rock_tunnel-83f68c5e.glb?v=2823620a",
-"thumb": "thumbs/rock_tunnel-83f68c5e.jpg?v=df81b85f"
+"mesh": "pieces/rock_tunnel-83f68c5e.glb?v=1e7b1110",
+"thumb": "thumbs/rock_tunnel-83f68c5e.jpg?v=52a49623"
 },
 {
 "id": "rock_tunnel-460e15d0",
@@ -6356,22 +6356,22 @@
 "bounds": [
 [
 -14.2,
--67.4,
+-68.1,
 -48.8
 ],
 [
 216.0,
-73.1,
-66.6
+72.5,
+88.4
 ]
 ],
 "size_mm": [
 230,
-140,
-115
+141,
+137
 ],
-"grams": 408,
-"hours": 11.68,
+"grams": 433,
+"hours": 13.08,
 "stands": -48.8,
 "colours": [
 "black",
@@ -6383,8 +6383,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-460e15d0.3mf?v=271c134e",
-"3mf_mirror": "files/rock_tunnel-460e15d0-mirror.3mf?v=fa8030c1"
+"3mf": "files/rock_tunnel-460e15d0.3mf?v=b888cd86",
+"3mf_mirror": "files/rock_tunnel-460e15d0-mirror.3mf?v=4d146444"
 },
 "hidden": false,
 "default_mirror": false,
@@ -6393,8 +6393,8 @@
 "green"
 ],
 "pull": 2,
-"mesh": "pieces/rock_tunnel-460e15d0.glb?v=eee7c2eb",
-"thumb": "thumbs/rock_tunnel-460e15d0.jpg?v=489cab06"
+"mesh": "pieces/rock_tunnel-460e15d0.glb?v=fa3e23fe",
+"thumb": "thumbs/rock_tunnel-460e15d0.jpg?v=fd6cdfdd"
 },
 {
 "id": "rock_tunnel-0b81f57f",
@@ -6603,22 +6603,22 @@
 "bounds": [
 [
 0.0,
--70.9,
+-72.2,
 -92.8
 ],
 [
-249.1,
+251.4,
 182.9,
-84.4
+115.0
 ]
 ],
 "size_mm": [
-249,
-254,
-177
+251,
+255,
+208
 ],
-"grams": 760,
-"hours": 20.23,
+"grams": 777,
+"hours": 21.18,
 "stands": -92.8,
 "colours": [
 "black",
@@ -6630,8 +6630,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-0b81f57f.3mf?v=2754d4e0",
-"3mf_mirror": "files/rock_tunnel-0b81f57f-mirror.3mf?v=fa80f1ad"
+"3mf": "files/rock_tunnel-0b81f57f.3mf?v=241a9e2e",
+"3mf_mirror": "files/rock_tunnel-0b81f57f-mirror.3mf?v=0e2badf1"
 },
 "hidden": false,
 "default_mirror": true,
@@ -6640,8 +6640,8 @@
 "green"
 ],
 "pull": 2,
-"mesh": "pieces/rock_tunnel-0b81f57f.glb?v=2fe193fb",
-"thumb": "thumbs/rock_tunnel-0b81f57f.jpg?v=f65c4541"
+"mesh": "pieces/rock_tunnel-0b81f57f.glb?v=b20472dc",
+"thumb": "thumbs/rock_tunnel-0b81f57f.jpg?v=b9d21e15"
 },
 {
 "id": "rock_tunnel-b81d942c",
@@ -6850,22 +6850,22 @@
 "bounds": [
 [
 -14.2,
--71.1,
+-69.1,
 -48.8
 ],
 [
-248.6,
+252.3,
 180.0,
-101.9
+97.3
 ]
 ],
 "size_mm": [
-263,
-251,
-151
+266,
+249,
+146
 ],
-"grams": 614,
-"hours": 15.32,
+"grams": 625,
+"hours": 15.68,
 "stands": -48.8,
 "colours": [
 "black",
@@ -6877,8 +6877,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-b81d942c.3mf?v=3c4b4442",
-"3mf_mirror": "files/rock_tunnel-b81d942c-mirror.3mf?v=634c5a1c"
+"3mf": "files/rock_tunnel-b81d942c.3mf?v=d8ae13f9",
+"3mf_mirror": "files/rock_tunnel-b81d942c-mirror.3mf?v=cbf29cf3"
 },
 "hidden": false,
 "default_mirror": true,
@@ -6887,8 +6887,8 @@
 "green"
 ],
 "pull": 2,
-"mesh": "pieces/rock_tunnel-b81d942c.glb?v=258ca6c0",
-"thumb": "thumbs/rock_tunnel-b81d942c.jpg?v=3fe9a2db"
+"mesh": "pieces/rock_tunnel-b81d942c.glb?v=8582f813",
+"thumb": "thumbs/rock_tunnel-b81d942c.jpg?v=05865821"
 },
 {
 "id": "cliff_road-412102ac",
@@ -15298,7 +15298,7 @@
 182
 ],
 "grams": 533,
-"hours": 13.81,
+"hours": 13.8,
 "stands": -12.0,
 "colours": [
 "blue",
@@ -15310,8 +15310,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/mountain_tunnel-4070f22f.3mf?v=d45dff29",
-"3mf_mirror": "files/mountain_tunnel-4070f22f-mirror.3mf?v=0017657d"
+"3mf": "files/mountain_tunnel-4070f22f.3mf?v=e70d04e7",
+"3mf_mirror": "files/mountain_tunnel-4070f22f-mirror.3mf?v=f9af28a1"
 },
 "hidden": false,
 "default_mirror": false,
@@ -15319,8 +15319,8 @@
 "white",
 "green"
 ],
-"mesh": "pieces/mountain_tunnel-4070f22f.glb?v=00e22c4c",
-"thumb": "thumbs/mountain_tunnel-4070f22f.jpg?v=726219fb"
+"mesh": "pieces/mountain_tunnel-4070f22f.glb?v=a49a744c",
+"thumb": "thumbs/mountain_tunnel-4070f22f.jpg?v=6ee65ee2"
 },
 {
 "id": "rock_tunnel-06ee9e54",
@@ -15494,22 +15494,22 @@
 "bounds": [
 [
 0.0,
--70.0,
+-71.7,
 -12.0
 ],
 [
 234.0,
-78.0,
-114.2
+76.9,
+118.8
 ]
 ],
 "size_mm": [
 234,
-148,
-126
+149,
+131
 ],
-"grams": 444,
-"hours": 10.63,
+"grams": 457,
+"hours": 11.29,
 "stands": -12.0,
 "colours": [
 "blue",
@@ -15521,8 +15521,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-06ee9e54.3mf?v=2300ad92",
-"3mf_mirror": "files/rock_tunnel-06ee9e54-mirror.3mf?v=619e1400"
+"3mf": "files/rock_tunnel-06ee9e54.3mf?v=b0274dea",
+"3mf_mirror": "files/rock_tunnel-06ee9e54-mirror.3mf?v=9f8c7ef8"
 },
 "hidden": false,
 "default_mirror": false,
@@ -15530,8 +15530,8 @@
 "white",
 "green"
 ],
-"mesh": "pieces/rock_tunnel-06ee9e54.glb?v=19bc5618",
-"thumb": "thumbs/rock_tunnel-06ee9e54.jpg?v=b6409c50"
+"mesh": "pieces/rock_tunnel-06ee9e54.glb?v=8eaad297",
+"thumb": "thumbs/rock_tunnel-06ee9e54.jpg?v=d3b8491c"
 },
 {
 "id": "rock_tunnel-718d0801",
@@ -15705,22 +15705,22 @@
 "bounds": [
 [
 0.0,
--71.2,
+-72.0,
 -12.0
 ],
 [
 234.0,
-75.5,
-196.3
+77.4,
+159.1
 ]
 ],
 "size_mm": [
 234,
-147,
-208
+149,
+171
 ],
-"grams": 551,
-"hours": 16.47,
+"grams": 555,
+"hours": 16.2,
 "stands": -12.0,
 "colours": [
 "blue",
@@ -15732,8 +15732,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-718d0801.3mf?v=b8fa6c91",
-"3mf_mirror": "files/rock_tunnel-718d0801-mirror.3mf?v=6ce9a1e3"
+"3mf": "files/rock_tunnel-718d0801.3mf?v=26ad619e",
+"3mf_mirror": "files/rock_tunnel-718d0801-mirror.3mf?v=0b1ada30"
 },
 "hidden": false,
 "default_mirror": false,
@@ -15741,8 +15741,8 @@
 "white",
 "green"
 ],
-"mesh": "pieces/rock_tunnel-718d0801.glb?v=c3135c10",
-"thumb": "thumbs/rock_tunnel-718d0801.jpg?v=21dfd360"
+"mesh": "pieces/rock_tunnel-718d0801.glb?v=4d7b95ac",
+"thumb": "thumbs/rock_tunnel-718d0801.jpg?v=eb895492"
 },
 {
 "id": "rock_tunnel-6763baa9",
@@ -15916,22 +15916,22 @@
 "bounds": [
 [
 0.0,
--70.6,
+-73.1,
 -66.0
 ],
 [
 234.0,
-78.0,
-103.5
+75.6,
+112.5
 ]
 ],
 "size_mm": [
 234,
 149,
-170
+179
 ],
-"grams": 501,
-"hours": 16.37,
+"grams": 507,
+"hours": 16.3,
 "stands": -66.0,
 "colours": [
 "blue",
@@ -15943,8 +15943,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-6763baa9.3mf?v=bfbbcf94",
-"3mf_mirror": "files/rock_tunnel-6763baa9-mirror.3mf?v=e743fd99"
+"3mf": "files/rock_tunnel-6763baa9.3mf?v=9afd00a4",
+"3mf_mirror": "files/rock_tunnel-6763baa9-mirror.3mf?v=408e4526"
 },
 "hidden": false,
 "default_mirror": false,
@@ -15952,8 +15952,8 @@
 "white",
 "green"
 ],
-"mesh": "pieces/rock_tunnel-6763baa9.glb?v=e6945e90",
-"thumb": "thumbs/rock_tunnel-6763baa9.jpg?v=9b37b38b"
+"mesh": "pieces/rock_tunnel-6763baa9.glb?v=b7dfe5cb",
+"thumb": "thumbs/rock_tunnel-6763baa9.jpg?v=2a090dcb"
 },
 {
 "id": "rock_tunnel-37917894",
@@ -16157,22 +16157,22 @@
 "bounds": [
 [
 0.0,
--73.5,
+-80.4,
 -12.0
 ],
 [
-258.0,
+252.9,
 198.0,
-151.9
+156.2
 ]
 ],
 "size_mm": [
-258,
-272,
-164
+253,
+278,
+168
 ],
-"grams": 688,
-"hours": 14.87,
+"grams": 698,
+"hours": 15.09,
 "stands": -12.0,
 "colours": [
 "blue",
@@ -16184,8 +16184,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-37917894.3mf?v=9d43c9a9",
-"3mf_mirror": "files/rock_tunnel-37917894-mirror.3mf?v=1ef91683"
+"3mf": "files/rock_tunnel-37917894.3mf?v=a8e46c10",
+"3mf_mirror": "files/rock_tunnel-37917894-mirror.3mf?v=608dc87d"
 },
 "hidden": false,
 "default_mirror": true,
@@ -16193,8 +16193,8 @@
 "white",
 "green"
 ],
-"mesh": "pieces/rock_tunnel-37917894.glb?v=aa333646",
-"thumb": "thumbs/rock_tunnel-37917894.jpg?v=8c3f4ab3"
+"mesh": "pieces/rock_tunnel-37917894.glb?v=c559d59f",
+"thumb": "thumbs/rock_tunnel-37917894.jpg?v=733e1957"
 },
 {
 "id": "rock_tunnel-8ce58786",
@@ -16398,22 +16398,22 @@
 "bounds": [
 [
 0.0,
--78.4,
+-78.2,
 -12.0
 ],
 [
-259.5,
+257.3,
 198.0,
-177.4
+199.3
 ]
 ],
 "size_mm": [
-260,
+257,
 276,
-189
+211
 ],
-"grams": 833,
-"hours": 22.07,
+"grams": 852,
+"hours": 22.7,
 "stands": -12.0,
 "colours": [
 "blue",
@@ -16425,8 +16425,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-8ce58786.3mf?v=030b8850",
-"3mf_mirror": "files/rock_tunnel-8ce58786-mirror.3mf?v=93196a53"
+"3mf": "files/rock_tunnel-8ce58786.3mf?v=edc8128d",
+"3mf_mirror": "files/rock_tunnel-8ce58786-mirror.3mf?v=525be7cb"
 },
 "hidden": false,
 "default_mirror": true,
@@ -16434,8 +16434,8 @@
 "white",
 "green"
 ],
-"mesh": "pieces/rock_tunnel-8ce58786.glb?v=5a94e50e",
-"thumb": "thumbs/rock_tunnel-8ce58786.jpg?v=8c07519c"
+"mesh": "pieces/rock_tunnel-8ce58786.glb?v=75ce8b9b",
+"thumb": "thumbs/rock_tunnel-8ce58786.jpg?v=c8ecba80"
 },
 {
 "id": "rock_tunnel-0ccb7a57",
@@ -16639,22 +16639,22 @@
 "bounds": [
 [
 0.0,
--80.5,
+-80.3,
 -66.0
 ],
 [
-256.0,
+256.8,
 198.0,
-147.2
+126.2
 ]
 ],
 "size_mm": [
-256,
+257,
 278,
-213
+192
 ],
-"grams": 757,
-"hours": 21.98,
+"grams": 780,
+"hours": 22.43,
 "stands": -66.0,
 "colours": [
 "blue",
@@ -16666,8 +16666,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-0ccb7a57.3mf?v=a9b3bd95",
-"3mf_mirror": "files/rock_tunnel-0ccb7a57-mirror.3mf?v=2533b10b"
+"3mf": "files/rock_tunnel-0ccb7a57.3mf?v=649c568d",
+"3mf_mirror": "files/rock_tunnel-0ccb7a57-mirror.3mf?v=5e4be586"
 },
 "hidden": false,
 "default_mirror": true,
@@ -16675,8 +16675,8 @@
 "white",
 "green"
 ],
-"mesh": "pieces/rock_tunnel-0ccb7a57.glb?v=b8ba2618",
-"thumb": "thumbs/rock_tunnel-0ccb7a57.jpg?v=3c4a2e7b"
+"mesh": "pieces/rock_tunnel-0ccb7a57.glb?v=96e7c279",
+"thumb": "thumbs/rock_tunnel-0ccb7a57.jpg?v=3687e05d"
 },
 {
 "id": "cliff_road-7cfc111b",
@@ -20362,16 +20362,16 @@
 [
 306.0,
 131.0,
-219.5
+211.5
 ]
 ],
 "size_mm": [
 306,
 170,
-220
+212
 ],
-"grams": 633,
-"hours": 14.8,
+"grams": 632,
+"hours": 14.71,
 "stands": -0.0,
 "colours": [
 "blue",
@@ -20384,14 +20384,14 @@
 "mirror_note": "its name lettering would read backwards; turn it around instead (join it by its other ends)",
 "personal": false,
 "files": {
-"3mf": "files/junction_hall-a31b941c.3mf?v=7a8cf636"
+"3mf": "files/junction_hall-a31b941c.3mf?v=851ffa24"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
 "pull": 2,
-"mesh": "pieces/junction_hall-a31b941c.glb?v=8d04f2ce",
-"thumb": "thumbs/junction_hall-a31b941c.jpg?v=b47f66c4"
+"mesh": "pieces/junction_hall-a31b941c.glb?v=b6db3417",
+"thumb": "thumbs/junction_hall-a31b941c.jpg?v=dd453622"
 },
 {
 "id": "central_station-86156ae6",
@@ -20763,16 +20763,16 @@
 [
 306.0,
 164.0,
-264.0
+256.0
 ]
 ],
 "size_mm": [
 306,
 184,
-264
+256
 ],
 "grams": 658,
-"hours": 23.46,
+"hours": 23.38,
 "stands": -0.0,
 "colours": [
 "blue",
@@ -20785,14 +20785,14 @@
 "mirror_note": "its name lettering would read backwards; turn it around instead (join it by its other ends)",
 "personal": false,
 "files": {
-"3mf": "files/central_station-86156ae6.3mf?v=36319b21"
+"3mf": "files/central_station-86156ae6.3mf?v=e3851db6"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
 "pull": 2,
-"mesh": "pieces/central_station-86156ae6.glb?v=43b78111",
-"thumb": "thumbs/central_station-86156ae6.jpg?v=e29b9252"
+"mesh": "pieces/central_station-86156ae6.glb?v=02259362",
+"thumb": "thumbs/central_station-86156ae6.jpg?v=9c0e67bf"
 },
 {
 "id": "road_connector-4cdfb7f5",
@@ -20802,7 +20802,7 @@
 "size": "Connector",
 "gen": "road_connector",
 "params": {},
-"note": "Joins two road pieces. Goes in by itself at every road joint",
+"note": "One goes in by itself at every road joint. It can snap into small pieces, so keep it from children under 3",
 "ports": [],
 "lines": [],
 "bounds": [
@@ -20833,8 +20833,8 @@
 "mirror_note": "same both ways",
 "personal": false,
 "files": {
-"3mf": "files/road_connector-4cdfb7f5.3mf?v=d4374654",
-"many": "files/road_connector-4cdfb7f5-many.3mf?v=843aa356"
+"3mf": "files/road_connector-4cdfb7f5.3mf?v=1bdddde8",
+"many": "files/road_connector-4cdfb7f5-many.3mf?v=ff833e25"
 },
 "hidden": false,
 "default_mirror": false,
@@ -24242,7 +24242,7 @@
 "name": "Every Piece",
 "file": "examples/every_piece.json?v=0a4a67b9",
 "pieces": 153,
-"thumb": "catalog/examples/every_piece.jpg?v=84aa2edc"
+"thumb": "catalog/examples/every_piece.jpg?v=9e57b49c"
 },
 {
 "id": "lift_bridge",
@@ -24256,7 +24256,7 @@
 "name": "Cliffs and Tunnels",
 "file": "examples/cliffs_and_tunnels.json?v=cb262d51",
 "pieces": 34,
-"thumb": "catalog/examples/cliffs_and_tunnels.jpg?v=ccd48341"
+"thumb": "catalog/examples/cliffs_and_tunnels.jpg?v=dcc86c9c"
 },
 {
 "id": "crossroads",
@@ -24270,14 +24270,14 @@
 "name": "Central Station loops",
 "file": "examples/central_loops.json?v=438375a7",
 "pieces": 13,
-"thumb": "catalog/examples/central_loops.jpg?v=4b509dec"
+"thumb": "catalog/examples/central_loops.jpg?v=e5fc9b5c"
 },
 {
 "id": "over_and_under",
 "name": "Over and Under",
 "file": "examples/over_and_under.json?v=5aa8f7e2",
 "pieces": 36,
-"thumb": "catalog/examples/over_and_under.jpg?v=8396b325"
+"thumb": "catalog/examples/over_and_under.jpg?v=5ad4abd4"
 },
 {
 "id": "over_and_under_sturdy_bridge",
@@ -24285,7 +24285,7 @@
 "file": "examples/over_and_under_sturdy_bridge.json?v=019edfac",
 "pieces": 36,
 "hidden": true,
-"thumb": "catalog/examples/over_and_under_sturdy_bridge.jpg?v=5b03d8c2"
+"thumb": "catalog/examples/over_and_under_sturdy_bridge.jpg?v=d5f384dc"
 }
 ]
 }
