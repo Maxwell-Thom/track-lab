@@ -32,5 +32,6 @@ const D = {
   copy: 'M9 9h11v11H9zM15 9V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h4', link: 'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1', back: 'M15 5l-7 7 7 7', ok: 'M5 12.5l4.5 4.5L19 7.5',
   warn: 'M12 4 2.5 20h19L12 4zM12 10v4.5M12 17.2v.1', arrow: 'M12 19V6M6 12l6-6 6 6', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', dots: 'M5 12h.01M12 12h.01M19 12h.01', find: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5', grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   pen: 'M4 20l4-1 11-11-3-3L5 16z', reset: 'M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5', eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', file: 'M7 3h7l5 5v13H7zM14 3v5h5', list: 'M5 7h14M5 12h14M5 17h9', seat: 'M4 17h16M6 17l1.5-6h9L18 17M9 11V8h6v3',
+  clock: 'M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0zM12 7.5V12l3 2',
 };
 export const ico = (n, w = 2) => `<svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"><path d="${D[n] || ''}"/></svg>`;

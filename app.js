@@ -13,6 +13,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const DOT = { blue: '#1E5AC8', black: '#1C1C1E', green: '#1C7846', white: '#F0F0EC' };
 const sysOf = k => k === 'brio' ? 'rail' : 'road';
+const hm = h => h < .92 ? `${Math.max(5, Math.round(h * 12) * 5)} min` : h < 9.75 ? `${Math.round(h * 2) / 2} h`.replace('.5', '½') : `${Math.round(h)} h`;              // how long it prints
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const buzz = n => { try { navigator.vibrate && navigator.vibrate(n); } catch (e) { } };
 addEventListener('error', e => { $('#loader').classList.add('done'); console.error(e.error || e.message); });
@@ -695,7 +696,7 @@ const verName = e => /climb$/.test(e.type) ? (/up$|, up/.test(e.name) ? 'Up' : /
 function drawPiece(e, placed, mirrored) {
   const f = e.files || {}, at = !placed && spot(), dl = mirrored && f['3mf_mirror'];
   CARDS ||= cards(CAT); const kin = placed ? null : cardOf(e), swap = swapping && !placed;
-  sheet('piece', e.name, `<img class="hero" src="catalog/${e.thumb}" alt="">${kin && kin.vars.length > 1 ? `<div class="tabs">${kin.vars.map((v, i) => `<button data-v="${i}" aria-pressed="${v === e}">${verName(v)}</button>`).join('')}</div>` : ''}${e.note ? `<p class="note">${esc(e.note)}</p>` : ''}<div class="facts"><span>${e.size_mm.join(' × ')} mm</span><span>${e.grams} g</span><span>${dots(e)}</span></div>
+  sheet('piece', e.name, `<img class="hero" src="catalog/${e.thumb}" alt="">${kin && kin.vars.length > 1 ? `<div class="tabs">${kin.vars.map((v, i) => `<button data-v="${i}" aria-pressed="${v === e}">${verName(v)}</button>`).join('')}</div>` : ''}${e.note ? `<p class="note">${esc(e.note)}</p>` : ''}<div class="facts"><span>${e.size_mm.join(' × ')} mm</span><span>${e.grams} g</span>${e.hours ? `<span>${ico('clock')}about ${hm(e.hours)}</span>` : ''}<span>${dots(e)}</span></div>
     ${e.personal ? '<p class="note">Koaxke’s model is for personal use, so its print files stay on your PC and this picture is a plain stand-in.</p>' : ''}
     ${e.mech && !placed ? `<button class="big alt" data-a="try">${ico('hand')}Try how it moves</button>` : ''}${f.test ? `<button class="big alt" data-a="test">${ico('down')}Small test print of the joint</button>` : ''}
     ${f.many ? `<button class="big" data-a="many">${ico('down')}Print file, ${e.per_plate} on a plate</button>` : ''}${placed || e.type === 'part' ? '' : `<button class="big" data-a="add">${ico(swap ? 'swap' : 'plus', 2.4)}${swap ? 'Swap it in' : L.pieces.length ? 'Add it' : 'Start with it'}</button>`}
@@ -756,11 +757,11 @@ function counts() {
 }
 function drawParts() {
   const rows = counts(), con = L.graph().joints.filter(([a]) => a.kind === 'hw').length, C = CAT.pieces.find(e => e.type === 'part'); if (con && C) rows.push({ e: C, n: con, mir: false, clip: true, file: con > C.per_plate / 3 ? C.files.many : C.files['3mf'] });
-  const g = rows.reduce((a, r) => a + r.n * r.e.grams, 0); sheet('parts', 'Parts', `<div class="facts"><span>${plural(L.pieces.length, 'piece')}</span>${con ? `<span>${plural(con, 'connector')}</span>` : ''}<span>${(g / 1000).toFixed(1)} kg</span></div>
-    ${rows.map((r, i) => `<div class="item"><img src="catalog/${r.e.thumb}" alt=""><div class="tx"><b>${r.n} × ${esc(r.e.name)}</b><span>${r.clip ? `One in every road joint. ${r.file === r.e.files.many ? `File has ${r.e.per_plate}` : `${r.e.grams} g each`}` : `${r.mir ? 'Flipped. ' : ''}${r.e.grams} g each`}</span></div>${r.file ? `<button class="ib soft" data-f="${i}" aria-label="Print file for ${esc(r.e.name)}">${ico('down')}</button>` : ''}</div>`).join('')}
+  const g = rows.reduce((a, r) => a + r.n * r.e.grams, 0), hrs = rows.reduce((a, r) => a + r.n * (r.e.hours || 0), 0); sheet('parts', 'Parts', `<div class="facts"><span>${plural(L.pieces.length, 'piece')}</span>${con ? `<span>${plural(con, 'connector')}</span>` : ''}<span>${(g / 1000).toFixed(1)} kg</span>${hrs ? `<span>${ico('clock')}about ${hm(hrs)} of printing</span>` : ''}</div>
+    ${rows.map((r, i) => `<div class="item"><img src="catalog/${r.e.thumb}" alt=""><div class="tx"><b>${r.n} × ${esc(r.e.name)}</b><span>${r.clip ? `One in every road joint. ${r.file === r.e.files.many ? `File has ${r.e.per_plate}` : `${r.e.grams} g each`}` : `${r.mir ? 'Flipped. ' : ''}${r.e.grams} g${r.e.hours ? `, ${hm(r.e.hours)}` : ''} each`}</span></div>${r.file ? `<button class="ib soft" data-f="${i}" aria-label="Print file for ${esc(r.e.name)}">${ico('down')}</button>` : ''}</div>`).join('')}
     <button class="big alt" data-a="txt">${ico('share')}Share the list</button><div id="plates"></div>`, false, async b => {
     b.querySelectorAll('[data-f]').forEach(x => x.onclick = () => { const r = rows[+x.dataset.f]; shareFile('catalog/' + r.file, r.e.name + (r.mir ? ' flipped' : '')); });
-    b.querySelector('[data-a=txt]').onclick = () => give(new File([`${D.name}\n` + rows.map(r => `${r.n} x ${r.e.name}${r.mir ? ' (flipped)' : ''}`).join('\n') + `\n${(g / 1000).toFixed(1)} kg\n`], `${D.name.replace(/[^\w -]/g, '')} parts.txt`, { type: 'text/plain' }));
+    b.querySelector('[data-a=txt]').onclick = () => give(new File([`${D.name}\n` + rows.map(r => `${r.n} x ${r.e.name}${r.mir ? ' (flipped)' : ''}`).join('\n') + `\n${(g / 1000).toFixed(1)} kg${hrs ? `, about ${hm(hrs)} of printing` : ''}\n`], `${D.name.replace(/[^\w -]/g, '')} parts.txt`, { type: 'text/plain' }));
     if (D.source === 'over_and_under' && !D.id) try { const pj = await (await fetch('projects/over-and-under/project.json')).json(); b.querySelector('#plates').innerHTML = '<h2>Print plates</h2>' + pj.plates.map(p => `<div class="item" style="margin-top:9px"><img src="projects/over-and-under/${esc(p.png)}" alt=""><div class="tx"><b>Plate ${p.n}</b><span>${p.grams} g, ${esc(p.filament)}</span></div>${p.file ? `<button class="ib soft" data-p="projects/over-and-under/${esc(p.file)}" data-n="Plate ${p.n}" aria-label="Plate ${p.n}">${ico('down')}</button>` : ''}</div>`).join(''); b.querySelectorAll('[data-p]').forEach(x => x.onclick = () => shareFile(x.dataset.p, x.dataset.n)); } catch (e) { }
   }, drawDesigns);
 }
