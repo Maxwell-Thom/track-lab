@@ -30,7 +30,7 @@ export class View {
     this.grid = new THREE.GridHelper(1, 1, 0xc4cad3, 0xd5dae1); this.scene.add(this.floor);
     this.camera = new THREE.PerspectiveCamera(36, 1, 4, 60000); this.camera.position.set(600, 700, 900);
     this.controls = new Nav(this.camera, canvas.parentElement, {
-      change: () => { this.dirty = true; }, start: () => this.stopCam(), tap: (x, y) => this.onTap && this.onTap(x, y), grab: (x, y) => this.onGrab && this.onGrab(x, y), pull: (x, y) => this.onPull(x, y), let: () => this.onLet(), rect: () => this.rect(),
+      change: () => { this.dirty = true; }, start: () => { this.stopCam(); this.touched = (this.touched || 0) + 1; }, tap: (x, y) => this.onTap && this.onTap(x, y), grab: (x, y) => this.onGrab && this.onGrab(x, y), pull: (x, y) => this.onPull(x, y), let: () => this.onLet(), rect: () => this.rect(),
       floor: () => this.layout && this.layout.pieces.length ? this.layout.floor() : 0, box: () => this.worldBox(),
     });
     this.gltf = new GLTFLoader(); this.mats = {};

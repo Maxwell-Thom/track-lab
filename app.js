@@ -65,7 +65,7 @@ function clean(pieces) {                          // drop anything today's catal
   return [ok, gone];
 }
 function open(d, msg) {
-  for (const k in sizeMem) delete sizeMem[k];      // sizes are remembered within a layout, not from the one before
+  peek = null; for (const k in sizeMem) delete sizeMem[k];      // sizes are remembered within a layout, not from the one before
   stopRun(); const [pieces, gone] = clean(d.pieces);
   D = { id: d.id || null, name: d.name || 'New layout', source: d.source || null }; L = new Layout(CAT, pieces); opened = JSON.stringify(packed());
   undo = []; redo = []; sel = last = null; mode = 'build'; swapping = false; active = pickEnd(); if (active) sys = sysOf(L.port(active.uid, active.port).kind); else if (pieces.length) sys = 'road';
@@ -89,10 +89,11 @@ const endPos = a => { const p = L.port(a.uid, a.port); return p ? p.pos.clone().
 function changed(fresh = []) { own(); L.touch(); refresh(fresh); save(); }
 let finT, finN = 0;
 function refresh(fresh) {
+  settle();
   if (active) { const G = L.graph(), p = L.port(active.uid, active.port); if (!p || (G.joined.has(active.uid + '.' + active.port) && !active.insert)) active = null; }
   if (last && !L.get(last)) last = null;
   issues = L.pieces.length ? L.issues(active) : [];
-  view.sync(L, fresh); view.mark(sel, new Set(issues.filter(i => i.type !== 'high' && i.type !== 'clash').flatMap(i => i.uids.slice(0, 1))));
+  view.sync(L, fresh); view.mark(mode === 'try' ? null : sel, new Set(issues.filter(i => i.type !== 'high' && i.type !== 'clash').flatMap(i => i.uids.slice(0, 1))));
   fin = null; view.ghosts(null); const n = ++finN; clearTimeout(finT);
   if (active && !active.insert && mode === 'build') finT = setTimeout(() => { if (n === finN) findFinish(); }, 60);
   $('#start').hidden = !!L.pieces.length || mode === 'run'; if (!L.pieces.length) drawStart();
@@ -181,7 +182,25 @@ function level(up, then) {                        // climb or come down as far a
 function finishLoop() { if (!fin) return; const s = fin.s; tapAll(s); }
 
 // ------------------------------------------------------------------ changing a piece
-function select(uid) { swapping = false; hush(); if (!uid || !L.get(uid)) { sel = null; mode = 'build'; } else { sel = uid; mode = 'piece'; buzz(6); } refresh([]); if (sel) { const b = L.boxOf(L.get(sel)); view.follow(b.getCenter(new THREE.Vector3())); } }
+function select(uid) {
+  swapping = false; hush(); const had = sel; if (!uid || !L.get(uid)) { sel = null; mode = 'build'; } else { sel = uid; mode = 'piece'; buzz(6); } refresh([]);
+  if (!sel) return stepBack(); if (mode === 'try') closer(sel, had); else { const b = L.boxOf(L.get(sel)); view.follow(b.getCenter(new THREE.Vector3())); }
+}
+// A chosen piece that can move is live at once: lever, arc and reading. No mode to go into or come out of.
+let panel = 'move', peek = null;
+function settle() {
+  const live = !solo && !swapping && (mode === 'piece' || mode === 'try') && sel && L.get(sel) && simOf(sel);
+  if (solo) return; if (live) { mode = 'try'; if (!tr || tr.uid !== sel) { dropAll(); tr = fresh(sel); } } else { dropAll(); if (mode === 'try') mode = sel && L.get(sel) ? 'piece' : 'build'; }
+}
+const fresh = uid => ({ uid, j: 0, cut: 0, p: null, pin: false, from: simOf(uid).J.map(j => j.q) });
+function dropAll() { const s = tr && simOf(tr.uid); if (s) { s.J.forEach((_, i) => s.drop(i)); s.fit = 0; } printFit = 0; tr = null; }
+const shapeOf = uid => { const s = simOf(uid); return view.shape(uid, s.J.map(x => [0, .25, .5, .75, 1].map(k => view.joint(x.s, x.s.lo + k * (x.s.hi - x.s.lo))))); };
+function closer(uid, had) {                       // too small to take hold of: come nearer, and remember the way back
+  const r = view.rect(), P = shapeOf(uid).filter((_, i) => i % 5 === 0).map(p => view.screen(view.world.worldToLocal(p.clone()))), X = P.map(p => p.x), Y = P.map(p => p.y), w = Math.max(...X) - Math.min(...X), h = Math.max(...Y) - Math.min(...Y);
+  const inside = Math.min(...X) > 6 && Math.max(...X) < innerWidth - 6 && Math.min(...Y) > r.t - 30 && Math.max(...Y) < r.b + 26; const G = grips().map(g => view.screen(g.at())), crowd = G.length > 1 && Math.hypot(G[0].x - G[1].x, G[0].y - G[1].y) < 70; if (inside && !crowd && Math.max(w / (r.r - r.l), h / (r.b - r.t)) > .7) return;
+  if (!peek) peek = { pos: view.camera.position.clone(), tgt: view.controls.target.clone() }; aim(!crowd && (!!had || view.planMode)); peek.at = view.touched;
+}
+function stepBack() { if (!peek) return; const p = peek; peek = null; if (view.touched === p.at) view.move(p.pos, p.tgt, 450); }
 function afterSwap(r, what) {
   changed([]); const p = L.get(sel || last); if (!r) return;
   if (r.broke) toast(`${what}. The loop is open there now.`, { label: 'Undo', do: doUndo }); else if (what) toast(what, null, 1500);
@@ -226,6 +245,7 @@ function swapTo(tile) {
   snap(); swapping = false; afterSwap(keepEnd(uid, L.swap(uid, ok[0])), 'Swapped');
 }
 function remove(uid) {
+  peek = null;
   const nm = L.e(L.get(uid)).name; snap(); const r = L.remove(uid); if (sel === uid) sel = null; mode = 'build'; swapping = false;
   active = r.from || (r.far[0] ? r.far[0] : null) || pickEnd(sys); if (active) { const p = L.port(active.uid, active.port); if (p) sys = sysOf(p.kind); } last = r.from ? r.from.uid : null; if (last && !lastFits()) last = null;
   changed([]); const far = r.from && r.far.length === 1 ? r.far[0] : null, apart = far && !L.reach(r.from.uid, null).has(far.uid);
@@ -273,10 +293,10 @@ function drawIssues() {
 // ------------------------------------------------------------------ drawing the controls
 function drawTop() {
   const n = L.pieces.length, G = L.graph(); $('#t-name').textContent = n ? D.name : 'Track Lab';
-  $('#t-sub').textContent = !n ? '' : mode === 'run' ? 'Test run' : mode === 'try' ? 'Trying it out' : `${plural(n, 'piece')}, ${G.open.length ? plural(G.open.length, 'open end') : 'all joined'}`;
+  $('#t-sub').textContent = !n ? '' : mode === 'run' ? 'Test run' : solo ? 'Trying it out' : `${plural(n, 'piece')}, ${G.open.length ? plural(G.open.length, 'open end') : 'all joined'}`;
   $('#b-undo').disabled = !undo.length || !!solo; $('#b-redo').disabled = !redo.length || !!solo; $('#b-menu').disabled = $('#title').disabled = !!solo;
-  const c = $('#chip'); c.hidden = !issues.length || mode === 'run' || mode === 'try'; c.innerHTML = ico('warn', 2.4) + `${plural(issues.length, 'thing')} to fix`;
-  $('#side').hidden = !n || mode === 'run' || mode === 'try'; $('#dock').hidden = !n && mode !== 'run';
+  const c = $('#chip'); c.hidden = !issues.length || mode === 'run' || !!solo; c.innerHTML = ico('warn', 2.4) + `${plural(issues.length, 'thing')} to fix`;
+  $('#side').hidden = !n || mode === 'run' || !!solo; $('#dock').hidden = !n && mode !== 'run';
 }
 function segHTML(uid) { const s = sizes(uid); return s.length > 1 ? `<div class="seg">${s.map(x => `<button data-size="${esc(x.k)}" aria-pressed="${x.on}">${esc(x.k)}</button>`).join('')}</div>` : ''; }
 const TRACK = ['straight', 'left', 'right', 'up', 'down'], SHELF = [['cliff', 'Cliffs', 'curve|Mountain'], ['tunnel', 'Tunnels', 'Mountain|curve|Rock'], ['bridge', 'Bridges', 'Lift'], ['station', 'Stations', 'Central']];
@@ -291,14 +311,15 @@ const tray = rail => {                            // plain track on top, the big
   }).join('') + `<button class="tile more" data-tile="all">${ico('find', 2.2)}All</button></div>`;
 };
 let solo = null;
+const editHTML = uid => { const e = L.e(L.get(uid)); return (sizes(uid).length > 1 ? `<div class="row">${segHTML(uid)}</div>` : '') + `<div class="acts"><button class="act" data-do="swap">${ico('swap')}Swap</button><button class="act" data-do="flip"${e.sym ? ' disabled' : ''}>${ico('flip')}Flip</button><button class="act" data-do="turn">${ico('turn')}Turn</button><button class="act danger" data-do="rm">${ico('bin')}Remove</button></div>
+      <div class="two" style="padding:0 12px"><button data-do="from" style="background:var(--bg);justify-content:center">Build from here</button><button data-do="about" style="background:var(--bg);justify-content:center">Print file</button></div>`; };
 function drawDock() {
   const d = $('#dock'); let h = '';
-  if (mode === 'run') return drawRun(); if (mode === 'try') return drawTry();
+  settle(); if (mode === 'run') return drawRun(); if (mode === 'try') return drawTry();
   if (mode === 'piece' && sel && L.get(sel)) {
     const pc = L.get(sel), e = L.e(pc), rail = sysOf(L.holder(pc).kind) === 'rail';
     h = `<div class="hd"><div class="nm"><b>${swapping ? 'Swap it for' : esc(e.name)}</b><span>${swapping ? esc(e.name) : esc((pc.mirror && !/straight/i.test(e.name) && e.mirror ? 'Flipped. ' : '') + (e.note || `${e.grams} g`))}</span></div><button class="ib soft" data-do="${swapping ? 'unswap' : 'close'}" aria-label="Done">${ico('x')}</button></div>`;
-    h += swapping ? tray(rail) : (sizes(sel).length > 1 ? `<div class="row">${segHTML(sel)}</div>` : '') + (e.mech ? `<div class="row">${actHTML(sel)}<button class="tool" data-do="try">${ico('hand')}Try it</button></div>` : '') + `<div class="acts"><button class="act" data-do="swap">${ico('swap')}Swap</button><button class="act" data-do="flip"${e.sym ? ' disabled' : ''}>${ico('flip')}Flip</button><button class="act" data-do="turn">${ico('turn')}Turn</button><button class="act danger" data-do="rm">${ico('bin')}Remove</button></div>
-      <div class="two" style="padding:0 12px"><button data-do="from" style="background:var(--bg);justify-content:center">Build from here</button><button data-do="about" style="background:var(--bg);justify-content:center">Print file</button></div>`;
+    h += swapping ? tray(rail) : editHTML(sel);
   } else {
     const at = spot(), lp = last && L.get(last), le = lp && L.e(lp), both = `<div class="sys"><button data-sys="road" aria-pressed="${sys === 'road'}">Road</button><button class="rl" data-sys="rail" aria-pressed="${sys === 'rail'}">Rail</button></div>`;
     const where = lp && !active ? (L.graph().open.length ? 'Tap an open end to go on' : 'All joined up') : !at ? `New ${sys === 'rail' ? 'train track' : 'road'}, beside the rest` : L.sloped(at) ? 'On a slope' : L.level(at) > 6 ? `${Math.round(L.level(at))} mm up` : 'On the floor';
@@ -316,16 +337,16 @@ $('#dock').addEventListener('click', e => {
   if (b.id === 'finish') return finishLoop();
   if (d.shelf) return drawPieces(d.shelf); if (d.tile) return d.tile === 'all' ? drawPieces('') : tap(d.tile);
   if (d.ty) return tryTap(d.ty, d.v);
-  if (d.size) return resize(mode === 'piece' ? sel : last, d.size);
+  if (d.size) return resize(sel || last, d.size);
   if (d.sys) { sys = d.sys; const p = active && L.port(active.uid, active.port); if (!p || sysOf(p.kind) !== sys) active = pickEnd(sys); refresh([]); if (active) view.follow(endPos(active)); return; }
-  ({ lift: () => { if (mode === 'try') { tr.pin = false; tr.from = simOf(tr.uid).J.map(j => j.q); } act(mode === 'try' ? tr.uid : sel); }, try: () => tryIt(sel), untry: endTry, flipl: () => flip(last), rml: () => remove(last), close: () => select(null), swap: () => { swapping = true; drawDock(); }, unswap: () => { swapping = false; drawDock(); }, flip: () => flip(sel), turn: () => turn(sel), rm: () => remove(sel), from: () => buildFrom(sel), about: () => drawPiece(L.e(L.get(sel)), true, L.get(sel).mirror),
+  ({ lift: () => { if (mode === 'try') { tr.pin = false; tr.from = simOf(tr.uid).J.map(j => j.q); } act(mode === 'try' ? tr.uid : sel); }, try: () => tryIt(sel), untry: endTry, flipl: () => flip(last), rml: () => remove(last), close: () => select(null), swap: () => { swapping = true; refresh([]); }, unswap: () => { swapping = false; refresh([]); }, flip: () => flip(sel), turn: () => turn(sel), rm: () => remove(sel), from: () => buildFrom(sel), about: () => drawPiece(L.e(L.get(sel)), true, L.get(sel).mirror),
     pause: () => { view.run.paused = !view.run.paused; drawRun(); }, fast: () => { view.run.speed = view.run.speed === 1 ? 2 : view.run.speed === 2 ? .5 : 1; drawRun(); }, ride: () => ride(), stop: () => stopRun(true) })[d.do]?.();
 });
 
 // ends and flags float over the picture
 let marks = [];
 function drawMarks() {
-  const box = $('#marks'); box.innerHTML = ''; marks = []; if (mode === 'run') return; if (mode === 'try') return tryMarks(box);
+  const box = $('#marks'); box.innerHTML = ''; marks = []; if (mode === 'run') return; if (mode === 'try') { tryMarks(box); if (solo) return; }
   const add = (cls, pos, html, fn, label, dir) => { const b = document.createElement('button'); b.className = cls; b.innerHTML = html; b.setAttribute('aria-label', label); b.onclick = fn; box.append(b); marks.push({ b, pos, dir }); };
   for (const p of L.graph().open) {
     const on = active && active.uid === p.uid && active.port === p.name;
@@ -370,9 +391,9 @@ function runTap(uid) {
   if (view.onGate(uid)) { buzz(20); return toast(`Wait until the ${bareName(e)} is clear`, null, 1600); } act(uid);
 }
 
-function tryIt(uid) {
-  const s = simOf(uid); if (!s) return; closeSheet(); hush(); swapping = false; sel = uid; mode = 'try'; tr = { uid, j: 0, tab: 'move', cut: 0, p: null, pin: false, from: s.J.map(j => j.q) }; clearTimeout(finT); finN++; view.ghosts(null); view.mark(null, null);
-  drawTop(); drawTry(); drawMarks(); aim();
+function tryIt(uid) {                              // from Find, or a piece on its own: come round to its side as well
+  if (!simOf(uid)) return; closeSheet(); if (panel === 'edit') panel = 'move'; if (!solo) { select(uid); return void aim(); }
+  sel = uid; mode = 'try'; dropAll(); tr = fresh(uid); clearTimeout(finT); finN++; view.ghosts(null); view.mark(null, null); drawTop(); drawTry(); drawMarks(); aim();
 }
 function tryAlone(e) {
   const was = { L, active, sys, last, sel, D, undo, redo }; closeSheet(); const uid = newUid(), M = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, -e.stands], [0, 0, 0, 1]];
@@ -380,9 +401,7 @@ function tryAlone(e) {
   view.sync(L, []).then(() => { if (solo) tryIt(uid); });
 }
 function endTry() {
-  const s = tr && simOf(tr.uid); if (s) { s.J.forEach((_, i) => s.drop(i)); s.fit = 0; } printFit = 0; tr = null;
-  if (solo) { const w = solo; solo = null; ({ L, active, sys, last, sel, D, undo, redo } = w); mode = 'build'; refresh([]); view.fit(0); return drawPiece(w.e); }
-  mode = sel && L.get(sel) ? 'piece' : 'build'; refresh([]);
+  if (!solo) return select(null); dropAll(); const w = solo; solo = null; ({ L, active, sys, last, sel, D, undo, redo } = w); mode = 'build'; refresh([]); view.fit(0); drawPiece(w.e);
 }
 const place = (s, q) => L.matrix(L.get(tr.uid)).multiply(view.joint(s, q));
 const grips = () => { const s = simOf(tr.uid); return s.J.flatMap(j => { const at = () => place(j.s, j.q), eye = view.world.worldToLocal(view.camera.position.clone()); let h = j.s.handles.map(p => new THREE.Vector3(...p)); if (h.length > 1) h.sort((a, b) => a.clone().applyMatrix4(at()).distanceTo(eye) - b.clone().applyMatrix4(at()).distanceTo(eye)); return h.slice(0, 1).map(p => ({ i: j.i, p, at: () => p.clone().applyMatrix4(at()) })); }); };
@@ -390,8 +409,7 @@ function tryMarks(box) { box.insertAdjacentHTML('beforeend', '<svg id="gauge" ar
 function aim(keep) {                                  // stand beside it, so the swing is seen side on
   const s = simOf(tr.uid), j = s.J[0].s, M = L.matrix(L.get(tr.uid)), W = v => v.clone().transformDirection(M).applyQuaternion(view.world.quaternion), a = W(new THREE.Vector3(...j.axis)), cur = view.camera.position.clone().sub(view.controls.target).normalize(), box = L.boxOf(L.get(tr.uid)); let d;
   if (Math.abs(a.y) < .9) { a.multiplyScalar(a.dot(cur) < 0 ? -1 : 1); const side = new THREE.Vector3(-a.z, 0, a.x); side.multiplyScalar(side.dot(cur) < 0 ? -1 : 1); d = a.clone().addScaledVector(side, .38).add(new THREE.Vector3(0, .42, 0)); } else d = cur.clone().setY(0).normalize().multiplyScalar(.45).add(new THREE.Vector3(0, 1, 0));
-  const poses = s.J.map(x => [0, .25, .5, .75, 1].map(k => view.joint(x.s, x.s.lo + k * (x.s.hi - x.s.lo))));      // it has to stay in sight all the way
-  view.fit(keep ? 350 : 700, false, box, keep ? cur : d.normalize(), view.shape(tr.uid, poses));
+  view.fit(keep ? 350 : 700, false, box, keep ? cur : d.normalize(), shapeOf(tr.uid));
 }
 function grab(x, y) {
   if (mode !== 'try' || !tr) return false; const s = simOf(tr.uid); let h = view.hold(tr.uid, x, y);
@@ -408,9 +426,11 @@ function letGo() { if (!tr) return; simOf(tr.uid).drop(tr.j); tr.p = null; $('#m
 
 const dp = (v, d = 0) => v.toFixed(d), pathOf = ps => ps.map(q => 'M' + q.map(([u, v]) => `${u} ${-v}`).join('L') + 'Z').join('');
 function drawTry() {
-  const d = $('#dock'), s = simOf(tr.uid), j = s.J[tr.j], e = L.e(L.get(tr.uid)), grav = Math.abs(j.s.axis[2]) < .9; let h = `<div class="hd"><div class="nm"><b id="y-say" class="long"></b><span>${esc(e.name)}. ${dp(j.s.grams, j.s.grams < 10 ? 1 : 0)} g moves.</span></div><button class="ib soft" data-do="untry" aria-label="Done">${ico('x')}</button></div>`;
-  h += `<div class="row"><div class="seg"><button data-ty="tab" data-v="move" aria-pressed="${tr.tab === 'move'}">Move</button><button data-ty="tab" data-v="inside" aria-pressed="${tr.tab === 'inside'}">Inside</button></div>${s.J.length > 1 ? `<div class="seg">${s.J.map(x => `<button data-ty="j" data-v="${x.i}" aria-pressed="${x.i === tr.j}">${esc(x.s.name.replace(/ barrier$/, ''))}</button>`).join('')}</div>` : ''}</div>`;
-  if (tr.tab === 'move') {
+  const d = $('#dock'), s = simOf(tr.uid), j = s.J[tr.j], e = L.e(L.get(tr.uid)), grav = Math.abs(j.s.axis[2]) < .9, tab = solo && panel === 'edit' ? 'move' : panel; let h = `<div class="hd"><div class="nm"><b>${esc(e.name)}</b><span id="y-say"></span></div><button class="ib soft" data-do="untry" aria-label="Done">${ico('x')}</button></div>`;
+  const pick = (k, v, on, label) => `<button data-ty="${k}" data-v="${v}" aria-pressed="${on}">${label}</button>`;
+  h += `<div class="ptabs"><div class="seg">${pick('tab', 'move', tab === 'move', 'Move')}${solo ? '' : pick('tab', 'edit', tab === 'edit', 'Edit')}${pick('tab', 'inside', tab === 'inside', 'Inside')}</div>${s.J.length > 1 && tab !== 'edit' ? `<div class="seg">${s.J.map(x => pick('j', x.i, x.i === tr.j, esc(x.s.name.replace(/ barrier$/, '')))).join('')}</div>` : ''}</div>`;
+  if (tab === 'edit') h += editHTML(tr.uid);
+  else if (tab === 'move') {
     const z = grav ? s.zones(tr.j) : [{ z: 0, a: 0, b: 1 }];
     h += `<div class="step"><button data-ty="by" data-v="-1" aria-label="One less">${ico('minus', 2.6)}</button><div class="trav"><div class="zs">${z.map(x => `<i class="z${x.z}" style="flex:${Math.max(.001, x.b - x.a)}">${(x.b - x.a) * 230 > 7.2 * (x.z < 0 ? j.s.fall[0] : x.z > 0 ? j.s.fall[1] : 'Stays').length + 8 ? esc(x.z < 0 ? j.s.fall[0] : x.z > 0 ? j.s.fall[1] : 'Stays') : ''}</i>`).join('')}</div><input type="range" min="0" max="1000" id="y-q" aria-label="${esc(j.s.name)}: angle"></div><button data-ty="by" data-v="1" aria-label="One more">${ico('plus', 2.6)}</button></div>`;
     h += `<div class="nums"><div class="lead"><b id="y-a"></b><span id="y-at"></span></div><div><b id="y-h"></b><span id="y-ht"></span></div><div><b id="y-f"></b><span id="y-ft"></span></div></div>`;
@@ -463,7 +483,7 @@ function gauge() {
 function tryTap(k, v) {
   if (k === 'by') { const s = simOf(tr.uid), j = s.J[tr.j]; if (!tr.pin) tr.from[tr.j] = j.q; return park(Math.round((s.held(tr.j) && tr.pin ? tr.want ?? j.q : j.q) + +v)); }
   if (k === 'drop') { tr.pin = false; tr.from[tr.j] = simOf(tr.uid).J[tr.j].q; simOf(tr.uid).drop(tr.j); view.dirty = true; return paintTry(); }
-  if (k === 'read') { read = v; return drawTry(); } if (k === 'tab') { tr.tab = v; drawTry(); return aim(true); } if (k === 'j') tr.j = +v; else tr.cut = +v; drawTry(); }
+  if (k === 'read') { read = v; return drawTry(); } if (k === 'tab') { panel = v; drawTry(); if (solo) aim(true); return; } if (k === 'j') tr.j = +v; else tr.cut = +v; drawTry(); }
 
 // ------------------------------------------------------------------ sheets
 function sheet(id, title, html, half, wire, back) {
@@ -512,7 +532,7 @@ function toolList() {                             // everything the app can do, 
   return [
     ...T('Finish the loop', 'ok', 'close complete join connect auto', finishLoop, !!fin), ...T(`Things to fix: ${issues.length}`, 'warn', 'warnings problems errors issues wrong check', drawIssues, !!issues.length),
     ...T('Test run', 'play', 'drive cars train run race try simulate watch', startRun, has), ...T(mine ? `Try the ${bareName(L.e(L.get(mine)))}` : '', 'hand', 'simulate simulation move moving mechanism lever crank gear handle physics tolerance gap balance drawbridge barrier raise lower open close', () => tryIt(mine), !!mine),
-    ...T(`Swap ${nm}`, 'swap', 'change replace exchange piece', () => { select(one); swapping = true; drawDock(); }, !!one), ...T(`Flip ${nm}`, 'flip', 'mirror invert left right other hand reverse', () => flip(one), !!one && !L.e(L.get(one)).sym && L.e(L.get(one)).mirror), ...T(`Turn ${nm} round`, 'turn', 'rotate reverse direction backwards', () => turn(one), !!one), ...T(`Remove ${nm}`, 'bin', 'delete trash erase take out', () => remove(one), !!one),
+    ...T(`Swap ${nm}`, 'swap', 'change replace exchange piece', () => { select(one); swapping = true; refresh([]); }, !!one), ...T(`Flip ${nm}`, 'flip', 'mirror invert left right other hand reverse', () => flip(one), !!one && !L.e(L.get(one)).sym && L.e(L.get(one)).mirror), ...T(`Turn ${nm} round`, 'turn', 'rotate reverse direction backwards', () => turn(one), !!one), ...T(`Remove ${nm}`, 'bin', 'delete trash erase take out', () => remove(one), !!one),
     ...T('Undo', 'undo', 'back mistake revert', doUndo, !!undo.length), ...T('Redo', 'redo', 'forward again', doRedo, !!redo.length),
     ...T('See all of it', 'fit', 'zoom out centre center home lost view fit', () => view.fit(), has), ...T(view.planMode ? 'Back to 3D' : 'Look from above', 'eye', 'plan top flat map 2d 3d view', () => $('#b-plan').click(), has), ...T('Spin the view', 'spin', 'rotate camera turn around angle', () => view.controls.turn(90), has),
     ...T('Parts and print files', 'list', 'download 3mf stl bambu weight grams shopping list count', drawParts, has), ...T('Copy a link', 'link', 'share send url friend', shareLink, has), ...T('Send to Claude', 'share', 'export yaml help chat', sendToClaude, has), ...T('Rename', 'pen', 'name title', rename, has),
@@ -690,7 +710,7 @@ function routes() {
 }
 let runs = [];
 function startRun() {
-  if (mode === 'try') endTry();
+  if (solo) endTry(); if (sel) select(null);
   hush(); closeSheet(); runs = routes(); if (!runs.length) return toast('Add a few more pieces first');
   sel = null; mode = 'run'; view.ghosts(null); view.mark(null, null); drawTop(); drawMarks();
   view.startRun(runs, (what, v) => { if (what !== 'wait') v.note = what === 'lap' ? 'round' : 'end'; if (mode === 'run') drawRun(); }); view.run.rideN = 0; drawRun(); view.fit(600); clearWay();
@@ -725,7 +745,8 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) chec
 for (const [id, i] of [['b-menu', 'menu'], ['b-undo', 'undo'], ['b-redo', 'redo'], ['b-fit', 'fit'], ['b-spin', 'spin'], ['b-run', 'play']]) $('#' + id).innerHTML = ico(i);
 $('#b-menu').onclick = drawDesigns; $('#title').onclick = rename; $('#b-undo').onclick = doUndo; $('#b-redo').onclick = doRedo; $('#chip').onclick = drawIssues;
 $('#b-fit').onclick = () => view.fit(); $('#b-run').onclick = startRun; $('#b-plan').onclick = () => { const on = !view.planMode; view.plan(on); $('#b-plan').setAttribute('aria-pressed', on); $('#b-plan').textContent = on ? '3D' : 'Plan'; };
-function tapped(x, y) { if (mode === 'try') return; if (mode === 'run') return runTap(view.pick(x, y)); const u = view.pick(x, y); if (u && swapping && u === sel) return; if (u || sel) select(u === sel ? null : u); }
+function tapped(x, y) { if (solo) return; if (mode === 'run') return runTap(view.pick(x, y)); const u = view.pick(x, y); if (u && swapping && u === sel) return; if (u || sel) select(u === sel ? null : u); }
+$('#side').addEventListener('click', () => { peek = null; }, true);
 $('#b-spin').onclick = () => { view.controls.turn(90); }; pinPage();
 addEventListener('keydown', e => {
   if (e.target.matches('input')) return; const z = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'; if (z) { e.preventDefault(); return e.shiftKey ? doRedo() : doUndo(); }
