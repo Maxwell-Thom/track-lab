@@ -11,7 +11,7 @@ const ease = t => 1 - Math.pow(1 - t, 3);
 const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
 
 export class Nav {
-  // o: change() the view moved, start() a hand is on it, tap(x, y), rect() the clear part of the screen, floor() its height, box() the layout, all in world units
+  // o: change() the view moved, start() a hand is on it, tap(x, y), rect() the clear part of the screen, grab(x, y) is there a lever to take hold of (then pull, let), floor() its height, box() the layout, all in world units
   constructor(cam, el, o) {
     Object.assign(this, { cam, el, o, target: new THREE.Vector3(), enabled: true, flat: false, pts: new Map(), g: null, slide: null, anim: null, last: null, min: 110, far: 9000, lowest: 80 * DEG });
     this.was = [new THREE.Vector3(NaN), new THREE.Vector3(NaN)]; this.time = performance.now();
@@ -57,6 +57,7 @@ export class Nav {
   // ---------------------------------------------------------------- hands
   halt() { this.slide = null; this.anim = null; }
   down(e) {
+    if (this.o.grab && this.hand === undefined && !this.pts.size && !e.target.closest('button') && e.button === 0 && this.o.grab(e.clientX, e.clientY)) { this.hand = e.pointerId; this.dragged = true; this.halt(); try { this.el.setPointerCapture(e.pointerId); } catch (x) { } return; }      // a lever, not the view
     if (!this.enabled) return;
     if (e.pointerType === 'mouse' && this.pts.size) return;
     const p = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: e.timeStamp, btn: !!e.target.closest('button'), trail: [] };
@@ -71,6 +72,7 @@ export class Nav {
   two() { const [a, b] = [...this.pts.values()]; a.x0 = a.x; a.y0 = a.y; b.x0 = b.x; b.y0 = b.y; this.g = { kind: 'two', mode: null, t: performance.now(), turned: 0, ...this.pair() }; }
   pair() { const [a, b] = [...this.pts.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.max(20, Math.hypot(b.x - a.x, b.y - a.y)), a: Math.atan2(b.y - a.y, b.x - a.x) }; }
   moveTo(e) {
+    if (e.pointerId === this.hand) return this.o.pull(e.clientX, e.clientY);
     const p = this.pts.get(e.pointerId); if (!p) return; p.x = e.clientX; p.y = e.clientY; const now = e.timeStamp; p.trail.push([now, p.x, p.y]); while (p.trail.length > 2 && now - p.trail[0][0] > 90) p.trail.shift();
     if (!this.dragged && Math.hypot(p.x - p.x0, p.y - p.y0) > 7) { this.dragged = true; if (p.btn) { this.halt(); this.o.start(); } for (const id of this.pts.keys()) try { this.el.setPointerCapture(id); } catch (x) { } }
     this.o.change();                               // worked out once a frame, when every finger has reported
@@ -99,6 +101,7 @@ export class Nav {
     Object.assign(g, n);
   }
   up(e, lost) {
+    if (e.pointerId === this.hand) { this.hand = undefined; return this.o.let(); }
     const p = this.pts.get(e.pointerId); if (!p) return; this.step(); const g = this.g, now = e.timeStamp; this.pts.delete(e.pointerId);
     if (this.pts.size === 1 && this.most === 2) {                                                              // one finger left: it goes on sliding
       if (g && g.kind === 'two' && !g.mode && now - g.t < 280) this.tap2 = { x: g.x, y: g.y };

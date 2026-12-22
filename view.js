@@ -30,7 +30,7 @@ export class View {
     this.grid = new THREE.GridHelper(1, 1, 0xc4cad3, 0xd5dae1); this.scene.add(this.floor);
     this.camera = new THREE.PerspectiveCamera(36, 1, 4, 60000); this.camera.position.set(600, 700, 900);
     this.controls = new Nav(this.camera, canvas.parentElement, {
-      change: () => { this.dirty = true; }, start: () => this.stopCam(), tap: (x, y) => this.onTap && this.onTap(x, y), rect: () => this.rect(),
+      change: () => { this.dirty = true; }, start: () => this.stopCam(), tap: (x, y) => this.onTap && this.onTap(x, y), grab: (x, y) => this.onGrab && this.onGrab(x, y), pull: (x, y) => this.onPull(x, y), let: () => this.onLet(), rect: () => this.rect(),
       floor: () => this.layout && this.layout.pieces.length ? this.layout.floor() : 0, box: () => this.worldBox(),
     });
     this.gltf = new GLTFLoader(); this.mats = {};
@@ -43,6 +43,7 @@ export class View {
   frame(now) {
     for (const t of [...this.tweens]) { const k = Math.min(1, Math.max(0, (now - t.t0) / t.dur)); t.step(ease(k)); if (k >= 1) { this.tweens.delete(t); t.done && t.done(); } this.dirty = true; }
     if (this.run) { this.stepRun(now); this.dirty = true; }
+    if (this.onTick && this.onTick(Math.min(.05, (now - (this.ticked || now)) / 1000), now)) this.dirty = true; this.ticked = now;
     this.controls.update();
     if (!this.dirty) return; this.dirty = false;
     this.onFrame && this.onFrame();
@@ -56,13 +57,13 @@ export class View {
       const grp = new THREE.Group();
       gl.scene.traverse(o => {
         if (!o.isMesh) return;
-        const key = (o.name || '').split('_')[0], col = FIL[key] ? key : (e.colours[0] || 'white');
+        const nm = /^([a-z]+)(?:~(\d+))?/.exec(o.name || '') || [], col = FIL[nm[1]] ? nm[1] : (e.colours[0] || 'white');
         o.updateWorldMatrix(true, false); const g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld); g.deleteAttribute('color');
         // rock, trees and water print as flat facets and are shown as flat facets; round shapes are smoothed across
         // the tiny steps of their mesh only. Nothing else is changed: this is the print file's own surface.
-        const m = new THREE.Mesh(toCreasedNormals(g, THREE.MathUtils.degToRad((e.faceted || []).includes(col) ? 0.5 : 14)), this.mat(col)); m.name = col; m.userData.mv = !!(e.moves && e.moves.parts.includes(col)); grp.add(m);
+        const m = new THREE.Mesh(toCreasedNormals(g, THREE.MathUtils.degToRad((e.faceted || []).includes(col) ? 0.5 : 14)), this.mat(col)); m.name = col; if (nm[2] !== undefined) m.userData.j = +nm[2]; grp.add(m);
       });
-      return grp;
+      if (e.mech) this.pose(grp, this.mechs[e.id], null); return grp;
     }));
     return this.tpl.get(e.id);
   }
@@ -79,7 +80,7 @@ export class View {
           if (was) this.group.remove(was);
           o = tpl.clone(true); o.userData = { uid: pc.uid, eid: e.id };
           o.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.userData.uid = pc.uid; } });
-          o.matrixAutoUpdate = false; this.group.add(o); this.objs.set(pc.uid, o);
+          o.matrixAutoUpdate = false; this.group.add(o); this.objs.set(pc.uid, o); if (e.mech && this.onMech) this.onMech(pc.uid);
         }
       }
       const cur = layout.get(pc.uid); if (!cur) return;
@@ -100,19 +101,29 @@ export class View {
     }
     this.dirty = true;
   }
-  // a lift bridge: turn its one moving part about its axle, `deg` up
-  pose(o, mv, deg) {
-    const [x, y, z] = mv.pivot, T = new THREE.Matrix4().makeTranslation(x, y, z).multiply(new THREE.Matrix4().makeRotationY(-THREE.MathUtils.degToRad(deg))).multiply(new THREE.Matrix4().makeTranslation(-x, -y, -z));
-    o.userData.lift = deg; o.traverse(m => { if (m.isMesh && m.userData.mv) { m.matrixAutoUpdate = false; m.matrix.copy(T); m.matrixWorldNeedsUpdate = true; } }); this.shadows();
+  // moving parts: put every joint where the simulation says (qs[joint]; null: as the catalogue shows it)
+  joint(s, q) {
+    const a = new THREE.Vector3(...s.axis), p = s.pivot; if (s.kind === 'slide') return new THREE.Matrix4().makeTranslation(a.x * q, a.y * q, a.z * q);
+    return new THREE.Matrix4().makeTranslation(...p).multiply(new THREE.Matrix4().makeRotationAxis(a, THREE.MathUtils.degToRad(q))).multiply(new THREE.Matrix4().makeTranslation(-p[0], -p[1], -p[2]));
   }
-  isUp(uid) { const o = this.objs.get(uid); return !!o && (o.userData.goal || 0) > 0; }
-  lift(uid, up, dur = 900) {
-    const o = this.objs.get(uid), mv = o && this.layout.e(this.layout.get(uid)).moves; if (!mv) return;
-    const from = o.userData.lift || 0, to = o.userData.goal = up ? mv.open : 0; if (from === to) return;
-    for (const t of this.tweens) if (t.tag === 'lift' + uid) this.tweens.delete(t);
-    this.tween(dur, k => this.pose(o, mv, from + (to - from) * k), null, 'lift' + uid);
+  pose(o, spec, qs) {
+    if (!o || !spec) return; const T = spec.joints.map((s, i) => this.joint(s, qs ? qs[i] : s.show));
+    o.traverse(m => { if (m.isMesh && m.userData.j !== undefined) { m.matrixAutoUpdate = false; m.matrix.copy(T[m.userData.j]); m.matrixWorldNeedsUpdate = true; } }); this.shadows();
   }
-  allDown() { for (const u of this.objs.keys()) if (this.isUp(u)) this.lift(u, false, 500); }
+  shape(uid, poses) {                            // a few hundred points on the piece, its moving parts at every one of these poses
+    const o = this.objs.get(uid), out = [], n = []; o.updateMatrixWorld(true); o.traverse(m => m.isMesh && n.push(m));
+    for (const m of n) { const a = m.geometry.attributes.position, st = Math.max(1, Math.floor(a.count / 160)), T = m.userData.j === undefined ? [m.matrix] : poses[m.userData.j]; for (let i = 0; i < a.count; i += st) { const p = new THREE.Vector3().fromBufferAttribute(a, i); for (const q of T) out.push(p.clone().applyMatrix4(q).applyMatrix4(o.matrixWorld)); } }
+    return out;
+  }
+  hold(uid, x, y) {                              // is there a moving part under (or right beside) the finger? -> { joint, point in the piece's own frame }
+    const o = this.objs.get(uid); if (!o) return null; const ms = []; o.traverse(m => { if (m.isMesh && m.userData.j !== undefined) ms.push(m); }); const ray = new THREE.Raycaster();
+    for (const r of [0, 14, 26]) for (let k = 0; k < (r ? 8 : 1); k++) {
+      const px = x + r * Math.cos(k * Math.PI / 4), py = y + r * Math.sin(k * Math.PI / 4); ray.setFromCamera(new THREE.Vector2(px / innerWidth * 2 - 1, 1 - py / innerHeight * 2), this.camera);
+      const h = ray.intersectObjects(ms, false)[0]; if (!h) continue; const all = r === 0 && ray.intersectObject(o, true)[0]; if (all && all.object !== h.object && all.distance < h.distance - 1) continue;
+      return { j: h.object.userData.j, p: h.object.worldToLocal(h.point.clone()) };
+    }
+    return null;
+  }
   shadows() { if (this.renderer) this.renderer.shadowMap.needsUpdate = true; this.dirty = true; }
   box() { const L = this.layout, b = L && L.pieces.length ? L.box() : new THREE.Box3(new THREE.Vector3(-150, -150, 0), new THREE.Vector3(150, 150, 60)); return b; }
   worldBox() { if (this.wbL !== this.layout || this.wbN !== this.syncN) { this.wbL = this.layout; this.wbN = this.syncN; this.wb = new THREE.Box3().setFromPoints(this.corners(this.box())); } return this.wb; }
@@ -149,17 +160,21 @@ export class View {
     if (far.y > -0.06) far.y = -0.06;
     return wp.clone().sub(cam.clone().addScaledVector(far, (wp.y - cam.y) / far.y)).setY(0);
   }
-  fit(dur = 600, keep = false, box = this.box()) {
-    const pts = this.corners(box), bb = new THREE.Box3().setFromPoints(pts), c = bb.getCenter(new THREE.Vector3()), s = bb.getSize(new THREE.Vector3()), r = this.rect();
+  fit(dur = 600, keep = false, box = this.box(), from = null, shape = null) {
+    const pts = shape || this.corners(box), bb = new THREE.Box3().setFromPoints(pts), c = bb.getCenter(new THREE.Vector3()), s = bb.getSize(new THREE.Vector3()), r = this.rect(); if (from) { r.t -= 34; r.b += 30; r.l -= 22; r.r += 22; }
     const wide = s.x >= s.z, tall = innerHeight - this.insets().bottom > innerWidth, d = new THREE.Vector3();
-    if (this.planMode) d.set(tall === wide ? 0.0008 : 0, 1, tall === wide ? 0 : 0.0008);
+    if (from) d.copy(from); else if (this.planMode) d.set(tall === wide ? 0.0008 : 0, 1, tall === wide ? 0 : 0.0008);
     else if (keep) d.copy(this.camera.position).sub(this.controls.target).normalize();
     else { const long = wide ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1), short = wide ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0), far = Math.max(s.x, s.z) > 1.5 * Math.min(s.x, s.z);
       if (tall && far) d.addScaledVector(long, .55).addScaledVector(short, .16).add(new THREE.Vector3(0, .8, 0)); else d.addScaledVector(short, .75).addScaledVector(long, .3).add(new THREE.Vector3(0, .66, 0)); }
     d.normalize();
     const f = d.clone().negate(), right = new THREE.Vector3().crossVectors(f, this.camera.up).normalize(), up = new THREE.Vector3().crossVectors(right, f).normalize();
     const tv = Math.tan(THREE.MathUtils.degToRad(this.camera.fov) / 2), ty = tv * (r.b - r.t) / innerHeight, tx = tv * this.camera.aspect * (r.r - r.l) / innerWidth;
-    let dist = 230 / tx; for (const p of pts) { const q = p.clone().sub(c), z = q.dot(f); dist = Math.max(dist, Math.abs(q.dot(right)) / tx - z, Math.abs(q.dot(up)) / ty - z); }
+    let dist = (from ? 70 : 230) / tx; for (const p of pts) { const q = p.clone().sub(c), z = q.dot(f); dist = Math.max(dist, Math.abs(q.dot(right)) / tx - z, Math.abs(q.dot(up)) / ty - z); }
+    if (shape) for (let n = 0; n < 4; n++) {      // centre what is seen, not the box round it
+      const far = [0, 1].map(k => { const v = pts.map(p => { const q = p.clone().sub(c); return q.dot(k ? up : right) / (dist + q.dot(f)); }); return [Math.min(...v), Math.max(...v)]; });
+      c.addScaledVector(right, (far[0][0] + far[0][1]) / 2 * dist).addScaledVector(up, (far[1][0] + far[1][1]) / 2 * dist); dist = Math.max(200, dist * Math.max((far[0][1] - far[0][0]) / 2 / tx, (far[1][1] - far[1][0]) / 2 / ty));
+    }
     const cam = c.clone().addScaledVector(d, dist), sh = this.shiftFor(cam, c, c, (r.l + r.r) / 2, (r.t + r.b) / 2);
     this.move(cam.add(sh), c.clone().add(sh), dur);
   }
@@ -183,10 +198,13 @@ export class View {
       const rt = new THREE.WebGLRenderTarget(w * 2, h * 2, { samples: 4 }), cam = new THREE.PerspectiveCamera(30, w / h, 4, 60000), b = this.box(), pts = this.corners(b), c = new THREE.Box3().setFromPoints(pts).getCenter(new THREE.Vector3());
       const low = b.max.z - b.min.z > .35 * Math.max(b.max.x - b.min.x, b.max.y - b.min.y), d = new THREE.Vector3(.45, low ? .5 : .95, .8).normalize(), f = d.clone().negate(), right = new THREE.Vector3().crossVectors(f, new THREE.Vector3(0, 1, 0)).normalize(), up = new THREE.Vector3().crossVectors(right, f), t = Math.tan(Math.PI / 12) * .92; let dist = 100;
       for (const p of pts) { const q = p.clone().sub(c), z = q.dot(f); dist = Math.max(dist, Math.abs(q.dot(right)) / (t * w / h) - z, Math.abs(q.dot(up)) / t - z); }
-      cam.position.copy(c).addScaledVector(d, dist); cam.lookAt(c); const g = this.ghostGroup.visible; this.ghostGroup.visible = false; const bg = this.scene.background; this.scene.background = new THREE.Color(0xe9edf2);
-      this.renderer.setRenderTarget(rt); this.renderer.render(this.scene, cam); const px = new Uint8Array(w * h * 16); this.renderer.readRenderTargetPixels(rt, 0, 0, w * 2, h * 2, px); this.renderer.setRenderTarget(null); this.ghostGroup.visible = g; this.scene.background = bg; rt.dispose();
+      cam.position.copy(c).addScaledVector(d, dist); cam.lookAt(c); const g = this.ghostGroup.visible; this.ghostGroup.visible = false; const bg = this.scene.background, ca = this.renderer.getClearAlpha(); this.scene.background = null; this.renderer.setClearAlpha(0);
+      this.renderer.setRenderTarget(rt); this.renderer.render(this.scene, cam); const px = new Uint8Array(w * h * 16); this.renderer.readRenderTargetPixels(rt, 0, 0, w * 2, h * 2, px); this.renderer.setRenderTarget(null); this.ghostGroup.visible = g; this.scene.background = bg; this.renderer.setClearAlpha(ca); rt.dispose();
       const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const x = cv.getContext('2d'), im = x.createImageData(w, h), g8 = v => 255 * Math.pow(v / 255 * .74, 1 / 2.2);
-      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) for (let k = 0; k < 3; k++) { const o = ((h - 1 - j) * 2 * w * 2 + i * 2) * 4 + k, s = w * 8; im.data[(j * w + i) * 4 + k] = g8((px[o] + px[o + 4] + px[o + s] + px[o + s + 4]) / 4); im.data[(j * w + i) * 4 + 3] = 255; }
+      const s = w * 8, page = [240, 243, 247];
+      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {          // the page's own light grey behind it
+        const o = ((h - 1 - j) * 2 * w * 2 + i * 2) * 4, m = k => (px[o + k] + px[o + 4 + k] + px[o + s + k] + px[o + s + 4 + k]) / 4, al = m(3) / 255, q = (j * w + i) * 4; for (let k = 0; k < 3; k++) im.data[q + k] = (al ? g8(Math.min(255, m(k) / al)) * al : 0) + page[k] * (1 - al); im.data[q + 3] = 255;
+      }
       x.putImageData(im, 0, 0); this.dirty = true; return cv.toDataURL('image/jpeg', .72);
     } catch (e) { return null; }
   }
@@ -209,7 +227,8 @@ export class View {
   startRun(routes, cb) {                          // routes: [{ rail, pts: [Vector3], loop, len }]
     this.stopRun(); this.run = { t: performance.now(), speed: 1, paused: false, ride: false, cb, v: routes.map(r => {
       const cum = [0]; for (let i = 1; i < r.pts.length; i++) cum.push(cum[i - 1] + r.pts[i].distanceTo(r.pts[i - 1]));
-      const m = this.vehicle(r.rail); this.carGroup.add(m.g); return { ...r, ...m, cum, L: cum[cum.length - 1], s: r.loop ? 0 : 150, dir: 1, laps: 0 }; }) };
+      const m = this.vehicle(r.rail); this.carGroup.add(m.g); return { ...r, ...m, cum, L: cum[cum.length - 1], s: r.loop ? 0 : 150, dir: 1, laps: 0, gates: (r.gates || []).map(g => ({ ...g, s0: cum[g.i0], s1: cum[Math.min(g.i1, cum.length - 1)] })) }; }) };
+    for (const v of this.run.v) if (v.loop) { const on = q => v.gates.some(g => [-v.L, 0, v.L].some(o => q + 60 > g.s0 + o && q - 260 < g.s1 + o)); for (let q = 0; q < v.L; q += 20) if (!on(q)) { v.s = q; break; } }      // nobody starts out on a moving bridge
   }
   at(v, s) {
     if (v.loop) s = ((s % v.L) + v.L) % v.L; else s = Math.min(Math.max(s, 0), v.L);
@@ -220,7 +239,8 @@ export class View {
     const R = this.run, dt = Math.min(.05, (now - R.t) / 1000); R.t = now; if (R.paused) return;
     for (const v of R.v) {
       const a = this.at(v, v.s - 12 * v.dir), b = this.at(v, v.s + 12 * v.dir), fall = (a.z - b.z) / 24;
-      const goal = (v.rail ? 210 : 330) * (1 + Math.max(-.45, Math.min(1.1, fall * (v.rail ? .6 : 2.2)))); v.vel = (v.vel || goal) + (goal - (v.vel || goal)) * Math.min(1, dt * 2.2);
+      const goal = (v.rail ? 210 : 330) * (1 + Math.max(-.45, Math.min(1.1, fall * (v.rail ? .6 : 2.2)))); v.vel = (v.vel ?? goal) + (goal - (v.vel ?? goal)) * Math.min(1, dt * 2.2);
+      const stop = this.redLight(v); v.wait = stop && stop.gap < 60 && v.vel < 30 ? stop.g : null; if (stop) v.vel = Math.min(v.vel, Math.sqrt(Math.max(0, 2 * 700 * (stop.gap - 6)))); if (stop && stop.gap < 7) v.vel = 0; if (!!v.wait !== !!v.was) { v.was = v.wait; R.cb && R.cb('wait', v); }
       v.s += v.vel * dt * v.dir * R.speed;
       if (v.loop) { if (Math.abs(v.s) >= v.L) { v.s -= Math.sign(v.s) * v.L; v.laps++; R.cb && R.cb('lap', v); } }
       else { const tail = v.cars[v.cars.length - 1].back + 40; if (v.dir > 0 && v.s > v.L - 34) { v.dir = -1; v.s = v.L - 34; R.cb && R.cb('end', v); } else if (v.dir < 0 && v.s < tail) { v.dir = 1; v.s = tail; R.cb && R.cb('end', v); } }
@@ -234,6 +254,17 @@ export class View {
       const k = Math.min(1, dt * 4); this.camera.position.lerp(c, k); this.controls.target.lerp(h, Math.min(1, dt * 7));
     }
     if (!R.sh || now - R.sh > 45) { R.sh = now; this.shadows(); }
+  }
+  redLight(v) {                                  // the nearest closed gate ahead of this one's nose, and how far
+    let best = null; const nose = v.rail ? 34 : 35;
+    for (const g of v.gates) {
+      if (!this.gateShut || !this.gateShut(g.uid, g.line)) continue; const line = v.dir > 0 ? g.s0 : g.s1; let gap = (line - v.s) * v.dir - nose; if (v.loop) gap = ((gap % v.L) + v.L) % v.L; if (gap < 0 || (v.loop && gap > v.L * .6)) continue;
+      if (!best || gap < best.gap) best = { g, gap };
+    }
+    return best && best.gap < 420 ? best : null;
+  }
+  onGate(uid) {                                  // is anything standing on that piece?
+    return !!this.run && this.run.v.some(v => v.gates.some(g => { if (g.uid !== uid) return false; const tail = v.cars[v.cars.length - 1].back + 40, a = v.dir > 0 ? v.s - tail : v.s - 36, b = v.dir > 0 ? v.s + 36 : v.s + tail; for (const o of v.loop ? [-v.L, 0, v.L] : [0]) if (b + o > g.s0 && a + o < g.s1) return true; return false; }));
   }
   stopRun() { if (!this.run) return; this.carGroup.clear(); this.run = null; this.shadows(); }
 }

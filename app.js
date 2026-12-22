@@ -4,6 +4,7 @@ import { Catalogue, Layout, TILES, tileOf, sizeLabel, PARTNER, kindOf, newUid, s
 import { View, THREE } from '#view';
 import { pinPage } from '#nav';
 import { CATS, cards, search, item } from '#find';
+import { Sim, fitWord } from '#mech';
 import { shape, ico } from '#icons';
 
 const $ = s => document.querySelector(s);
@@ -37,6 +38,7 @@ function hush() { $('#toast').classList.remove('on'); }
 let saveT;
 const packed = () => L.pieces.map(p => ({ uid: p.uid, ref: p.ref, mirror: p.mirror, matrix: p.matrix, anchor: p.anchor }));
 function save(now) {
+  if (solo) return;                                // a piece being tried out on its own is nobody's layout
   clearTimeout(saveT); saveT = setTimeout(() => {
     if (!D.id) { store.set(LS.current, D.source ? { ex: D.source } : { none: 1 }); return; }
     const all = store.get(LS.designs, []), i = all.findIndex(d => d.id === D.id), old = i >= 0 ? all[i] : {};
@@ -63,10 +65,11 @@ function clean(pieces) {                          // drop anything today's catal
   return [ok, gone];
 }
 function open(d, msg) {
+  for (const k in sizeMem) delete sizeMem[k];      // sizes are remembered within a layout, not from the one before
   stopRun(); const [pieces, gone] = clean(d.pieces);
   D = { id: d.id || null, name: d.name || 'New layout', source: d.source || null }; L = new Layout(CAT, pieces); opened = JSON.stringify(packed());
   undo = []; redo = []; sel = last = null; mode = 'build'; swapping = false; active = pickEnd(); if (active) sys = sysOf(L.port(active.uid, active.port).kind); else if (pieces.length) sys = 'road';
-  stripX = 0; refresh([]); view.fit(0); save(true);
+  refresh([]); view.fit(0); save(true);
   if (gone) toast(`${plural(gone, 'piece')} from an older catalogue ${gone === 1 ? 'was' : 'were'} left out`); else if (msg) toast(msg);
 }
 async function openExample(x) {
@@ -200,11 +203,25 @@ function sizes(uid) {
 function resize(uid, k) { const s = sizes(uid).find(x => x.k === k); if (!s || s.on) return; snap(); const t = tileOf(s.o.e, s.o); if (t) sizeMem[sys + t.id] = s.o.e.size; const r = keepEnd(uid, L.swap(uid, s.o)); afterSwap(r, ''); }
 function flip(uid) { const c = L.flip(uid); if (!c) { const e = L.e(L.get(uid)); return toast(e.type === 'station' ? "Its name would read backwards. Use Turn instead." : "This piece can't be flipped"); } snap(); afterSwap(keepEnd(uid, L.swap(uid, c)), 'Flipped'); }
 function turn(uid) { const c = L.turn(uid); if (!c) return toast(L.e(L.get(uid)).sys === 'rail' ? 'A peg would meet a peg that way round' : 'It only goes in this way round'); snap(); afterSwap(keepEnd(uid, L.swap(uid, c)), 'Turned round'); }
+// A big piece into track that is already joined up: a little plain track comes out, and it goes in with its climbs.
+const BIG = new Set(['cliff', 'tunnel', 'tunnel climb', 'bridge', 'lift']);
+const loops = s => { const seen = new Set(), out = []; for (const p of [sel, last, ...L.pieces.map(x => x.uid)].map(u => u && L.get(u)).filter(Boolean)) { if (seen.has(p.uid) || L.e(p).sys !== s || L.e(p).P.length !== 2) continue; const r = L.run(p.uid); r.list.forEach(x => seen.add(x.pc.uid)); if (r.list.length > 2) out.push({ uid: p.uid, n: r.list.length, loop: r.loop }); } return out.sort((a, b) => b.loop - a.loop || b.n - a.n); };
+function weaveIn(es, must) {
+  es = es.filter(e => BIG.has(e.type) && e.P.length === 2 && e.sys !== 'both'); let w = null, e = null;
+  for (e of es) { for (const r of must ? [{ uid: must }] : loops(e.sys)) if (w = L.weave(e, r.uid, { must })) break; if (w) break; }
+  if (!w) return false; snap(); const fresh = []; L.pieces = L.pieces.filter(p => !w.drop.includes(p.uid)); L.touch(); let at = L.port(w.from.uid, w.from.port), big = null;
+  w.list.forEach((c, i) => { const o = again(L, at, c); if (!o) return; const pc = L.add(o); fresh.push(pc.uid); if (i === w.k) big = pc.uid; at = L.port(pc.uid, o.exit); });
+  sel = null; swapping = false; mode = 'build'; active = null; last = big; sys = e.sys; changed(fresh); buzz(20);
+  const climbs = w.list.some(c => c.e.type === 'climb'); toast(`${e.name} is in your ${e.sys === 'rail' ? 'train track' : 'road'}${climbs ? ', with its climbs' : ''}`, { label: 'Undo', do: doUndo });
+  setTimeout(() => view.look(L.boxOf(L.get(big)).expandByScalar(120)), 40); return true;
+}
 function swapTo(tile) {
   if (!tile.of) return toast('Pick a single shape to swap in');
   const uid = sel, s0 = sys, h = L.holder(L.get(uid)); sys = sysOf(h.kind);
   const o = L.optionsFor(uid, tile.of).filter(c => !tile.want || tile.want(c)), ok = o.filter(c => c.ok); sys = s0;
-  if (!ok.length) { buzz(20); return toast(o.some(c => c.why === 'air') ? `${tile.label} only stands on the floor` : o.some(c => c.why === 'under') ? `${tile.label} needs bridge height` : `${tile.label} doesn't fit in this spot`); }
+  const pc0 = L.get(uid), far = L.e(pc0).P.length === 2 && L.port(uid, PARTNER[L.anchorOf(pc0)]), keeps = c => { const q = c.exit && c.e.P.find(p => p.name === c.exit); return q && far && q.pos.clone().applyMatrix4(c.M).distanceTo(far.pos) < 2; };
+  if (!ok.some(keeps) && L.neighbours(uid).length > 1 && weaveIn(CAT.pieces.filter(e => !e.hidden && tile.of(e)), uid)) return;
+  if (!ok.length) { buzz(20); return toast(o.some(c => c.why === 'under') && !tile.wide ? `No room here for ${tile.label} and its climbs. Give it a longer run of track.` : o.some(c => c.why === 'air') ? `${tile.label} only stands on the floor` : o.some(c => c.why === 'under') ? `${tile.label} needs bridge height` : `${tile.label} doesn't fit in this spot`); }
   const want = sizeMem[sysOf(h.kind) + tile.id]; ok.sort((a, b) => (a.e.size === want ? 0 : 1) - (b.e.size === want ? 0 : 1) || (a.mirror === !!a.e.default_mirror ? 0 : 1) - (b.mirror === !!b.e.default_mirror ? 0 : 1));
   snap(); swapping = false; afterSwap(keepEnd(uid, L.swap(uid, ok[0])), 'Swapped');
 }
@@ -256,27 +273,31 @@ function drawIssues() {
 // ------------------------------------------------------------------ drawing the controls
 function drawTop() {
   const n = L.pieces.length, G = L.graph(); $('#t-name').textContent = n ? D.name : 'Track Lab';
-  $('#t-sub').textContent = !n ? '' : mode === 'run' ? 'Test run' : `${plural(n, 'piece')}, ${G.open.length ? plural(G.open.length, 'open end') : 'all joined'}`;
-  $('#b-undo').disabled = !undo.length; $('#b-redo').disabled = !redo.length;
-  const c = $('#chip'); c.hidden = !issues.length || mode === 'run'; c.innerHTML = ico('warn', 2.4) + `${plural(issues.length, 'thing')} to fix`;
-  $('#side').hidden = !n || mode === 'run'; $('#dock').hidden = !n && mode !== 'run';
+  $('#t-sub').textContent = !n ? '' : mode === 'run' ? 'Test run' : mode === 'try' ? 'Trying it out' : `${plural(n, 'piece')}, ${G.open.length ? plural(G.open.length, 'open end') : 'all joined'}`;
+  $('#b-undo').disabled = !undo.length || !!solo; $('#b-redo').disabled = !redo.length || !!solo; $('#b-menu').disabled = $('#title').disabled = !!solo;
+  const c = $('#chip'); c.hidden = !issues.length || mode === 'run' || mode === 'try'; c.innerHTML = ico('warn', 2.4) + `${plural(issues.length, 'thing')} to fix`;
+  $('#side').hidden = !n || mode === 'run' || mode === 'try'; $('#dock').hidden = !n && mode !== 'run';
 }
 function segHTML(uid) { const s = sizes(uid); return s.length > 1 ? `<div class="seg">${s.map(x => `<button data-size="${esc(x.k)}" aria-pressed="${x.on}">${esc(x.k)}</button>`).join('')}</div>` : ''; }
-const strip = rail => {
-  const at = spot(), s = rail ? 'rail' : 'road';
-  return `<div class="strip">` + TILES.filter(t => (!t.only || t.only === s) && !(swapping && t.section)).map(t => {
-    let no = false; if (!swapping && at && t.of) no = !L.options(sys, at, t.of).some(c => c.ok && (!t.want || t.want(c))); if (!swapping && at && t.section) no = L.sloped(at) || L.level(at) > 6;
-    return `<button class="tile${no ? ' no' : ''}${t.wide ? ' wide' : ''}" data-tile="${t.id}">${shape(t.id, rail)}${t.label}</button>`;
-  }).join('') + `<button class="tile more" data-tile="all">${ico('find', 2.2)}Find</button>` + '</div>';
+const TRACK = ['straight', 'left', 'right', 'up', 'down'], SHELF = [['cliff', 'Cliffs', 'curve|Mountain'], ['tunnel', 'Tunnels', 'Mountain|curve|Rock'], ['bridge', 'Bridges', 'Lift'], ['station', 'Stations', 'Central']];
+const tray = rail => {                            // plain track on top, the big pieces under it as pictures; nothing off to the side
+  const at = spot(), s = rail ? 'rail' : 'road'; CARDS ||= cards(CAT);
+  return '<div class="tray">' + TRACK.map(id => {
+    const t = TILES.find(x => x.id === id); let no = false; if (!swapping && at && t.of) no = !L.options(sys, at, t.of).some(c => c.ok && (!t.want || t.want(c)));
+    return `<button class="tile${no ? ' no' : ''}" data-tile="${t.id}">${shape(t.id, rail)}${t.label}</button>`;
+  }).join('') + SHELF.map(([id, name, face]) => {
+    const k = CATS.findIndex(c => c[0] === id), mine = CARDS.filter(c => c.cat === k && !c.tile && (c.sys === s || c.sys === 'both')), c = face.split('|').map(f => mine.find(x => x.name.includes(f))).find(Boolean) || mine[0];
+    return `<button class="tile pic" data-shelf="${id}"><img src="catalog/${c.vars[0].thumb}" alt=""><span>${name}</span></button>`;
+  }).join('') + `<button class="tile more" data-tile="all">${ico('find', 2.2)}All</button></div>`;
 };
-let stripX = 0;
+let solo = null;
 function drawDock() {
-  const d = $('#dock'); if (d.querySelector('.strip')) stripX = d.querySelector('.strip').scrollLeft; let h = '';
-  if (mode === 'run') return drawRun();
+  const d = $('#dock'); let h = '';
+  if (mode === 'run') return drawRun(); if (mode === 'try') return drawTry();
   if (mode === 'piece' && sel && L.get(sel)) {
     const pc = L.get(sel), e = L.e(pc), rail = sysOf(L.holder(pc).kind) === 'rail';
     h = `<div class="hd"><div class="nm"><b>${swapping ? 'Swap it for' : esc(e.name)}</b><span>${swapping ? esc(e.name) : esc((pc.mirror && !/straight/i.test(e.name) && e.mirror ? 'Flipped. ' : '') + (e.note || `${e.grams} g`))}</span></div><button class="ib soft" data-do="${swapping ? 'unswap' : 'close'}" aria-label="Done">${ico('x')}</button></div>`;
-    h += swapping ? strip(rail) : (sizes(sel).length > 1 ? `<div class="row">${segHTML(sel)}</div>` : '') + (e.moves ? `<div class="row"><button class="tool wide" data-do="lift">${ico(view.isUp(sel) ? 'lower' : 'lift')}${view.isUp(sel) ? 'Lower the bridge' : 'Raise the bridge'}</button></div>` : '') + `<div class="acts"><button class="act" data-do="swap">${ico('swap')}Swap</button><button class="act" data-do="flip"${e.sym ? ' disabled' : ''}>${ico('flip')}Flip</button><button class="act" data-do="turn">${ico('turn')}Turn</button><button class="act danger" data-do="rm">${ico('bin')}Remove</button></div>
+    h += swapping ? tray(rail) : (sizes(sel).length > 1 ? `<div class="row">${segHTML(sel)}</div>` : '') + (e.mech ? `<div class="row">${actHTML(sel)}<button class="tool" data-do="try">${ico('hand')}Try it</button></div>` : '') + `<div class="acts"><button class="act" data-do="swap">${ico('swap')}Swap</button><button class="act" data-do="flip"${e.sym ? ' disabled' : ''}>${ico('flip')}Flip</button><button class="act" data-do="turn">${ico('turn')}Turn</button><button class="act danger" data-do="rm">${ico('bin')}Remove</button></div>
       <div class="two" style="padding:0 12px"><button data-do="from" style="background:var(--bg);justify-content:center">Build from here</button><button data-do="about" style="background:var(--bg);justify-content:center">Print file</button></div>`;
   } else {
     const at = spot(), lp = last && L.get(last), le = lp && L.e(lp), both = `<div class="sys"><button data-sys="road" aria-pressed="${sys === 'road'}">Road</button><button class="rl" data-sys="rail" aria-pressed="${sys === 'rail'}">Rail</button></div>`;
@@ -284,26 +305,27 @@ function drawDock() {
     const mine = lp && (!active || active.uid === last);
     h = `<div class="hd"><div class="nm"><b>${mine ? esc(le.name) : at ? `Add to the ${sys === 'rail' ? 'train track' : 'road'}` : 'Add'}</b><span>${active && active.insert ? 'Going in after this piece' : where}</span></div>${both}</div>`;
     if (mine && !active?.insert) h += `<div class="row${sizes(last).length > 1 ? '' : ' solo'}">${segHTML(last)}${le.sym ? '' : `<button class="tool" data-do="flipl">${ico('flip')}Flip</button>`}<button class="tool sq danger" data-do="rml" aria-label="Remove ${esc(le.name)}">${ico('bin')}</button></div>`;
-    h += strip(sys === 'rail');
+    h += tray(sys === 'rail');
     if (fin) h += `<button id="finish">${fin.loop ? 'Finish the loop' : 'Join them up'}: ${plural(fin.s.length, 'piece')}</button>`;
   }
-  d.innerHTML = h; const s = d.querySelector('.strip'); if (s) s.scrollLeft = stripX; const on = d.querySelector('.seg [aria-pressed=true]'); if (on) { const g = on.parentElement; g.scrollLeft = on.offsetLeft - g.clientWidth / 2 + on.clientWidth / 2; } sizeDock();
+  d.innerHTML = h; const on = d.querySelector('.seg [aria-pressed=true]'); if (on) { const g = on.parentElement; g.scrollLeft = on.offsetLeft - g.clientWidth / 2 + on.clientWidth / 2; } sizeDock();
 }
 const sizeDock = () => document.documentElement.style.setProperty('--dock', ($('#dock').hidden ? 0 : $('#dock').offsetHeight) + 'px');
 $('#dock').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (b.id === 'finish') return finishLoop();
-  if (d.tile) return d.tile === 'all' ? drawPieces() : tap(d.tile);
+  if (d.shelf) return drawPieces(d.shelf); if (d.tile) return d.tile === 'all' ? drawPieces('') : tap(d.tile);
+  if (d.ty) return tryTap(d.ty, d.v);
   if (d.size) return resize(mode === 'piece' ? sel : last, d.size);
   if (d.sys) { sys = d.sys; const p = active && L.port(active.uid, active.port); if (!p || sysOf(p.kind) !== sys) active = pickEnd(sys); refresh([]); if (active) view.follow(endPos(active)); return; }
-  ({ lift: () => { const up = !view.isUp(sel); view.lift(sel, up); buzz(12); drawDock(); }, flipl: () => flip(last), rml: () => remove(last), close: () => select(null), swap: () => { swapping = true; stripX = 0; drawDock(); }, unswap: () => { swapping = false; drawDock(); }, flip: () => flip(sel), turn: () => turn(sel), rm: () => remove(sel), from: () => buildFrom(sel), about: () => drawPiece(L.e(L.get(sel)), true, L.get(sel).mirror),
+  ({ lift: () => { act(mode === 'try' ? tr.uid : sel); }, try: () => tryIt(sel), untry: endTry, flipl: () => flip(last), rml: () => remove(last), close: () => select(null), swap: () => { swapping = true; drawDock(); }, unswap: () => { swapping = false; drawDock(); }, flip: () => flip(sel), turn: () => turn(sel), rm: () => remove(sel), from: () => buildFrom(sel), about: () => drawPiece(L.e(L.get(sel)), true, L.get(sel).mirror),
     pause: () => { view.run.paused = !view.run.paused; drawRun(); }, fast: () => { view.run.speed = view.run.speed === 1 ? 2 : view.run.speed === 2 ? .5 : 1; drawRun(); }, ride: () => ride(), stop: () => stopRun(true) })[d.do]?.();
 });
 
 // ends and flags float over the picture
 let marks = [];
 function drawMarks() {
-  const box = $('#marks'); box.innerHTML = ''; marks = []; if (mode === 'run') return;
+  const box = $('#marks'); box.innerHTML = ''; marks = []; if (mode === 'run') return; if (mode === 'try') return tryMarks(box);
   const add = (cls, pos, html, fn, label, dir) => { const b = document.createElement('button'); b.className = cls; b.innerHTML = html; b.setAttribute('aria-label', label); b.onclick = fn; box.append(b); marks.push({ b, pos, dir }); };
   for (const p of L.graph().open) {
     const on = active && active.uid === p.uid && active.port === p.name;
@@ -316,11 +338,106 @@ function drawMarks() {
 function placeMarks() {
   const r = view.insets(), H = innerHeight - r.bottom - 8;
   for (const m of marks) {
-    const s = view.screen(m.pos), off = s.off || s.x < -20 || s.x > innerWidth + 20 || s.y < 50 || s.y > H + 26; m.b.classList.toggle('off', off); if (off) continue;
+    const s = view.screen(m.at ? m.at() : m.pos), off = s.off || s.x < -20 || s.x > innerWidth + 20 || s.y < 50 || s.y > H + 26; m.b.classList.toggle('off', off); if (off) continue;
     m.b.style.transform = `translate(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px)`;
     if (m.dir) { const q = view.screen(m.pos.clone().addScaledVector(m.dir, 30)); m.b.style.setProperty('--a', (Math.atan2(q.y - s.y, q.x - s.x) * 180 / Math.PI + 90).toFixed(0) + 'deg'); }
   }
 }
+
+// ------------------------------------------------------------------ moving pieces: the same numbers the print has
+const sims = new Map(), SHOWN = { white: '#D5D9DF', black: '#3A3F47', blue: '#1E5AC8', green: '#1C7846' }; let tr = null, printFit = 0;
+const bareName = e => e.name.replace(/^(Rail|Road) /, '').replace(/^./, c => c.toLowerCase());
+function simOf(uid) {
+  const pc = L.get(uid), e = pc && L.e(pc); if (!e || !e.mech || !view.mechs[e.id]) return null; let r = sims.get(uid);
+  if (!r || r.id !== e.id) { r = { id: e.id, sim: new Sim(view.mechs[e.id]) }; r.sim.fit = printFit; r.sim.onStop = hit => buzz(hit > 200 ? 18 : 9); sims.set(uid, r); } return r.sim;
+}
+function showSim(uid) { const s = simOf(uid); if (s) view.pose(view.objs.get(uid), s.spec, s.J.map(j => j.q)); }
+function tick(dt) {
+  let on = false; for (const [uid, r] of sims) { if (!L.get(uid)) { sims.delete(uid); continue; } if (r.sim.moving && r.sim.step(dt)) { showSim(uid); on = true; r.on = 1; } else if (r.on) { r.on = 0; if (mode === 'piece' && uid === sel && !swapping) drawDock(); } }
+  if (mode === 'try' && (on || (tr && tr.p))) paintTry(); return on;
+}
+const allAt = (s, end) => s.J.every((j, i) => s.end(i) === end);
+function act(uid, end) { const s = simOf(uid); if (!s) return; const to = end ?? (allAt(s, 1) ? 0 : 1); buzz(8); if (!s.J.map((_, i) => s.go(i, to)).some(Boolean)) toast('Printed this tight, it won’t move'); }
+const actIn = uid => { const s = simOf(uid), up = +allAt(s, 1), ty = L.e(L.get(uid)).type; return ico(ty === 'fork' ? 'turn' : (ty === 'lift') === !up ? 'lift' : 'lower') + esc(s.J[0].s.act[up]); };
+const actHTML = uid => `<button class="tool wide" data-do="lift">${actIn(uid)}</button>`;
+function clearWay() {                             // at the start of a test run everything stands so that both can go, and forks point the way
+  const use = new Map(); for (const r of runs) for (const g of r.gates || []) (use.get(g.uid) || use.set(g.uid, new Set()).get(g.uid)).add(g.line);
+  for (const [uid, lines] of use) { const s = simOf(uid); for (const end of [0, 1]) { const c = new Sim(s.spec); c.J.forEach((_, i) => c.set(i, end)); if ([...lines].every(l => c.clear(l))) { s.J.forEach((_, i) => s.go(i, end)); break; } } }
+}
+function runTap(uid) {
+  const s = uid && simOf(uid); if (!s) return; const e = L.e(L.get(uid)); if (e.type === 'fork') return toast('Forks point the way for the run. Try it from the builder.');
+  if (view.onGate(uid)) { buzz(20); return toast(`Wait until the ${bareName(e)} is clear`, null, 1600); } act(uid);
+}
+
+function tryIt(uid) {
+  const s = simOf(uid); if (!s) return; closeSheet(); hush(); swapping = false; sel = uid; mode = 'try'; tr = { uid, j: 0, tab: 'move', cut: 0, p: null }; clearTimeout(finT); finN++; view.ghosts(null); view.mark(null, null);
+  drawTop(); drawTry(); drawMarks(); aim();
+}
+function tryAlone(e) {
+  const was = { L, active, sys, last, sel, D, undo, redo }; closeSheet(); const uid = newUid(), M = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, -e.stands], [0, 0, 0, 1]];
+  solo = was; L = new Layout(CAT, [{ uid, ref: { piece: e.id, gen: e.gen, params: e.params }, mirror: false, matrix: M, anchor: null }]); D = { id: null, name: e.name, source: null }; issues = []; $('#start').hidden = true; solo.e = e;
+  view.sync(L, []).then(() => { if (solo) tryIt(uid); });
+}
+function endTry() {
+  const s = tr && simOf(tr.uid); if (s) { s.J.forEach((_, i) => s.drop(i)); s.fit = 0; } printFit = 0; tr = null;
+  if (solo) { const w = solo; solo = null; ({ L, active, sys, last, sel, D, undo, redo } = w); mode = 'build'; refresh([]); view.fit(0); return drawPiece(w.e); }
+  mode = sel && L.get(sel) ? 'piece' : 'build'; refresh([]);
+}
+const place = (s, q) => L.matrix(L.get(tr.uid)).multiply(view.joint(s, q));
+const grips = () => { const s = simOf(tr.uid); return s.J.flatMap(j => { const at = () => place(j.s, j.q), eye = view.world.worldToLocal(view.camera.position.clone()); let h = j.s.handles.map(p => new THREE.Vector3(...p)); if (h.length > 1) h.sort((a, b) => a.clone().applyMatrix4(at()).distanceTo(eye) - b.clone().applyMatrix4(at()).distanceTo(eye)); return h.slice(0, 1).map(p => ({ i: j.i, p, at: () => p.clone().applyMatrix4(at()) })); }); };
+function tryMarks(box) { for (const g of grips()) { const b = document.createElement('div'); b.className = 'grip'; b.dataset.j = g.i; b.innerHTML = `<i>${ico('hand')}</i>`; box.append(b); marks.push({ b, at: g.at, pos: g.at() }); } placeMarks(); }
+function aim(keep) {                                  // stand beside it, so the swing is seen side on
+  const s = simOf(tr.uid), j = s.J[0].s, M = L.matrix(L.get(tr.uid)), W = v => v.clone().transformDirection(M).applyQuaternion(view.world.quaternion), a = W(new THREE.Vector3(...j.axis)), cur = view.camera.position.clone().sub(view.controls.target).normalize(), box = L.boxOf(L.get(tr.uid)); let d;
+  if (Math.abs(a.y) < .9) { a.multiplyScalar(a.dot(cur) < 0 ? -1 : 1); const side = new THREE.Vector3(-a.z, 0, a.x); side.multiplyScalar(side.dot(cur) < 0 ? -1 : 1); d = a.clone().addScaledVector(side, .38).add(new THREE.Vector3(0, .42, 0)); } else d = cur.clone().setY(0).normalize().multiplyScalar(.45).add(new THREE.Vector3(0, 1, 0));
+  const poses = s.J.map(x => [0, .25, .5, .75, 1].map(k => view.joint(x.s, x.s.lo + k * (x.s.hi - x.s.lo))));      // it has to stay in sight all the way
+  view.fit(keep ? 350 : 700, false, box, keep ? cur : d.normalize(), view.shape(tr.uid, poses));
+}
+function grab(x, y) {
+  if (mode !== 'try' || !tr) return false; const s = simOf(tr.uid); let h = view.hold(tr.uid, x, y);
+  if (!h) for (const g of grips()) { const c = view.screen(g.at()); if (Math.hypot(c.x - x, c.y - y) < 40) h = { j: g.i, p: g.p }; } if (!h) return false;
+  const j = s.J[h.j], c = view.screen(h.p.clone().applyMatrix4(place(j.s, j.q))); tr.was = tr.j; tr.j = h.j; tr.p = h.p; tr.dx = x - c.x; tr.dy = y - c.y; s.grab(h.j); buzz(6); $('#marks').classList.add('held'); if (tr.was !== tr.j) drawTry(); if (s.stuck(j)) buzz(25); return true;
+}
+function pull(x, y) {                             // whatever turns or slides, however you look at it: the pose that brings the spot you hold nearest your finger
+  if (!tr || !tr.p) return; const s = simOf(tr.uid), j = s.J[tr.j], M = L.matrix(L.get(tr.uid)), X = x - tr.dx, Y = y - tr.dy, now = j.g.hold === null ? j.q : j.q0 + j.k * (j.g.hold - j.g.q0);
+  const off = q => { const c = view.screen(tr.p.clone().applyMatrix4(view.joint(j.s, q)).applyMatrix4(M)); return Math.hypot(c.x - X, c.y - Y) + .05 * Math.abs(q - now); };
+  let best = now, e = off(now), w = Math.min(j.s.hi - j.s.lo, j.s.kind === 'slide' ? 60 : 70); for (let r = 0; r < 3; r++) { const b0 = best; for (let k = -24; k <= 24; k++) { const q = Math.min(j.s.hi, Math.max(j.s.lo, b0 + w * k / 24)), v = off(q); if (v < e) { e = v; best = q; } } w /= 20; }
+  s.drag(tr.j, best); view.dirty = true;
+}
+function letGo() { if (!tr) return; simOf(tr.uid).drop(tr.j); tr.p = null; $('#marks').classList.remove('held'); view.dirty = true; paintTry(); }
+
+const dp = (v, d = 0) => v.toFixed(d), pathOf = ps => ps.map(q => 'M' + q.map(([u, v]) => `${u} ${-v}`).join('L') + 'Z').join('');
+function drawTry() {
+  const d = $('#dock'), s = simOf(tr.uid), j = s.J[tr.j], e = L.e(L.get(tr.uid)), grav = Math.abs(j.s.axis[2]) < .9; let h = `<div class="hd"><div class="nm"><b id="y-say" class="long"></b><span>${esc(solo ? e.name : e.name)}. Take hold of the ${esc(j.s.handle)}.</span></div><button class="ib soft" data-do="untry" aria-label="Done">${ico('x')}</button></div>`;
+  h += `<div class="row"><div class="seg"><button data-ty="tab" data-v="move" aria-pressed="${tr.tab === 'move'}">Move</button><button data-ty="tab" data-v="inside" aria-pressed="${tr.tab === 'inside'}">Inside</button></div>${s.J.length > 1 ? `<div class="seg">${s.J.map(x => `<button data-ty="j" data-v="${x.i}" aria-pressed="${x.i === tr.j}">${esc(x.s.name.replace(/ barrier$/, ''))}</button>`).join('')}</div>` : ''}</div>`;
+  if (tr.tab === 'move') {
+    const z = grav ? s.zones(tr.j) : [{ z: 0, a: 0, b: 1 }];
+    h += `<div class="pad"><div class="trav"><div class="zs">${z.map(x => `<i class="z${x.z}" style="flex:${Math.max(.001, x.b - x.a)}">${(x.b - x.a) * 320 > 7.2 * (x.z < 0 ? j.s.fall[0] : x.z > 0 ? j.s.fall[1] : 'Stays').length + 8 ? esc(x.z < 0 ? j.s.fall[0] : x.z > 0 ? j.s.fall[1] : 'Stays') : ''}</i>`).join('')}</div><input type="range" min="0" max="1000" id="y-q" aria-label="${esc(j.s.name)}, from ${esc(j.s.ends[0])} to ${esc(j.s.ends[1])}"></div></div>`;
+    h += `<div class="nums"><div><b id="y-a"></b><span>${j.s.kind === 'slide' ? `of ${dp(j.s.hi - j.s.lo)} mm` : `of ${dp(j.s.hi - j.s.lo)}°`}</span></div><div><b id="y-f"></b><span>push needed at the ${esc(j.s.handle)}</span></div><div><b>${dp(j.s.grams)} g</b><span>moving, balanced ${dp(Math.hypot(...j.s.cg), 0)} mm off its pivot</span></div></div>`.replace(/<div><b>[^<]*<\/b><span>moving, balanced[^<]*<\/span><\/div>/, m => grav ? m : `<div><b>${dp(j.s.grams, 1)} g</b><span>weight, held by nothing but rub</span></div>`);
+    h += s.tells(tr.j).gears.map((g, k) => `<div class="pad gear"><b id="y-g${k}"></b><span>${esc(g.label)}, ${g.ratio < 0 ? 'turning against each other' : 'turning together'}</span></div>`).join('') + `<div class="row">${actHTML(tr.uid)}</div>`;
+  } else {
+    const c = j.s.sections[tr.cut] || j.s.sections[0], near = c.label !== 'Middle' && c.label !== 'From above', r = (j.s.bearing.r || 5) + 5.5, [a, b, x, y] = c.box, vb = near ? [-r * 1.75, -r, r * 4.88, 2 * r] : [a, -y, x - a, y - b];
+    h += `<div class="cut"><svg viewBox="${vb.join(' ')}" role="img" aria-label="Section through the ${esc(j.s.name)}: ${esc(c.label)}">${Object.entries(c.fixed).map(([k, ps]) => `<path class="fx" d="${pathOf(ps)}" fill="${SHOWN[k]}" stroke="${SHOWN[k]}"/>`).join('')}<g id="y-cut"><path class="mv" d="${pathOf(c.moving)}" fill="${SHOWN.green}" stroke="${SHOWN.green}"/>${near ? '<path d="M-1.6 0H1.6M0 -1.6V1.6" stroke="#fff" stroke-width=".35"/>' : ''}</g></svg>${near ? `<em style="width:${500 / (r * 2)}%">5 mm</em>` : ''}<div class="seg">${j.s.sections.length > 1 ? j.s.sections.map((q, k) => `<button data-ty="cut" data-v="${k}" aria-pressed="${k === tr.cut}">${esc(q.label)}</button>`).join('') : ''}</div></div>`;
+    h += `<div class="nums"><div><b id="y-gap"></b><span>tightest gap all the way</span></div><div><b id="y-wob"></b><span id="y-wobt"></span></div><div class="wide"><b id="y-fit"></b><span id="y-fitt"></span></div></div>`;
+    h += `<label class="pad fitr"><span>Loose print</span><input type="range" id="y-e" min="-10" max="25" step="1" aria-label="How your printer prints, from loose to tight"><span>Tight print</span></label>`;
+  }
+  d.innerHTML = h; delete d.dataset.acts; const q = $('#y-q'), f = $('#y-e');
+  if (q) { const go = () => { s.grab(tr.j); s.drag(tr.j, j.s.lo + (j.s.hi - j.s.lo) * q.value / 1000); view.dirty = true; }; q.oninput = go; q.onchange = () => { s.drop(tr.j); view.dirty = true; }; }
+  if (f) { f.value = Math.round(printFit * 100); f.oninput = () => { printFit = +f.value / 100; if (Math.abs(printFit) < .015) printFit = 0; s.fit = printFit; paintTry(); }; }
+  paintTry(); sizeDock();
+}
+function paintTry() {
+  if (!tr || mode !== 'try') return; const s = simOf(tr.uid), j = s.J[tr.j], y = s.tells(tr.j), T = (id, v) => { const e = $(id); if (e && e.textContent !== v) e.textContent = v; };
+  T('#y-say', y.say); T('#y-a', j.s.kind === 'slide' ? `${dp(y.q - j.s.lo, 1)} mm` : `${dp(y.q - j.s.lo)}°`); T('#y-f', y.push === null ? 'Won’t move' : y.push < 1 ? 'Under 1 g' : `${dp(y.push)} g`);
+  const q = $('#y-q'); if (q && document.activeElement !== q || (q && !tr.sl)) q.value = Math.round(1000 * (y.q - j.s.lo) / (j.s.hi - j.s.lo));
+  y.gears.forEach((g, k) => T(`#y-g${k}`, `${g.driver.s.name} ${Math.abs(g.driver.q - g.driver.q0) > 360 ? dp((g.driver.q - g.driver.q0) / 360, 1) + ' turns' : dp(g.driver.q - g.driver.q0) + '°'} → ${g.driven.s.name.toLowerCase()} ${dp(g.driven.q - g.driven.q0)}${g.driven.s.kind === 'slide' ? ' mm' : '°'} (${dp(Math.abs(1 / g.ratio), 1)} : 1)`));
+  const c = $('#y-cut'); if (c) {
+    c.setAttribute('transform', `rotate(${-y.q})`); const w = Math.abs(printFit) * 2, bg = '#EEF1F5'; for (const p of document.querySelectorAll('.cut .fx,.cut .mv')) { p.setAttribute('stroke-width', w); p.setAttribute('stroke', printFit < 0 ? bg : p.getAttribute('fill')); }
+    const b = j.s.bearing, sp = !!b.span && j.s.catch; T('#y-gap', `${dp(y.gap, 2)} mm`); T('#y-wob', `±${dp(y.wobble, 1)} mm`); T('#y-wobt', sp ? `wobble at the tip; its guides take ${+j.s.catch.toFixed(1)} mm` : j.s.loose ? 'play on its pin; it lifts off' : 'wobble at the tip'); T('#y-fit', fitWord(y.gap)); T('#y-fitt', printFit === 0 ? 'printed as designed' : printFit > 0 ? `if every wall comes out ${dp(printFit, 2)} mm fat` : `if every wall comes out ${dp(-printFit, 2)} mm thin`); $('#y-fit').parentElement.className = 'wide ' + (y.gap < .08 ? 'bad' : y.gap < .3 ? 'warm' : 'good');
+  }
+  const l = $('#dock [data-do=lift]'), w = +allAt(s, 1); if (l && l.dataset.up !== String(w)) { l.dataset.up = w; l.innerHTML = actIn(tr.uid); }
+  placeMarks();
+}
+function tryTap(k, v) { if (k === 'tab') { tr.tab = v; drawTry(); return aim(true); } if (k === 'j') tr.j = +v; else tr.cut = +v; drawTry(); }
 
 // ------------------------------------------------------------------ sheets
 function sheet(id, title, html, half, wire, back) {
@@ -338,6 +455,8 @@ function cardFit(c, cache) {                      // which version fits where yo
   const o = cache.of(c.sys).filter(x => c.vars.includes(x.e)); if (!o.length) return { e: c.vars[0], why: cache.any(c.sys) ? 'end' : null };
   const k = o.find(x => x.ok); return k ? { e: k.e, why: null } : { e: c.vars[0], why: o[0].why };
 }
+const inLoop = c => !swapping && !c.tile && BIG.has(c.type) && c.vars.some(e => e.P.length === 2);
+const fitAt = s => { const p = active && L.port(active.uid, active.port); return (p && sysOf(p.kind) === s) || !!pickEnd(s); };
 const WHY = { air: 'Comes down first', under: 'Goes up first', slope: 'Finishes the slope', end: 'Adds an adapter', no: "Doesn't fit here" };
 function route(tile) {                            // what has to go in first so that this piece fits: a climb, the way down, an adapter
   const t = new Layout(CAT, [...L.pieces]), list = []; let p = spot(), ad = false;
@@ -357,16 +476,17 @@ function addCard(c) {
   closeSheet(); pcQ = ''; if (swapping) return swapTo(cardTile(c));
   if (c.sys !== 'both' && c.sys !== sys) { sys = c.sys; const p = active && L.port(active.uid, active.port); if (!p || sysOf(p.kind) !== sys) active = pickEnd(sys); }
   if (!active) active = pickEnd(sys);
+  if (!spot() && !c.tile && weaveIn(c.vars)) return;
   if (c.tile) return tapTile(cardTile(c)); const r = route(cardTile(c)); if (!r || r.length === 1) return tapTile(cardTile(c));
   const f = cardFit(c, fitCache()); tapAll(r); toast(`${c.name} added. ${{ under: 'It goes up to it first', air: 'It comes down to it first', slope: 'It finishes the slope first', end: 'With an adapter' }[f.why] || ''}`, { label: 'Undo', do: doUndo });
 }
 function toolList() {                             // everything the app can do, for the search and the Tools shelf
   const has = L.pieces.length > 0, one = sel || (last && L.get(last) ? last : null), nm = one && L.e(L.get(one)).name, T = (name, icon, tags, go, when = true) => when ? [item({ name, icon, go }, tags)] : [];
-  const lifts = L.pieces.filter(p => L.e(p).moves), up = lifts.some(p => view.isUp(p.uid));
+  const mv = L.pieces.filter(p => L.e(p).mech), mine = one && L.e(L.get(one)).mech ? one : mv[0]?.uid;
   return [
     ...T('Finish the loop', 'ok', 'close complete join connect auto', finishLoop, !!fin), ...T(`Things to fix: ${issues.length}`, 'warn', 'warnings problems errors issues wrong check', drawIssues, !!issues.length),
-    ...T('Test run', 'play', 'drive cars train run race try simulate watch', startRun, has), ...T(up ? 'Lower the lift bridge' : 'Raise the lift bridge', up ? 'lower' : 'lift', 'drawbridge crank lever open close', () => { lifts.forEach(p => view.lift(p.uid, !up)); drawDock(); }, !!lifts.length),
-    ...T(`Swap ${nm}`, 'swap', 'change replace exchange piece', () => { select(one); swapping = true; stripX = 0; drawDock(); }, !!one), ...T(`Flip ${nm}`, 'flip', 'mirror invert left right other hand reverse', () => flip(one), !!one && !L.e(L.get(one)).sym && L.e(L.get(one)).mirror), ...T(`Turn ${nm} round`, 'turn', 'rotate reverse direction backwards', () => turn(one), !!one), ...T(`Remove ${nm}`, 'bin', 'delete trash erase take out', () => remove(one), !!one),
+    ...T('Test run', 'play', 'drive cars train run race try simulate watch', startRun, has), ...T(mine ? `Try the ${bareName(L.e(L.get(mine)))}` : '', 'hand', 'simulate simulation move moving mechanism lever crank gear handle physics tolerance gap balance drawbridge barrier raise lower open close', () => tryIt(mine), !!mine),
+    ...T(`Swap ${nm}`, 'swap', 'change replace exchange piece', () => { select(one); swapping = true; drawDock(); }, !!one), ...T(`Flip ${nm}`, 'flip', 'mirror invert left right other hand reverse', () => flip(one), !!one && !L.e(L.get(one)).sym && L.e(L.get(one)).mirror), ...T(`Turn ${nm} round`, 'turn', 'rotate reverse direction backwards', () => turn(one), !!one), ...T(`Remove ${nm}`, 'bin', 'delete trash erase take out', () => remove(one), !!one),
     ...T('Undo', 'undo', 'back mistake revert', doUndo, !!undo.length), ...T('Redo', 'redo', 'forward again', doRedo, !!redo.length),
     ...T('See all of it', 'fit', 'zoom out centre center home lost view fit', () => view.fit(), has), ...T(view.planMode ? 'Back to 3D' : 'Look from above', 'eye', 'plan top flat map 2d 3d view', () => $('#b-plan').click(), has), ...T('Spin the view', 'spin', 'rotate camera turn around angle', () => view.controls.turn(90), has),
     ...T('Parts and print files', 'list', 'download 3mf stl bambu weight grams shopping list count', drawParts, has), ...T('Copy a link', 'link', 'share send url friend', shareLink, has), ...T('Send to Claude', 'share', 'export yaml help chat', sendToClaude, has), ...T('Rename', 'pen', 'name title', rename, has),
@@ -377,12 +497,13 @@ function layoutList() {
   const all = store.get(LS.designs, []).filter(d => d.id !== D.id);
   return [...all.map(d => item({ name: d.name, img: d.thumb, sub: `${ago(d.updated)}. ${plural(d.n, 'piece')}`, go: () => open({ ...d.data, id: d.id, name: d.name }) }, 'layout design saved mine open')), ...CAT.examples.map(x => item({ name: x.name, img: x.thumb, sub: `${plural(x.pieces, 'piece')}, ready made`, go: () => openExample(x) }, 'layout example ready made open'))];
 }
-function drawPieces() {
-  CARDS ||= cards(CAT); const cache = fitCache(), held = swapping && sel ? sysOf(L.holder(L.get(sel)).kind) : null; pcSys = held || pcSys || sys; const swap = swapping;
+function drawPieces(cat) {                       // cat: opened fresh from the tray, at that shelf ('' for all of it)
+  CARDS ||= cards(CAT); if (cat !== undefined) { pcCat = cat; pcQ = ''; pcTop = 0; pcSys = sys; } const cache = fitCache(), held = swapping && sel ? sysOf(L.holder(L.get(sel)).kind) : null; pcSys = held || pcSys || sys; const swap = swapping;
   const tools = swap ? [] : toolList(), lays = swap ? [] : layoutList(); let rows = [];
-  sheet('pieces', swap ? 'Swap it for' : 'Find', `<div class="ftop"><label class="find">${ico('find')}<input type="search" placeholder="${swap ? 'Search pieces' : 'Pieces, tools, layouts'}" aria-label="Search" autocomplete="off" autocorrect="off" enterkeyhint="search" value="${esc(pcQ)}"></label>${held ? '' : `<div class="sys"><button data-s="road">Road</button><button class="rl" data-s="rail">Rail</button></div>`}</div><div class="cats"></div><div id="found"></div>`, false, b => {
-    const inp = b.querySelector('input'), found = b.querySelector('#found'), cats = b.querySelector('.cats');
-    const card = (c, tag) => { const f = cardFit(c, cache), i = rows.push(c) - 1, cap = tag ? (c.sys === 'both' ? 'Road and rail' : c.sys === 'road' ? 'Road' : 'Rail') : ''; return `<div class="card${f.why && (swap || !WHY[f.why]) ? ' no' : ''}"><button class="see" data-card="${i}"><img loading="lazy" src="catalog/${f.e.thumb}" alt=""><b>${esc(c.name)}</b><span>${f.why ? (cap ? cap + '. ' : '') + (swap ? WHY.no : WHY[f.why] || WHY.no) : cap || `${f.e.grams} g`}</span></button><button class="add" data-add="${i}" aria-label="${swap ? 'Swap in' : 'Add'} ${esc(c.name)}">${ico(swap ? 'swap' : 'plus', 2.6)}</button></div>`; };
+  sheet('pieces', swap ? 'Swap it for' : 'Find', `<div class="ftop"><label class="find">${ico('find')}<input type="search" placeholder="${swap ? 'Search pieces' : 'Pieces, tools, layouts'}" aria-label="Search" autocomplete="off" autocorrect="off" enterkeyhint="search" value="${esc(pcQ)}"></label>${held ? '' : `<div class="sys"><button data-s="road">Road</button><button class="rl" data-s="rail">Rail</button></div>`}</div><div class="cats"></div><p id="fnote" hidden></p><div id="found"></div>`, false, b => {
+    const inp = b.querySelector('input'), found = b.querySelector('#found'), cats = b.querySelector('.cats'), note = b.querySelector('#fnote');
+    const ring = { road: !fitAt('road') && loops('road').length > 0, rail: !fitAt('rail') && loops('rail').length > 0 };
+    const card = (c, tag) => { const f = cardFit(c, cache), climbs = swap && BIG.has(c.type) && f.why === 'under', into = inLoop(c) && ring[c.sys], i = rows.push(c) - 1, cap = tag ? (c.sys === 'both' ? 'Road and rail' : c.sys === 'road' ? 'Road' : 'Rail') : ''; return `<div class="card${f.why && !climbs && (swap || !WHY[f.why]) ? ' no' : ''}"><button class="see" data-card="${i}"><img loading="lazy" src="catalog/${f.e.thumb}" alt=""><b>${esc(c.name)}</b><span>${f.why ? (cap ? cap + '. ' : '') + (climbs ? 'With its climbs' : swap ? WHY.no : WHY[f.why] || WHY.no) : into ? (cap ? cap + '. ' : '') + 'Goes into your track' : cap || `${f.e.grams} g`}</span></button><button class="add" data-add="${i}" aria-label="${swap ? 'Swap in' : 'Add'} ${esc(c.name)}">${ico(swap ? 'swap' : 'plus', 2.6)}</button></div>`; };
     const line = x => { const i = rows.push(x) - 1; return `<button class="item go" data-go="${i}">${x.img !== undefined ? `<img loading="lazy" src="${x.img || ''}" alt="">` : `<span class="sw">${ico(x.icon)}</span>`}<div class="tx"><b>${esc(x.name)}</b>${x.sub ? `<span>${esc(x.sub)}</span>` : ''}</div></button>`; };
     const block = (h, html, grid) => html ? `<section><h2>${h}</h2><div class="${grid ? 'cards' : 'lines'}">${html}</div></section>` : '';
     const draw = () => {
@@ -395,9 +516,13 @@ function drawPieces() {
       } else {
         const mine = CARDS.filter(c => c.sys === pcSys || c.sys === 'both'); if (swap && (pcCat === 'tools' || pcCat === 'layouts')) pcCat = '';
         cats.innerHTML = CATS.filter(c => !swap || c[3].length).map(c => `<button data-cat="${c[0]}" aria-pressed="${pcCat === c[0]}">${c[2] ? shape(c[2], pcSys === 'rail', 30) : ico('dots', 3)}${c[1]}</button>`).join('');
-        html = CATS.map((c, k) => { if (pcCat && pcCat !== c[0]) return ''; if (c[0] === 'tools') return block('Tools', tools.map(line).join('')); if (c[0] === 'layouts') return block('Layouts', lays.map(line).join('')); return block(c[1], mine.filter(x => x.cat === k).map(x => card(x)).join(''), true); }).join('');
+        if (pcCat && !swap && CATS.find(c => c[0] === pcCat)[3].length) {      // one shelf: all of it, road and rail, this track's own first
+          const k = CATS.findIndex(c => c[0] === pcCat), all = CARDS.filter(x => x.cat === k), of = s => all.filter(x => x.sys === s), other = pcSys === 'rail' ? 'road' : 'rail', H = { road: 'For cars', rail: 'For trains', both: 'Cars and trains' };
+          html = [pcSys, 'both', other].map(s => block(H[s], of(s).map(x => card(x)).join(''), true)).join('');
+        } else html = CATS.map((c, k) => { if (pcCat && pcCat !== c[0]) return ''; if (c[0] === 'tools') return block('Tools', tools.map(line).join('')); if (c[0] === 'layouts') return block('Layouts', lays.map(line).join('')); return block(c[1], mine.filter(x => x.cat === k).map(x => card(x)).join(''), true); }).join('');
       }
-      found.innerHTML = html;
+      found.innerHTML = html; found.className = pcCat && !q ? 'shelf' : '';
+      const at = spot(); note.textContent = q || swap || !L.pieces.length || ring.road || ring.rail ? '' : at ? 'Joins on at the orange arrow' : 'Goes beside the rest'; note.hidden = !note.textContent || !pcCat; b.parentElement.querySelector('h1').textContent = swap ? 'Swap it for' : (!q && pcCat && CATS.find(c => c[0] === pcCat)[1]) || 'Find';
     };
     inp.oninput = () => { pcQ = inp.value; draw(); b.scrollTop = 0; }; inp.onkeydown = e => { if (e.key === 'Enter') inp.blur(); };
     b.addEventListener('click', e => {
@@ -416,15 +541,17 @@ function drawPiece(e, placed, mirrored) {
   CARDS ||= cards(CAT); const kin = placed ? null : cardOf(e), swap = swapping && !placed;
   sheet('piece', e.name, `<img class="hero" src="catalog/${e.thumb}" alt="">${kin && kin.vars.length > 1 ? `<div class="tabs">${kin.vars.map((v, i) => `<button data-v="${i}" aria-pressed="${v === e}">${verName(v)}</button>`).join('')}</div>` : ''}${e.note ? `<p class="note">${esc(e.note)}</p>` : ''}<div class="facts"><span>${e.size_mm.join(' × ')} mm</span><span>${e.grams} g</span><span>${dots(e)}</span></div>
     ${e.personal ? '<p class="note">Koaxke’s model is for personal use, so its print files stay on your PC and this picture is a plain stand-in.</p>' : ''}
+    ${e.mech && !placed ? `<button class="big alt" data-a="try">${ico('hand')}Try how it moves</button>` : ''}${f.test ? `<button class="big alt" data-a="test">${ico('down')}Small test print of the joint</button>` : ''}
     ${placed ? '' : `<button class="big" data-a="add">${ico(swap ? 'swap' : 'plus', 2.4)}${swap ? 'Swap it in' : L.pieces.length ? 'Add it' : 'Start with it'}</button>`}
     ${f['3mf'] ? `<button class="big alt" data-a="f">${ico('down')}Print file${mirrored && f['3mf_mirror'] ? ', flipped' : ''}</button>` : ''}${f['3mf_mirror'] ? `<button class="big alt" data-a="m">${ico('flip')}Print file, ${mirrored ? 'not flipped' : 'flipped'}</button>` : ''}`, !!placed, b => {
     const on = (a, fn) => { const x = b.querySelector(`[data-a=${a}]`); if (x) x.onclick = fn; };
     on('f', () => shareFile('catalog/' + (dl || f['3mf']), e.name + (dl ? ' flipped' : ''))); on('m', () => shareFile('catalog/' + (dl ? f['3mf'] : f['3mf_mirror']), e.name + (dl ? '' : ' flipped')));
-    on('add', () => addEntry(e, at)); b.querySelectorAll('[data-v]').forEach(x => x.onclick = () => drawPiece(kin.vars[+x.dataset.v]));
+    on('try', () => tryAlone(e)); on('test', () => shareFile('catalog/' + f.test, e.name + ' test print')); on('add', () => addEntry(e, at)); b.querySelectorAll('[data-v]').forEach(x => x.onclick = () => drawPiece(kin.vars[+x.dataset.v]));
   }, placed ? null : drawPieces);
 }
 function addEntry(e) {
   closeSheet(); pcQ = ''; if (swapping) return swapTo({ id: '', label: e.name, of: x => x === e }); if (e.sys !== 'both' && e.sys !== sys) { sys = e.sys; const p = active && L.port(active.uid, active.port); if (!p || sysOf(p.kind) !== sys) active = pickEnd(sys); }
+  if (!spot() && weaveIn([e])) return;
   const at = spot(), o = L.options(sys, at, x => x === e), ok = o.filter(c => c.ok).sort((a, b) => (a.mirror === !!e.default_mirror ? 0 : 1) - (b.mirror === !!e.default_mirror ? 0 : 1) || (a.port === 'in' ? 0 : 1) - (b.port === 'in' ? 0 : 1)), J = L.graph().joints.length;
   if (!ok.length) { if (at) refresh([]); const t = tileOf(e); return explain(t || { id: '', label: e.name }, at, { why: o.length ? o.map(c => c.why) : ['none'] }); }
   snap(); const pc = put(ok[0], at); sel = null; mode = 'build'; done([pc.uid], J);
@@ -517,15 +644,15 @@ $('#f-open').onchange = async () => {
 function routes() {
   const out = [], used = new Set();
   const go = (uid, name) => {                      // follow the track from this end inwards
-    const pts = [], seen = new Map(); let p = { uid, name }, loop = false;
+    const pts = [], seen = new Map(), gates = []; let p = { uid, name }, loop = false;
     for (let k = 0; k < 400; k++) {
-      const pc = L.get(p.uid), e = L.e(pc), key = p.uid + '.' + p.name; if (seen.has(key)) { loop = seen.get(key) === 0; if (!loop) { pts.splice(0, seen.get(key)); loop = true; } break; } seen.set(key, pts.length);
+      const pc = L.get(p.uid), e = L.e(pc), key = p.uid + '.' + p.name; if (seen.has(key)) { loop = seen.get(key) === 0; if (!loop) { const cut = seen.get(key); pts.splice(0, cut); gates.forEach(g => { g.i0 -= cut; g.i1 -= cut; }); loop = true; } break; } seen.set(key, pts.length);
       const l = (e.lines || []).filter(x => x.a === p.name || x.b === p.name); if (!l.length) break;
       const w = l.find(x => !used.has(p.uid + x.a + x.b)) || l[0]; used.add(p.uid + w.a + w.b);
-      const M = L.matrix(pc), q = w.p.map(v => new THREE.Vector3(...v).applyMatrix4(M)); if (w.a !== p.name) q.reverse(); pts.push(...(pts.length ? q.slice(1) : q));
+      const M = L.matrix(pc), q = w.p.map(v => new THREE.Vector3(...v).applyMatrix4(M)); if (w.a !== p.name) q.reverse(); if (e.mech) gates.push({ uid: p.uid, line: e.lines.indexOf(w), i0: Math.max(0, pts.length - 1), i1: pts.length + q.length - 2 }); pts.push(...(pts.length ? q.slice(1) : q));
       const far = w.a === p.name ? w.b : w.a; if (!far) break; const nx = L.graph().joined.get(p.uid + '.' + far); if (!nx) break; p = { uid: nx.uid, name: nx.name };
     }
-    return { pts, loop };
+    return { pts, loop, gates: gates.filter(g => g.i1 > 0).map(g => ({ ...g, i0: Math.max(0, g.i0) })) };
   };
   for (const s of ['hw', 'brio']) {
     let best = null; const st = L.pieces.filter(p => L.e(p).type === 'station');
@@ -537,15 +664,15 @@ function routes() {
 }
 let runs = [];
 function startRun() {
-  view.allDown();
+  if (mode === 'try') endTry();
   hush(); closeSheet(); runs = routes(); if (!runs.length) return toast('Add a few more pieces first');
   sel = null; mode = 'run'; view.ghosts(null); view.mark(null, null); drawTop(); drawMarks();
-  view.startRun(runs, (what, v) => { v.note = what === 'lap' ? 'round' : 'end'; if (mode === 'run') drawRun(); }); view.run.rideN = 0; drawRun(); view.fit(600);
+  view.startRun(runs, (what, v) => { if (what !== 'wait') v.note = what === 'lap' ? 'round' : 'end'; if (mode === 'run') drawRun(); }); view.run.rideN = 0; drawRun(); view.fit(600); clearWay();
 }
 function drawRun() {
-  const R = view.run; if (!R) return; const say = v => { const n = v.rail ? 'Train' : 'Car'; return v.loop ? `${n}: ${v.laps ? plural(v.laps, 'lap') : 'off it goes'}` : v.note === 'end' ? `${n}: end of the line, coming back` : `${n}: this track isn't a loop yet`; };
+  const R = view.run; if (!R) return; const say = v => { const n = v.rail ? 'Train' : 'Car'; return v.wait ? `${n}: waiting at the ${bareName(L.e(L.get(v.wait.uid)))}` : v.loop ? `${n}: ${v.laps ? plural(v.laps, 'lap') : 'off it goes'}` : v.note === 'end' ? `${n}: end of the line, coming back` : `${n}: this track isn't a loop yet`; };
   const blocked = issues.filter(i => i.type === 'low' || i.type === 'hit').length;
-  const hd = `<div class="hd"><div class="nm"><b>${R.v.map(say).join('. ')}</b><span>${blocked ? `${plural(blocked, 'spot')} would stop them for real: see what to fix` : R.v.map(v => `${(v.len / 1000).toFixed(1)} m${v.loop ? ' a lap' : ''}`).join(', ')}</span></div></div>`, acts = `<div class="acts"><button class="act" data-do="pause">${ico(R.paused ? 'play' : 'pause')}${R.paused ? 'Go' : 'Pause'}</button><button class="act" data-do="fast">${ico('fast')}${R.speed === 1 ? 'Normal' : R.speed === 2 ? 'Fast' : 'Slow'}</button><button class="act" data-do="ride">${ico('seat')}${R.ride ? (R.v.length > 1 && R.rideN === 0 ? 'Ride train' : 'Look on') : 'Ride along'}</button><button class="act" data-do="stop">${ico('x')}Stop</button></div>`, d = $('#dock');
+  const hd = `<div class="hd"><div class="nm"><b>${R.v.map(say).join('. ')}</b><span>${blocked ? `${plural(blocked, 'spot')} would stop them for real: see what to fix` : R.v.some(v => v.gates.some(g => !L.e(L.get(g.uid)).type.includes('fork'))) ? `Tap the ${[...new Set(R.v.flatMap(v => v.gates.map(g => L.e(L.get(g.uid)))).filter(e => !e.type.includes('fork')).map(bareName))].join(' or ')} to work it` : R.v.map(v => `${(v.len / 1000).toFixed(1)} m${v.loop ? ' a lap' : ''}`).join(', ')}</span></div></div>`, acts = `<div class="acts"><button class="act" data-do="pause">${ico(R.paused ? 'play' : 'pause')}${R.paused ? 'Go' : 'Pause'}</button><button class="act" data-do="fast">${ico('fast')}${R.speed === 1 ? 'Normal' : R.speed === 2 ? 'Fast' : 'Slow'}</button><button class="act" data-do="ride">${ico('seat')}${R.ride ? (R.v.length > 1 && R.rideN === 0 ? 'Ride train' : 'Look on') : 'Ride along'}</button><button class="act" data-do="stop">${ico('x')}Stop</button></div>`, d = $('#dock');
   if (d.dataset.acts === acts && d.querySelector('.run')) d.querySelector('.run').innerHTML = hd; else { d.innerHTML = `<div class="run">${hd}</div>${acts}`; d.dataset.acts = acts; }      // the buttons stay put while the words change
   sizeDock();
 }
@@ -572,7 +699,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) chec
 for (const [id, i] of [['b-menu', 'menu'], ['b-undo', 'undo'], ['b-redo', 'redo'], ['b-fit', 'fit'], ['b-spin', 'spin'], ['b-run', 'play']]) $('#' + id).innerHTML = ico(i);
 $('#b-menu').onclick = drawDesigns; $('#title').onclick = rename; $('#b-undo').onclick = doUndo; $('#b-redo').onclick = doRedo; $('#chip').onclick = drawIssues;
 $('#b-fit').onclick = () => view.fit(); $('#b-run').onclick = startRun; $('#b-plan').onclick = () => { const on = !view.planMode; view.plan(on); $('#b-plan').setAttribute('aria-pressed', on); $('#b-plan').textContent = on ? '3D' : 'Plan'; };
-function tapped(x, y) { if (mode === 'run') return; const u = view.pick(x, y); if (u && swapping && u === sel) return; if (u || sel) select(u === sel ? null : u); }
+function tapped(x, y) { if (mode === 'try') return; if (mode === 'run') return runTap(view.pick(x, y)); const u = view.pick(x, y); if (u && swapping && u === sel) return; if (u || sel) select(u === sel ? null : u); }
 $('#b-spin').onclick = () => { view.controls.turn(90); }; pinPage();
 addEventListener('keydown', e => {
   if (e.target.matches('input')) return; const z = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'; if (z) { e.preventDefault(); return e.shiftKey ? doRedo() : doUndo(); }
@@ -582,10 +709,10 @@ addEventListener('keydown', e => {
 addEventListener('resize', () => { sizeDock(); });
 
 (async function () {
-  const insets = () => ({ top: 60, bottom: $('#dock').hidden ? 0 : $('#dock').offsetHeight + (fin ? 58 : 0) });
+  const insets = () => ({ top: 60, bottom: $('#dock').hidden ? 0 : $('#dock').offsetHeight + (fin && mode !== 'try' ? 58 : 0) });
   try {
     CAT = new Catalogue(await (await fetch('catalog/catalog.json?t=' + Date.now())).json());
-    L = new Layout(CAT); view = new View($('#c'), insets); view.onFrame = () => marks.length && placeMarks(); view.onTap = tapped;
+    L = new Layout(CAT); view = new View($('#c'), insets); view.mechs = CAT.json.mech ? await (await fetch('catalog/' + CAT.json.mech)).json() : {}; view.onTick = tick; view.onMech = uid => showSim(uid); view.gateShut = (uid, line) => { const s = simOf(uid); return !!s && !s.clear(line); }; view.onGrab = grab; view.onPull = pull; view.onLet = letGo; view.onFrame = () => marks.length && placeMarks(); view.onTap = tapped;
     if (!view.renderer) toast("3D isn't available in this browser");
     const h = location.hash.match(/#d=([\w-]+)/), cur = store.get(LS.current, null), all = store.get(LS.designs, []); let ok = false;
     if (h) try { open(await fromLink(h[1]), 'Opened from a link'); own(); save(true); drawTop(); history.replaceState(null, '', location.pathname); ok = true; } catch (e) { toast("That link didn't open"); }
@@ -602,4 +729,4 @@ addEventListener('resize', () => { sizeDock(); });
   if (matchMedia('(pointer: coarse)').matches && L?.pieces.length && !$('#toast').classList.contains('on') && !store.get('tracklab.hands.v1', 0)) { store.set('tracklab.hands.v1', 1); toast('One finger slides. Two zoom, twist and tilt.', null, 6000); }
 })();
 // for automated checks
-window.__tl = { THREE, get L() { return L; }, get D() { return D; }, get active() { return active; }, get last() { return last; }, get sel() { return sel; }, get mode() { return mode; }, get issues() { return issues; }, get fin() { return fin; }, get sys() { return sys; }, get view() { return view; }, get CAT() { return CAT; }, toYAML, open, openExample, tap, finishLoop, select, fromLink, routes };
+window.__tl = { tapTile: id => tap(id), THREE, get L() { return L; }, get D() { return D; }, get active() { return active; }, get last() { return last; }, get sel() { return sel; }, get mode() { return mode; }, get issues() { return issues; }, get fin() { return fin; }, get sys() { return sys; }, get view() { return view; }, simOf, tryIt, get tr() { return tr; }, get CAT() { return CAT; }, toYAML, open, openExample, tap, finishLoop, select, fromLink, routes };

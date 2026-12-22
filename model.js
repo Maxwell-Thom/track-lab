@@ -403,9 +403,68 @@ export class Layout {
     }
     return best && !clear ? best.placed : null;
   }
+
+  // ---------------------------------------------------------------- a big piece into finished track
+  // The run of pieces through uid, in driving order: [{ pc, e, a, b }] (in by a, out by b), and whether it is a loop.
+  run(uid) {
+    const to = new Map(); for (const [a, b] of this.graph().joints) { to.set(a.uid + '.' + a.name, b); to.set(b.uid + '.' + b.name, a); }
+    const two = pc => { const e = this.e(pc), l = e.P.length === 2; return l; }, first = this.get(uid); if (!first || !two(first)) return { list: [], loop: false };
+    const go = (pc, out) => { const list = []; for (let k = 0; k < 400; k++) { const q = to.get(pc.uid + '.' + out); if (!q) return { list }; const n = this.get(q.uid); if (n === first) return { list, loop: true }; const e = this.e(n), w = e.P.length === 2; const b = w ? e.P.find(x => x.name !== q.name).name : null; list.push({ pc: n, e, a: q.name, b, stop: !w }); if (!w) return { list }; pc = n; out = b; } return { list }; };
+    const [P, Q] = this.e(first).P.map(x => x.name), f = go(first, Q), me = { pc: first, e: this.e(first), a: P, b: Q }; if (f.loop) return { list: [me, ...f.list], loop: true };
+    const g = go(first, P); return { list: [...g.list.reverse().map(x => ({ ...x, a: x.b, b: x.a })), me, ...f.list], loop: false };
+  }
+  // Put piece e (straight through or a quarter turn, on the floor or up high) into that run. Plain floor track is taken out,
+  // as little as will do, and e goes in with its climbs and whatever straights make the ends meet again.
+  // must: this piece has to be among those taken out. -> { drop: [uid], list: [options], from: {uid, port} } or null
+  weave(e, uid, { must = null, ms = 1800 } = {}) {
+    const R = this.run(uid), n = R.list.length; if (n < 2 || e.P.length !== 2 || e.sys === 'both') return null; const t0 = Date.now(), sys = e.sys, rail = sys === 'rail';
+    const D = e.P[1].pos.clone().sub(e.P[0].pos), a0 = e.P[0].dir, b0 = e.P[1].dir, fwd = -(D.x * a0.x + D.y * a0.y), side = Math.abs(D.x * -a0.y + D.y * a0.x), turned = Math.abs(a0.x * b0.x + a0.y * b0.y) < .02; if (Math.abs(D.z) > 1 || Math.abs(a0.z) > .02 || Math.abs(b0.z) > .02) return null;
+    if (turned ? Math.abs(fwd - side) > 1 || fwd % 36 > 1 : side > 1 || Math.round(fwd) % 36) return null; const span = Math.round(fwd), fl = this.floor();
+    const deck = rail ? 12 : 4.8, high = -e.stands - deck > 20, step = rail ? 54 : 88; if (high && Math.abs(-e.stands - deck - step) > 1.5) return null;      // only one storey up
+    const plain = x => !x.stop && !x.e.mech && !x.e.hidden && ['straight', 'curve', 'sbend'].includes(x.e.type) && x.e.sys === sys && Math.abs(this.foot(x.pc) - fl) < 1.5 && (x.e.type !== 'curve' || /^[SML]$/.test(x.e.size));
+    const F = { S: 144, M: 180, L: 216 }, DIR = [[1, 0], [0, 1], [-1, 0], [0, -1]], climb = high ? (rail ? 216 : 432) : 0, cost = L => Math.floor(L / 216) + (L % 216 ? 1 : 0), can = L => L === 0 || (L >= 72 && L % 36 === 0) || (rail && (L === 54 || (L >= 126 && L % 18 === 0)));
+    const dirOf = (x, back) => { const p = this.port(x.pc.uid, back ? x.a : x.b), d = p.dir.clone().setZ(0).normalize(); return back ? d.negate() : d; };
+    const sign = x => { const u = dirOf(x, true), v = dirOf(x, false); return Math.sign(Math.round((u.x * v.y - u.y * v.x) * 10)); }, found = [];
+    for (let s = 0; s < (R.loop ? n : n - 2); s++) for (let k = 1; k <= Math.min(n - (R.loop ? 1 : 2), 14); k++) {
+      const at = i => R.list[(i + n) % n], cut = []; if (!R.loop && s + k >= n - 1) break; const i0 = R.loop ? s : s + 1; let ok = true; for (let i = 0; i < k; i++) { const x = at(i0 + i); if (!plain(x)) { ok = false; break; } cut.push(x); } if (!ok) break;
+      if (must && !cut.some(x => x.pc.uid === must)) continue; const A = this.port(at(i0 - 1).pc.uid, at(i0 - 1).b), B = this.port(at(i0 + k).pc.uid, at(i0 + k).a); if (!A || !B || at(i0 - 1).stop && !at(i0 - 1).b || Math.abs(A.dir.z) > .02 || Math.abs(B.dir.z) > .02) continue;
+      const bends = cut.map((x, i) => ({ x, i, t: x.e.type === 'curve' ? sign(x) : 0 })).filter(q => q.x.e.type !== 'straight'); if (bends.length > 5 || bends.some(q => q.x.e.type === 'sbend')) continue;
+      const ahead = A.dir.clone().setZ(0).normalize(), left = new THREE.Vector3().crossVectors(UP, ahead), d = B.pos.clone().sub(A.pos), X = d.dot(ahead), Y = d.dot(left); if (Math.abs(d.z) > 1) continue; const home = must ? cut.findIndex(x => x.pc.uid === must) : -1;
+      const spots = turned ? bends.map((q, v) => ({ v, far: home < 0 ? 0 : Math.abs(q.i - home) })) : [...Array(bends.length + 1).keys()].map(v => ({ v, far: home < 0 ? 0 : Math.min(...cut.map((x, i) => i).filter(i => bends.filter(q => q.i < i).length === v && x0(cut[i])).map(i => Math.abs(i - home)), 9) }));
+      for (const { v, far } of spots) {
+        const free = bends.filter((_, i) => !(turned && i === v)), combos = free.reduce((o, q) => o.flatMap(c => (free.length <= 2 ? ['S', 'M', 'L'] : [q.x.e.size]).map(f => [...c, f])), [[]]);
+        for (const c of combos) {
+          const moves = bends.map(q => ({ t: q.t })); let ci = 0, changed = 0; moves.forEach((m, i) => { if (turned && i === v) m.via = true; else { m.f = c[ci]; if (free[ci].x.e.size !== c[ci]) changed++; ci++; } }); if (!turned) moves.splice(v, 0, { via: true, t: 0 });
+          let h = 0, x = 0, y = 0; const heads = [0]; for (const m of moves) { const [cx, cy] = DIR[h], f = m.via ? span : F[m.f]; x += f * (cx - (m.t ? m.t * cy : 0)); y += f * (cy + (m.t ? m.t * cx : 0)); h = (h + m.t + 4) % 4; heads.push(h); }
+          for (let cu = high ? v : -1; cu >= (high ? 0 : -1); cu--) for (let cd = high ? v + 1 : -1; cd < (high ? heads.length : 0); cd++) {
+            let ax = X - x, ay = Y - y; for (const q of high ? [cu, cd] : []) { ax -= climb * DIR[heads[q]][0]; ay -= climb * DIR[heads[q]][1]; }
+            const g = rail ? 18 : 36, qx = Math.round(ax / g) * g, qy = Math.round(ay / g) * g; if (Math.hypot(ax - qx, ay - qy) > PLAY - .2) continue;
+            const idx = s => heads.map((q, i) => q === s ? i : -1).filter(i => i >= 0), put = (q, plus, minus) => { const pos = q >= 0 ? plus : minus, neg = q >= 0 ? minus : plus, L = Math.abs(q); if (!L) return [[]]; if (can(L)) return pos.map(i => [[i, L]]); for (const e of [72, 108, 144]) if (pos.length && neg.length && can(L + e)) return [[[pos[0], L + e], [neg[0], e]]]; return []; };
+            for (const wx of put(qx, idx(0), idx(2))) for (const wy of put(qy, idx(1), idx(3))) {
+              const run = heads.map(() => 0); for (const [i, L] of [...wx, ...wy]) run[i] += L; const size = run.reduce((a, L) => a + cost(L), 0) + moves.length;
+              found.push({ n: size + k * .9 + changed * .5 + far * .7 + (high ? Math.abs(cu - v) + cd - v - 1 : 0) * .8, A, cut, moves, run, cu, cd });
+            }
+          }
+        }
+      }
+      if (Date.now() - t0 > ms * .5) { s = n; break; }
+    }
+    found.sort((a, b) => a.n - b.n); const split = L => { const o = []; let r = L; if (rail && r % 36) { o.push('54'); r -= 54; } while (r >= 288 || r === 216) { o.push('216'); r -= 216; } if (r === 252) { o.push('144', '108'); r = 0; } if (r === 180) { o.push('108', '72'); r = 0; } if (r) o.push(String(r)); return o; };
+    const base = this.issues(null).length, tried = new Map();
+    for (const f of found.slice(0, 160)) {
+      if (Date.now() - t0 > ms) break; const gone = new Set(f.cut.map(x => x.pc)), t = new Layout(this.cat, this.pieces.filter(p => !gone.has(p))), list = [], seq = [], up = r => { for (let k = 0; k < (rail ? 1 : 2); k++) seq.push({ type: 'climb', size: 'Straight', rise: r }); };
+      f.run.forEach((L, i) => { if (f.cd === i) up(-1); for (const s of split(L)) seq.push({ type: 'straight', size: s }); if (f.cu === i) up(1); const m = f.moves[i]; if (m) seq.push(m.via ? { via: true, turn: m.t } : { type: 'curve', size: m.f, turn: m.t }); });
+      let at = t.port(f.A.uid, f.A.name), end = t.graph().open, ok = true; const last = f.cut[f.cut.length - 1], first = f.cut[0], B = this.port(last.pc.uid, last.b);
+      for (const s of seq) { const o = t.options(sys, at, s.via ? x => x === e : x => x.type === s.type && x.size === s.size).filter(o => o.ok && (s.turn === undefined || Math.sign(o.turn) === s.turn) && (s.rise === undefined || Math.sign(o.rise) === s.rise)), c = o.find(o => o.mirror === !!o.e.default_mirror) || o[0]; if (!c) { ok = false; break; } const pc = t.add(c); if (s.via) f.via = pc.uid; list.push(c); at = t.port(pc.uid, c.exit); }
+      if (!ok || at.pos.distanceTo(B.pos) > PLAY || at.dir.dot(B.dir) < .999) continue;
+      if (t.issues(null).length <= base) return { drop: [...gone].map(p => p.uid), list, from: { uid: f.A.uid, port: f.A.name }, k: seq.findIndex(s => s.via) };
+    }
+    return null;
+  }
 }
 
 // ------------------------------------------------------------------ the build bar's shapes
+const x0 = x => x.e.type === 'straight';
 const is = (...t) => e => t.includes(e.type);
 export const TILES = [
   { id: 'straight', label: 'Straight', of: is('straight') },

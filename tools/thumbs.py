@@ -22,7 +22,7 @@ def put(rel, url):
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=shutil.which("google-chrome") or None, args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
     pg = b.new_page(viewport={"width": 700, "height": 700}); pg.goto(f"http://127.0.0.1:{srv.server_port}/index.html"); pg.wait_for_selector("#loader.done", timeout=120000); pg.wait_for_timeout(1500)
-    shot = """async ([w,h])=>{const v=__tl.view;for(let i=0;i<80&&v.objs.size<__tl.L.pieces.length;i++)await new Promise(r=>setTimeout(r,60));await new Promise(r=>setTimeout(r,180));const o=[...v.objs.values()][0],e=v.objs.size===1&&__tl.L.e(__tl.L.pieces[0]);if(e&&e.moves)v.pose(o,e.moves,38);v.lights();return v.thumb(w,h)}"""
+    shot = """async ([w,h])=>{const v=__tl.view;for(let i=0;i<80&&v.objs.size<__tl.L.pieces.length;i++)await new Promise(r=>setTimeout(r,60));await new Promise(r=>setTimeout(r,180));const o=[...v.objs.values()][0],e=v.objs.size===1&&__tl.L.e(__tl.L.pieces[0]);if(e&&e.type==='lift')v.pose(o,v.mechs[e.id],[38]);v.lights();return v.thumb(w,h)}"""
     for e in cat["pieces"]:
         if a.only and a.only.lower() not in e["name"].lower(): continue
         pg.evaluate("""e=>{const m=[[1,0,0,0],[0,1,0,0],[0,0,1,-e.stands],[0,0,0,1]];__tl.open({name:'t',pieces:[{uid:'a',ref:{piece:e.id,gen:e.gen,params:e.params},mirror:!!e.default_mirror,matrix:m,anchor:null}]})}""", e)

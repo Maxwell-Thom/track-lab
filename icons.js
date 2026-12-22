@@ -25,10 +25,11 @@ const D = {
   menu: 'M4 7h16M4 12h16M4 17h10', undo: 'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3', redo: 'm15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3', fit: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
   flip: 'M12 3v18M8 7l-5 5 5 5V7zM16 7l5 5-5 5V7z', bin: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13', x: 'M6 6l12 12M18 6 6 18', play: 'M8 5l11 7-11 7V5z', pause: 'M8 5v14M16 5v14', fast: 'M4 6v12l8-6zM13 6v12l8-6z',
   lift: 'M4 19h16M6 19 17 7M17 13V7h-6', lower: 'M4 19h16M6 8l11 6M17 8v6h-6',
+  hand: 'M8 12.5V6a1.6 1.6 0 0 1 3.2 0v5M11.2 11V4.6a1.6 1.6 0 0 1 3.2 0V11M14.4 11V6a1.6 1.6 0 0 1 3.2 0v8c0 4-2.4 6.5-6 6.5-3 0-4.4-1.2-5.8-3.6L3.6 13a1.6 1.6 0 0 1 2.7-1.7L8 13.5',
   spin: 'M20.5 12c0 2.2-3.8 4-8.5 4M12 8c4.7 0 8.5 1.8 8.5 4M3.5 12c0-2.2 3.8-4 8.5-4M3.5 12c0 1.7 2.2 3.1 5.3 3.7M9.5 12.7l3 3.3-3 3.3',
   turn: 'M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5', swap: 'M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7', share: 'M12 15V3M7 8l5-5 5 5M5 12v8h14v-8', down: 'M12 4v11M7 10l5 5 5-5M5 19h14',
   copy: 'M9 9h11v11H9zM15 9V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h4', link: 'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1', back: 'M15 5l-7 7 7 7', ok: 'M5 12.5l4.5 4.5L19 7.5',
   warn: 'M12 4 2.5 20h19L12 4zM12 10v4.5M12 17.2v.1', arrow: 'M12 19V6M6 12l6-6 6 6', plus: 'M12 5v14M5 12h14', dots: 'M5 12h.01M12 12h.01M19 12h.01', find: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5', grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   pen: 'M4 20l4-1 11-11-3-3L5 16z', reset: 'M4 12a8 8 0 1 0 2.5-5.8L4 8.5M4 4v4.5h4.5', eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', file: 'M7 3h7l5 5v13H7zM14 3v5h5', list: 'M5 7h14M5 12h14M5 17h9', seat: 'M4 17h16M6 17l1.5-6h9L18 17M9 11V8h6v3',
 };
-export const ico = (n, w = 2) => `<svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"><path d="${D[n]}"/></svg>`;
+export const ico = (n, w = 2) => `<svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"><path d="${D[n] || ''}"/></svg>`;
