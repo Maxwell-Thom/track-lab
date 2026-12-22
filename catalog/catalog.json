@@ -2,7 +2,7 @@
 "version": 2,
 "grid": 36,
 "cell": 5.0,
-"shapes": "shapes.json?v=587348fb",
+"shapes": "shapes.json?v=e23ee1a8",
 "filaments": {
 "blue": "#1E5AC8",
 "black": "#1C1C1E",
@@ -135,7 +135,7 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/straight-bf6cd36d.3mf?v=80dd7dfc"
+"3mf": "files/straight-bf6cd36d.3mf?v=b6a78227"
 },
 "hidden": false,
 "default_mirror": false,
@@ -283,7 +283,7 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/straight-844e472e.3mf?v=7d39014b"
+"3mf": "files/straight-844e472e.3mf?v=2e780ab8"
 },
 "hidden": false,
 "default_mirror": false,
@@ -446,7 +446,7 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/straight-93e9acc4.3mf?v=5c56b731"
+"3mf": "files/straight-93e9acc4.3mf?v=9d0317ac"
 },
 "hidden": false,
 "default_mirror": false,
@@ -639,7 +639,7 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/straight-452dd2bb.3mf?v=cffc2d1a"
+"3mf": "files/straight-452dd2bb.3mf?v=a23d774a"
 },
 "hidden": false,
 "default_mirror": false,
@@ -846,8 +846,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/curve-2a8e4d9b.3mf?v=a54a01fc",
-"3mf_mirror": "files/curve-2a8e4d9b-mirror.3mf?v=2b6cf74a"
+"3mf": "files/curve-2a8e4d9b.3mf?v=7bf3bb9b",
+"3mf_mirror": "files/curve-2a8e4d9b-mirror.3mf?v=a0ec6a06"
 },
 "hidden": false,
 "default_mirror": false,
@@ -1074,8 +1074,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/curve-11c18dfb.3mf?v=62a2f9f6",
-"3mf_mirror": "files/curve-11c18dfb-mirror.3mf?v=1dd4672e"
+"3mf": "files/curve-11c18dfb.3mf?v=9b78f1e5",
+"3mf_mirror": "files/curve-11c18dfb-mirror.3mf?v=4f9700f7"
 },
 "hidden": false,
 "default_mirror": false,
@@ -1327,8 +1327,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/curve-69f0d369.3mf?v=7bcc2e70",
-"3mf_mirror": "files/curve-69f0d369-mirror.3mf?v=bfae8071"
+"3mf": "files/curve-69f0d369.3mf?v=291e0344",
+"3mf_mirror": "files/curve-69f0d369-mirror.3mf?v=96e906d4"
 },
 "hidden": false,
 "default_mirror": false,
@@ -1505,8 +1505,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/curve-354969fe.3mf?v=37aeaa54",
-"3mf_mirror": "files/curve-354969fe-mirror.3mf?v=efd8df98"
+"3mf": "files/curve-354969fe.3mf?v=ee63012f",
+"3mf_mirror": "files/curve-354969fe-mirror.3mf?v=9ef079b3"
 },
 "hidden": false,
 "default_mirror": false,
@@ -1734,8 +1734,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/s_bend-75a0b397.3mf?v=2177e462",
-"3mf_mirror": "files/s_bend-75a0b397-mirror.3mf?v=44c23091"
+"3mf": "files/s_bend-75a0b397.3mf?v=bfa2d3f1",
+"3mf_mirror": "files/s_bend-75a0b397-mirror.3mf?v=84bec229"
 },
 "hidden": false,
 "default_mirror": false,
@@ -2115,8 +2115,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_fork-18aabaee.3mf?v=c4da2794",
-"3mf_mirror": "files/road_fork-18aabaee-mirror.3mf?v=5154f80f"
+"3mf": "files/road_fork-18aabaee.3mf?v=bcdc708f",
+"3mf_mirror": "files/road_fork-18aabaee-mirror.3mf?v=ad215d95"
 },
 "hidden": false,
 "default_mirror": false,
@@ -2411,8 +2411,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_fork-16f9b876.3mf?v=b3c67944",
-"3mf_mirror": "files/road_fork-16f9b876-mirror.3mf?v=e59f6416"
+"3mf": "files/road_fork-16f9b876.3mf?v=bdf3b1f6",
+"3mf_mirror": "files/road_fork-16f9b876-mirror.3mf?v=1e1ac90f"
 },
 "hidden": false,
 "default_mirror": false,
@@ -2686,8 +2686,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_crossing-d35a0a5d.3mf?v=08d93304",
-"3mf_mirror": "files/road_crossing-d35a0a5d-mirror.3mf?v=36a8f034"
+"3mf": "files/road_crossing-d35a0a5d.3mf?v=d420a0b1",
+"3mf_mirror": "files/road_crossing-d35a0a5d-mirror.3mf?v=e223ee35"
 },
 "hidden": false,
 "default_mirror": false,
@@ -2886,8 +2886,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_track-93a0d08a.3mf?v=15d2d307",
-"3mf_mirror": "files/road_track-93a0d08a-mirror.3mf?v=d7547eb4"
+"3mf": "files/road_track-93a0d08a.3mf?v=0bddfaff",
+"3mf_mirror": "files/road_track-93a0d08a-mirror.3mf?v=f515da50"
 },
 "hidden": false,
 "default_mirror": false,
@@ -3086,8 +3086,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_track-8bffe555.3mf?v=f20d02a6",
-"3mf_mirror": "files/road_track-8bffe555-mirror.3mf?v=ce07ec0d"
+"3mf": "files/road_track-8bffe555.3mf?v=0c963dd0",
+"3mf_mirror": "files/road_track-8bffe555-mirror.3mf?v=5f2f3782"
 },
 "hidden": false,
 "default_mirror": false,
@@ -3321,8 +3321,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_track-d49964f7.3mf?v=146c5069",
-"3mf_mirror": "files/road_track-d49964f7-mirror.3mf?v=8eb00af9"
+"3mf": "files/road_track-d49964f7.3mf?v=8534ee7b",
+"3mf_mirror": "files/road_track-d49964f7-mirror.3mf?v=e583f77e"
 },
 "hidden": false,
 "default_mirror": false,
@@ -3556,8 +3556,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_track-177391a8.3mf?v=5a289f28",
-"3mf_mirror": "files/road_track-177391a8-mirror.3mf?v=9722075b"
+"3mf": "files/road_track-177391a8.3mf?v=65f07c57",
+"3mf_mirror": "files/road_track-177391a8-mirror.3mf?v=83615af7"
 },
 "hidden": false,
 "default_mirror": false,
@@ -3696,8 +3696,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_track-76296f44.3mf?v=c893bfa7",
-"3mf_mirror": "files/road_track-76296f44-mirror.3mf?v=8664803c"
+"3mf": "files/road_track-76296f44.3mf?v=9f76159c",
+"3mf_mirror": "files/road_track-76296f44-mirror.3mf?v=9cc26582"
 },
 "hidden": false,
 "default_mirror": false,
@@ -3851,8 +3851,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_track-9cd9724b.3mf?v=2c0f3216",
-"3mf_mirror": "files/road_track-9cd9724b-mirror.3mf?v=c0c65f29"
+"3mf": "files/road_track-9cd9724b.3mf?v=7fb0ae68",
+"3mf_mirror": "files/road_track-9cd9724b-mirror.3mf?v=c2cc89aa"
 },
 "hidden": false,
 "default_mirror": false,
@@ -4021,8 +4021,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_track-de5413dd.3mf?v=80d8585a",
-"3mf_mirror": "files/road_track-de5413dd-mirror.3mf?v=24be7edd"
+"3mf": "files/road_track-de5413dd.3mf?v=f98c9c11",
+"3mf_mirror": "files/road_track-de5413dd-mirror.3mf?v=ebc5da90"
 },
 "hidden": false,
 "default_mirror": false,
@@ -4221,8 +4221,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_track-e7f672aa.3mf?v=b4ba458a",
-"3mf_mirror": "files/road_track-e7f672aa-mirror.3mf?v=277440a7"
+"3mf": "files/road_track-e7f672aa.3mf?v=66f5e971",
+"3mf_mirror": "files/road_track-e7f672aa-mirror.3mf?v=4590eb67"
 },
 "hidden": false,
 "default_mirror": false,
@@ -4431,8 +4431,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_track-64cf6729.3mf?v=3062756d",
-"3mf_mirror": "files/road_track-64cf6729-mirror.3mf?v=5a27cce5"
+"3mf": "files/road_track-64cf6729.3mf?v=9e613645",
+"3mf_mirror": "files/road_track-64cf6729-mirror.3mf?v=ed5d8112"
 },
 "hidden": false,
 "default_mirror": false,
@@ -4661,8 +4661,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_track-e81f4ac3.3mf?v=c98acc59",
-"3mf_mirror": "files/road_track-e81f4ac3-mirror.3mf?v=e5fca604"
+"3mf": "files/road_track-e81f4ac3.3mf?v=5b4f4874",
+"3mf_mirror": "files/road_track-e81f4ac3-mirror.3mf?v=54532d7b"
 },
 "hidden": false,
 "default_mirror": false,
@@ -4916,8 +4916,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_track-c3af0fa5.3mf?v=44906d07",
-"3mf_mirror": "files/road_track-c3af0fa5-mirror.3mf?v=08a62888"
+"3mf": "files/road_track-c3af0fa5.3mf?v=b11da721",
+"3mf_mirror": "files/road_track-c3af0fa5-mirror.3mf?v=45aff3ad"
 },
 "hidden": false,
 "default_mirror": false,
@@ -5113,8 +5113,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/girder_bridge-e14abc0f.3mf?v=8dd620b4",
-"3mf_mirror": "files/girder_bridge-e14abc0f-mirror.3mf?v=4d6c2dcb"
+"3mf": "files/girder_bridge-e14abc0f.3mf?v=81118191",
+"3mf_mirror": "files/girder_bridge-e14abc0f-mirror.3mf?v=01f9ad0f"
 },
 "hidden": false,
 "default_mirror": false,
@@ -5452,8 +5452,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/lift_bridge-62ba1b44.3mf?v=6ef5a01d",
-"3mf_mirror": "files/lift_bridge-62ba1b44-mirror.3mf?v=c8f9f861"
+"3mf": "files/lift_bridge-62ba1b44.3mf?v=78631914",
+"3mf_mirror": "files/lift_bridge-62ba1b44-mirror.3mf?v=a43ffd70"
 },
 "hidden": false,
 "default_mirror": false,
@@ -5670,8 +5670,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-d5a19fe6.3mf?v=65fccf67",
-"3mf_mirror": "files/rock_tunnel-d5a19fe6-mirror.3mf?v=431ef563"
+"3mf": "files/rock_tunnel-d5a19fe6.3mf?v=170be19e",
+"3mf_mirror": "files/rock_tunnel-d5a19fe6-mirror.3mf?v=a549e38b"
 },
 "hidden": false,
 "default_mirror": false,
@@ -5879,8 +5879,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-83f68c5e.3mf?v=152f71a6",
-"3mf_mirror": "files/rock_tunnel-83f68c5e-mirror.3mf?v=f6fa76a8"
+"3mf": "files/rock_tunnel-83f68c5e.3mf?v=a04ae6e4",
+"3mf_mirror": "files/rock_tunnel-83f68c5e-mirror.3mf?v=51cf5702"
 },
 "hidden": false,
 "default_mirror": false,
@@ -6088,8 +6088,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-460e15d0.3mf?v=d09dd303",
-"3mf_mirror": "files/rock_tunnel-460e15d0-mirror.3mf?v=a7b4ae9d"
+"3mf": "files/rock_tunnel-460e15d0.3mf?v=c9b7df2b",
+"3mf_mirror": "files/rock_tunnel-460e15d0-mirror.3mf?v=7632c0c1"
 },
 "hidden": false,
 "default_mirror": false,
@@ -6332,8 +6332,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-0b81f57f.3mf?v=5cb61460",
-"3mf_mirror": "files/rock_tunnel-0b81f57f-mirror.3mf?v=b5a64a87"
+"3mf": "files/rock_tunnel-0b81f57f.3mf?v=4c0649e3",
+"3mf_mirror": "files/rock_tunnel-0b81f57f-mirror.3mf?v=157fd141"
 },
 "hidden": false,
 "default_mirror": true,
@@ -6576,8 +6576,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-b81d942c.3mf?v=2c8cf188",
-"3mf_mirror": "files/rock_tunnel-b81d942c-mirror.3mf?v=aefd4d1d"
+"3mf": "files/rock_tunnel-b81d942c.3mf?v=2f72fd78",
+"3mf_mirror": "files/rock_tunnel-b81d942c-mirror.3mf?v=cbd6e86b"
 },
 "hidden": false,
 "default_mirror": true,
@@ -6784,8 +6784,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/cliff_road-66dead40.3mf?v=589f5e38",
-"3mf_mirror": "files/cliff_road-66dead40-mirror.3mf?v=d6bcfdea"
+"3mf": "files/cliff_road-66dead40.3mf?v=8ba8e03c",
+"3mf_mirror": "files/cliff_road-66dead40-mirror.3mf?v=92db8dcb"
 },
 "hidden": false,
 "default_mirror": false,
@@ -6793,7 +6793,7 @@
 "green",
 "white"
 ],
-"mesh": "pieces/cliff_road-66dead40.glb?v=962fa434",
+"mesh": "pieces/cliff_road-66dead40.glb?v=1992a6b4",
 "thumb": "thumbs/cliff_road-66dead40.jpg?v=bebaf95e"
 },
 {
@@ -7022,8 +7022,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/cliff_road-9a9874e6.3mf?v=e0c0f701",
-"3mf_mirror": "files/cliff_road-9a9874e6-mirror.3mf?v=e727953f"
+"3mf": "files/cliff_road-9a9874e6.3mf?v=4de007d0",
+"3mf_mirror": "files/cliff_road-9a9874e6-mirror.3mf?v=53d4eb34"
 },
 "hidden": false,
 "default_mirror": true,
@@ -7031,8 +7031,8 @@
 "green",
 "white"
 ],
-"mesh": "pieces/cliff_road-9a9874e6.glb?v=ade41a81",
-"thumb": "thumbs/cliff_road-9a9874e6.jpg?v=f80e73ed"
+"mesh": "pieces/cliff_road-9a9874e6.glb?v=e22d73df",
+"thumb": "thumbs/cliff_road-9a9874e6.jpg?v=b6fe6522"
 },
 {
 "id": "end_bumper-82341e34",
@@ -7114,8 +7114,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/end_bumper-82341e34.3mf?v=3119acb8",
-"3mf_mirror": "files/end_bumper-82341e34-mirror.3mf?v=41efed0f"
+"3mf": "files/end_bumper-82341e34.3mf?v=9c04772b",
+"3mf_mirror": "files/end_bumper-82341e34-mirror.3mf?v=0309bdda"
 },
 "hidden": false,
 "default_mirror": false,
@@ -7204,8 +7204,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/start_tower-46274ac1.3mf?v=e7f1b7c0",
-"3mf_mirror": "files/start_tower-46274ac1-mirror.3mf?v=431d7c74"
+"3mf": "files/start_tower-46274ac1.3mf?v=f04e015b",
+"3mf_mirror": "files/start_tower-46274ac1-mirror.3mf?v=d1fc166f"
 },
 "hidden": false,
 "default_mirror": false,
@@ -7332,8 +7332,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-c23fadad.3mf?v=20512801",
-"3mf_mirror": "files/rail_track-c23fadad-mirror.3mf?v=c787eb8d"
+"3mf": "files/rail_track-c23fadad.3mf?v=5e7d3613",
+"3mf_mirror": "files/rail_track-c23fadad-mirror.3mf?v=fa201d76"
 },
 "hidden": false,
 "default_mirror": false,
@@ -7470,8 +7470,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-c25dc98f.3mf?v=69585598",
-"3mf_mirror": "files/rail_track-c25dc98f-mirror.3mf?v=165487b5"
+"3mf": "files/rail_track-c25dc98f.3mf?v=cf6da96a",
+"3mf_mirror": "files/rail_track-c25dc98f-mirror.3mf?v=c2783157"
 },
 "hidden": false,
 "default_mirror": false,
@@ -7623,8 +7623,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-6096928d.3mf?v=8419e472",
-"3mf_mirror": "files/rail_track-6096928d-mirror.3mf?v=93944875"
+"3mf": "files/rail_track-6096928d.3mf?v=6d9a3b8b",
+"3mf_mirror": "files/rail_track-6096928d-mirror.3mf?v=515ab28a"
 },
 "hidden": false,
 "default_mirror": false,
@@ -7791,8 +7791,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-a33ffd14.3mf?v=80d240f8",
-"3mf_mirror": "files/rail_track-a33ffd14-mirror.3mf?v=97bb1e65"
+"3mf": "files/rail_track-a33ffd14.3mf?v=538a9e51",
+"3mf_mirror": "files/rail_track-a33ffd14-mirror.3mf?v=fd18cdb7"
 },
 "hidden": false,
 "default_mirror": false,
@@ -7989,8 +7989,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-ad57a4bd.3mf?v=223f4c65",
-"3mf_mirror": "files/rail_track-ad57a4bd-mirror.3mf?v=59a38307"
+"3mf": "files/rail_track-ad57a4bd.3mf?v=21c91ca9",
+"3mf_mirror": "files/rail_track-ad57a4bd-mirror.3mf?v=320520ef"
 },
 "hidden": false,
 "default_mirror": false,
@@ -8187,8 +8187,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-acf2b3b8.3mf?v=112d9307",
-"3mf_mirror": "files/rail_track-acf2b3b8-mirror.3mf?v=182a7358"
+"3mf": "files/rail_track-acf2b3b8.3mf?v=9b5cde05",
+"3mf_mirror": "files/rail_track-acf2b3b8-mirror.3mf?v=8e24afc9"
 },
 "hidden": false,
 "default_mirror": false,
@@ -8410,8 +8410,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-38069d71.3mf?v=e1e22663",
-"3mf_mirror": "files/rail_track-38069d71-mirror.3mf?v=fc1c6167"
+"3mf": "files/rail_track-38069d71.3mf?v=bb4ab41c",
+"3mf_mirror": "files/rail_track-38069d71-mirror.3mf?v=c8e653b3"
 },
 "hidden": false,
 "default_mirror": false,
@@ -8658,8 +8658,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-3dda84ec.3mf?v=071ca970",
-"3mf_mirror": "files/rail_track-3dda84ec-mirror.3mf?v=e4a78d99"
+"3mf": "files/rail_track-3dda84ec.3mf?v=ecec1a91",
+"3mf_mirror": "files/rail_track-3dda84ec-mirror.3mf?v=bc029c43"
 },
 "hidden": false,
 "default_mirror": false,
@@ -8836,8 +8836,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-01adf1d1.3mf?v=24f0d538",
-"3mf_mirror": "files/rail_track-01adf1d1-mirror.3mf?v=20f37edb"
+"3mf": "files/rail_track-01adf1d1.3mf?v=69eb6bf8",
+"3mf_mirror": "files/rail_track-01adf1d1-mirror.3mf?v=66568852"
 },
 "hidden": false,
 "default_mirror": false,
@@ -9060,8 +9060,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_s_bend-10ec6eef.3mf?v=415ee751",
-"3mf_mirror": "files/rail_s_bend-10ec6eef-mirror.3mf?v=2a2ae424"
+"3mf": "files/rail_s_bend-10ec6eef.3mf?v=aa0651b2",
+"3mf_mirror": "files/rail_s_bend-10ec6eef-mirror.3mf?v=7e4dd43c"
 },
 "hidden": false,
 "default_mirror": false,
@@ -9436,8 +9436,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_fork-b26f55db.3mf?v=a2d11fbf",
-"3mf_mirror": "files/rail_fork-b26f55db-mirror.3mf?v=d065f82b"
+"3mf": "files/rail_fork-b26f55db.3mf?v=bea47af6",
+"3mf_mirror": "files/rail_fork-b26f55db-mirror.3mf?v=79ee5985"
 },
 "hidden": false,
 "default_mirror": false,
@@ -9732,8 +9732,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_fork-3d88d8d5.3mf?v=36115b93",
-"3mf_mirror": "files/rail_fork-3d88d8d5-mirror.3mf?v=77be594c"
+"3mf": "files/rail_fork-3d88d8d5.3mf?v=a8f9ec74",
+"3mf_mirror": "files/rail_fork-3d88d8d5-mirror.3mf?v=55dbdc02"
 },
 "hidden": false,
 "default_mirror": false,
@@ -10108,8 +10108,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_fork-5b2a70ec.3mf?v=7c097946",
-"3mf_mirror": "files/rail_fork-5b2a70ec-mirror.3mf?v=9180e366"
+"3mf": "files/rail_fork-5b2a70ec.3mf?v=c1f08d36",
+"3mf_mirror": "files/rail_fork-5b2a70ec-mirror.3mf?v=26dc2bf5"
 },
 "hidden": false,
 "default_mirror": false,
@@ -10404,8 +10404,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_fork-5352c6c2.3mf?v=575696e3",
-"3mf_mirror": "files/rail_fork-5352c6c2-mirror.3mf?v=ba167d4d"
+"3mf": "files/rail_fork-5352c6c2.3mf?v=9a35080c",
+"3mf_mirror": "files/rail_fork-5352c6c2-mirror.3mf?v=310d4396"
 },
 "hidden": false,
 "default_mirror": false,
@@ -10679,8 +10679,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_crossing-6bc543b8.3mf?v=a23cc98c",
-"3mf_mirror": "files/rail_crossing-6bc543b8-mirror.3mf?v=f6b1a77a"
+"3mf": "files/rail_crossing-6bc543b8.3mf?v=6768ec1b",
+"3mf_mirror": "files/rail_crossing-6bc543b8-mirror.3mf?v=a83021ea"
 },
 "hidden": false,
 "default_mirror": false,
@@ -10877,8 +10877,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-36bfe118.3mf?v=fbc15170",
-"3mf_mirror": "files/rail_track-36bfe118-mirror.3mf?v=c3183f60"
+"3mf": "files/rail_track-36bfe118.3mf?v=7f4f2690",
+"3mf_mirror": "files/rail_track-36bfe118-mirror.3mf?v=93b10264"
 },
 "hidden": false,
 "default_mirror": false,
@@ -11075,8 +11075,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-0487569b.3mf?v=3d0bf704",
-"3mf_mirror": "files/rail_track-0487569b-mirror.3mf?v=83980e06"
+"3mf": "files/rail_track-0487569b.3mf?v=0d76bcaf",
+"3mf_mirror": "files/rail_track-0487569b-mirror.3mf?v=03c7e8ff"
 },
 "hidden": false,
 "default_mirror": false,
@@ -11303,8 +11303,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-2a750e77.3mf?v=447c2784",
-"3mf_mirror": "files/rail_track-2a750e77-mirror.3mf?v=37ea4dbb"
+"3mf": "files/rail_track-2a750e77.3mf?v=af67a8d2",
+"3mf_mirror": "files/rail_track-2a750e77-mirror.3mf?v=ef5853d6"
 },
 "hidden": false,
 "default_mirror": false,
@@ -11531,8 +11531,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-b2bda1ac.3mf?v=eccb3ea0",
-"3mf_mirror": "files/rail_track-b2bda1ac-mirror.3mf?v=7415390b"
+"3mf": "files/rail_track-b2bda1ac.3mf?v=aef7cce3",
+"3mf_mirror": "files/rail_track-b2bda1ac-mirror.3mf?v=af5084e1"
 },
 "hidden": false,
 "default_mirror": false,
@@ -11669,8 +11669,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-be08bc54.3mf?v=6198e97c",
-"3mf_mirror": "files/rail_track-be08bc54-mirror.3mf?v=dcaf6100"
+"3mf": "files/rail_track-be08bc54.3mf?v=bc88388e",
+"3mf_mirror": "files/rail_track-be08bc54-mirror.3mf?v=d800c889"
 },
 "hidden": false,
 "default_mirror": false,
@@ -11822,8 +11822,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-fb51c84b.3mf?v=44c2b592",
-"3mf_mirror": "files/rail_track-fb51c84b-mirror.3mf?v=3b7800eb"
+"3mf": "files/rail_track-fb51c84b.3mf?v=2298347f",
+"3mf_mirror": "files/rail_track-fb51c84b-mirror.3mf?v=9eef01ec"
 },
 "hidden": false,
 "default_mirror": false,
@@ -11990,8 +11990,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-74f1a9a6.3mf?v=8a6eb84b",
-"3mf_mirror": "files/rail_track-74f1a9a6-mirror.3mf?v=716ce209"
+"3mf": "files/rail_track-74f1a9a6.3mf?v=d16aa318",
+"3mf_mirror": "files/rail_track-74f1a9a6-mirror.3mf?v=08576818"
 },
 "hidden": false,
 "default_mirror": false,
@@ -12188,8 +12188,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-e5a0da05.3mf?v=a0f89539",
-"3mf_mirror": "files/rail_track-e5a0da05-mirror.3mf?v=79b6cf77"
+"3mf": "files/rail_track-e5a0da05.3mf?v=c3b392b3",
+"3mf_mirror": "files/rail_track-e5a0da05-mirror.3mf?v=095a755c"
 },
 "hidden": false,
 "default_mirror": false,
@@ -12386,8 +12386,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-c3b0a2c2.3mf?v=1d5081d0",
-"3mf_mirror": "files/rail_track-c3b0a2c2-mirror.3mf?v=6cbaf402"
+"3mf": "files/rail_track-c3b0a2c2.3mf?v=651ca257",
+"3mf_mirror": "files/rail_track-c3b0a2c2-mirror.3mf?v=71755ae1"
 },
 "hidden": false,
 "default_mirror": false,
@@ -12609,8 +12609,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-ee57f795.3mf?v=539ba3f1",
-"3mf_mirror": "files/rail_track-ee57f795-mirror.3mf?v=ebab4b10"
+"3mf": "files/rail_track-ee57f795.3mf?v=77fd95a8",
+"3mf_mirror": "files/rail_track-ee57f795-mirror.3mf?v=cd7596eb"
 },
 "hidden": false,
 "default_mirror": false,
@@ -12857,8 +12857,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-59d5f528.3mf?v=357f0b17",
-"3mf_mirror": "files/rail_track-59d5f528-mirror.3mf?v=8c44b1d7"
+"3mf": "files/rail_track-59d5f528.3mf?v=520e3fd2",
+"3mf_mirror": "files/rail_track-59d5f528-mirror.3mf?v=76a15aa7"
 },
 "hidden": false,
 "default_mirror": false,
@@ -13051,8 +13051,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_bridge-1a5a75e5.3mf?v=89d5802f",
-"3mf_mirror": "files/rail_bridge-1a5a75e5-mirror.3mf?v=e8b8ef8b"
+"3mf": "files/rail_bridge-1a5a75e5.3mf?v=a8350694",
+"3mf_mirror": "files/rail_bridge-1a5a75e5-mirror.3mf?v=7dcf7dce"
 },
 "hidden": false,
 "default_mirror": false,
@@ -13390,8 +13390,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/lift_bridge-c06deb24.3mf?v=57e35710",
-"3mf_mirror": "files/lift_bridge-c06deb24-mirror.3mf?v=e7df1544"
+"3mf": "files/lift_bridge-c06deb24.3mf?v=0375e11b",
+"3mf_mirror": "files/lift_bridge-c06deb24-mirror.3mf?v=8fea1a43"
 },
 "hidden": false,
 "default_mirror": false,
@@ -13600,8 +13600,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/mountain_tunnel-4070f22f.3mf?v=4830aabd",
-"3mf_mirror": "files/mountain_tunnel-4070f22f-mirror.3mf?v=1ca72c97"
+"3mf": "files/mountain_tunnel-4070f22f.3mf?v=ed8c5519",
+"3mf_mirror": "files/mountain_tunnel-4070f22f-mirror.3mf?v=7ac5c8d4"
 },
 "hidden": false,
 "default_mirror": false,
@@ -13807,8 +13807,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/cliff_road-62408693.3mf?v=3ed4a472",
-"3mf_mirror": "files/cliff_road-62408693-mirror.3mf?v=69de9e43"
+"3mf": "files/cliff_road-62408693.3mf?v=8cbde962",
+"3mf_mirror": "files/cliff_road-62408693-mirror.3mf?v=0fdbbd79"
 },
 "hidden": false,
 "default_mirror": false,
@@ -13816,8 +13816,8 @@
 "green",
 "white"
 ],
-"mesh": "pieces/cliff_road-62408693.glb?v=97fb679b",
-"thumb": "thumbs/cliff_road-62408693.jpg?v=8543f2f0"
+"mesh": "pieces/cliff_road-62408693.glb?v=d590644d",
+"thumb": "thumbs/cliff_road-62408693.jpg?v=6f693bf6"
 },
 {
 "id": "cliff_road-afe242d4",
@@ -14018,21 +14018,21 @@
 "bounds": [
 [
 0.0,
--84.4,
+-91.9,
 -66.0
 ],
 [
-264.6,
+272.1,
 198.0,
 85.2
 ]
 ],
 "size_mm": [
-265,
-282,
+272,
+290,
 151
 ],
-"grams": 923,
+"grams": 954,
 "stands": -66.0,
 "colours": [
 "blue",
@@ -14044,8 +14044,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/cliff_road-afe242d4.3mf?v=2429cf50",
-"3mf_mirror": "files/cliff_road-afe242d4-mirror.3mf?v=2049d3e4"
+"3mf": "files/cliff_road-afe242d4.3mf?v=76c30f15",
+"3mf_mirror": "files/cliff_road-afe242d4-mirror.3mf?v=61a9e8c9"
 },
 "hidden": false,
 "default_mirror": true,
@@ -14053,8 +14053,238 @@
 "green",
 "white"
 ],
-"mesh": "pieces/cliff_road-afe242d4.glb?v=6cd68d97",
-"thumb": "thumbs/cliff_road-afe242d4.jpg?v=b1cd57a5"
+"mesh": "pieces/cliff_road-afe242d4.glb?v=e72a12b0",
+"thumb": "thumbs/cliff_road-afe242d4.jpg?v=8a5f7693"
+},
+{
+"id": "mountain_curve-01d29942",
+"name": "Mountain curve",
+"sys": "rail",
+"type": "cliff",
+"size": "Mountain",
+"gen": "mountain_curve",
+"params": {
+"turn": "left",
+"seed": 5,
+"hollowed": true
+},
+"note": "At bridge height, round a rocky peak. A waterfall runs under the line through a stone arch",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+180.001,
+180.001,
+0.0
+],
+"dir": [
+-0.0,
+1.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "brio",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.1,
+0.0,
+0.0
+],
+[
+24.3,
+0.1,
+0.0
+],
+[
+36.4,
+0.8,
+0.0
+],
+[
+48.4,
+2.5,
+0.0
+],
+[
+60.3,
+5.1,
+0.0
+],
+[
+71.9,
+8.6,
+0.0
+],
+[
+83.2,
+13.0,
+0.0
+],
+[
+94.2,
+18.2,
+0.0
+],
+[
+104.7,
+24.3,
+0.0
+],
+[
+114.7,
+31.1,
+0.0
+],
+[
+124.2,
+38.6,
+0.0
+],
+[
+133.1,
+46.9,
+0.0
+],
+[
+141.4,
+55.8,
+0.0
+],
+[
+148.9,
+65.3,
+0.0
+],
+[
+155.7,
+75.3,
+0.0
+],
+[
+161.8,
+85.8,
+0.0
+],
+[
+167.0,
+96.8,
+0.0
+],
+[
+171.4,
+108.1,
+0.0
+],
+[
+174.9,
+119.7,
+0.0
+],
+[
+177.5,
+131.6,
+0.0
+],
+[
+179.2,
+143.6,
+0.0
+],
+[
+179.9,
+155.7,
+0.0
+],
+[
+180.0,
+167.9,
+0.0
+],
+[
+180.0,
+180.0,
+0.0
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-71.1,
+-66.0
+],
+[
+249.9,
+198.0,
+92.7
+]
+],
+"size_mm": [
+250,
+269,
+159
+],
+"grams": 758,
+"stands": -66.0,
+"colours": [
+"blue",
+"green",
+"white"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/mountain_curve-01d29942.3mf?v=1bdd0ef8",
+"3mf_mirror": "files/mountain_curve-01d29942-mirror.3mf?v=4eabd6a6"
+},
+"hidden": false,
+"default_mirror": false,
+"faceted": [
+"green",
+"white"
+],
+"mesh": "pieces/mountain_curve-01d29942.glb?v=dc77b7de",
+"thumb": "thumbs/mountain_curve-01d29942.jpg?v=19c8d8db"
 },
 {
 "id": "rail_buffer-4e52fc8e",
@@ -14135,8 +14365,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_buffer-4e52fc8e.3mf?v=1d1c415f",
-"3mf_mirror": "files/rail_buffer-4e52fc8e-mirror.3mf?v=732dc7bb"
+"3mf": "files/rail_buffer-4e52fc8e.3mf?v=2737c13d",
+"3mf_mirror": "files/rail_buffer-4e52fc8e-mirror.3mf?v=c9377ecc"
 },
 "hidden": false,
 "default_mirror": false,
@@ -14259,8 +14489,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_adapter-8d45a602.3mf?v=e4cb7580",
-"3mf_mirror": "files/rail_adapter-8d45a602-mirror.3mf?v=e555feec"
+"3mf": "files/rail_adapter-8d45a602.3mf?v=281bfa16",
+"3mf_mirror": "files/rail_adapter-8d45a602-mirror.3mf?v=02640ca6"
 },
 "hidden": false,
 "default_mirror": false,
@@ -14383,8 +14613,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_adapter-a3e5ded6.3mf?v=5d9a1794",
-"3mf_mirror": "files/rail_adapter-a3e5ded6-mirror.3mf?v=2593b622"
+"3mf": "files/rail_adapter-a3e5ded6.3mf?v=dc943d3f",
+"3mf_mirror": "files/rail_adapter-a3e5ded6-mirror.3mf?v=81e1ec92"
 },
 "hidden": false,
 "default_mirror": false,
@@ -14553,8 +14783,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_curve-e569f4a7.3mf?v=538ad83a",
-"3mf_mirror": "files/brio_curve-e569f4a7-mirror.3mf?v=88d2a850"
+"3mf": "files/brio_curve-e569f4a7.3mf?v=92804c61",
+"3mf_mirror": "files/brio_curve-e569f4a7-mirror.3mf?v=8b94beca"
 },
 "hidden": false,
 "default_mirror": false,
@@ -14693,8 +14923,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_curve-4cfe7c3f.3mf?v=9d34e633",
-"3mf_mirror": "files/brio_curve-4cfe7c3f-mirror.3mf?v=e229b979"
+"3mf": "files/brio_curve-4cfe7c3f.3mf?v=60167809",
+"3mf_mirror": "files/brio_curve-4cfe7c3f-mirror.3mf?v=774d01c2"
 },
 "hidden": false,
 "default_mirror": false,
@@ -15001,8 +15231,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/level_crossing-eecfdd63.3mf?v=d5a0a339",
-"3mf_mirror": "files/level_crossing-eecfdd63-mirror.3mf?v=fcd85406"
+"3mf": "files/level_crossing-eecfdd63.3mf?v=2fe81502",
+"3mf_mirror": "files/level_crossing-eecfdd63-mirror.3mf?v=7923c426"
 },
 "hidden": false,
 "default_mirror": false,
@@ -15011,6 +15241,314 @@
 ],
 "mesh": "pieces/level_crossing-eecfdd63.glb?v=751afac4",
 "thumb": "thumbs/level_crossing-eecfdd63.jpg?v=bfb60f6b"
+},
+{
+"id": "crossing_gate-f368cb24",
+"name": "Crossing with barriers",
+"sys": "both",
+"type": "crossing",
+"size": "Barriers",
+"gen": "crossing_gate",
+"params": {
+"gates": "up"
+},
+"note": "Two barriers to swing by hand. Prints in one go, with the barriers in place",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+144.0,
+0.0,
+0.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+},
+{
+"name": "road_in",
+"pos": [
+72.0,
+-108.0,
+-7.2
+],
+"dir": [
+-0.0,
+-1.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "road_out",
+"pos": [
+72.0,
+108.0,
+-7.2
+],
+"dir": [
+0.0,
+1.0,
+0.0
+],
+"up": [
+0.0,
+-0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "brio",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.0,
+0.0,
+0.0
+],
+[
+24.0,
+0.0,
+0.0
+],
+[
+36.0,
+0.0,
+0.0
+],
+[
+48.0,
+0.0,
+0.0
+],
+[
+60.0,
+0.0,
+0.0
+],
+[
+72.0,
+0.0,
+0.0
+],
+[
+84.0,
+0.0,
+0.0
+],
+[
+96.0,
+0.0,
+0.0
+],
+[
+108.0,
+0.0,
+0.0
+],
+[
+120.0,
+0.0,
+0.0
+],
+[
+132.0,
+0.0,
+0.0
+],
+[
+144.0,
+0.0,
+0.0
+]
+]
+},
+{
+"a": "road_in",
+"b": "road_out",
+"kind": "hw",
+"p": [
+[
+72.0,
+-108.0,
+-7.2
+],
+[
+72.0,
+-95.9,
+-7.2
+],
+[
+72.0,
+-83.9,
+-7.2
+],
+[
+72.0,
+-71.8,
+-7.2
+],
+[
+72.0,
+-59.8,
+-5.6
+],
+[
+72.0,
+-48.0,
+-3.0
+],
+[
+72.0,
+-36.2,
+-0.7
+],
+[
+72.0,
+-24.1,
+0.0
+],
+[
+72.0,
+-12.1,
+0.0
+],
+[
+72.0,
+0.0,
+0.0
+],
+[
+72.0,
+12.1,
+0.0
+],
+[
+72.0,
+24.1,
+0.0
+],
+[
+72.0,
+36.2,
+-0.7
+],
+[
+72.0,
+48.0,
+-3.0
+],
+[
+72.0,
+59.8,
+-5.6
+],
+[
+72.0,
+71.8,
+-7.2
+],
+[
+72.0,
+83.9,
+-7.2
+],
+[
+72.0,
+95.9,
+-7.2
+],
+[
+72.0,
+108.0,
+-7.2
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-108.0,
+-12.0
+],
+[
+162.0,
+108.0,
+91.7
+]
+],
+"size_mm": [
+162,
+216,
+104
+],
+"grams": 154,
+"stands": -12.0,
+"colours": [
+"blue",
+"black",
+"green",
+"white"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/crossing_gate-f368cb24.3mf?v=e3115ff1",
+"3mf_mirror": "files/crossing_gate-f368cb24-mirror.3mf?v=51b5d85b"
+},
+"hidden": false,
+"default_mirror": false,
+"faceted": [],
+"mesh": "pieces/crossing_gate-f368cb24.glb?v=a4fe6b8c",
+"thumb": "thumbs/crossing_gate-f368cb24.jpg?v=16588f5d"
 },
 {
 "id": "junction_hall-a31b941c",
@@ -15406,7 +15944,7 @@
 "mirror_note": "its name lettering would read backwards; turn it around instead (join it by its other ends)",
 "personal": false,
 "files": {
-"3mf": "files/junction_hall-a31b941c.3mf?v=e195261e"
+"3mf": "files/junction_hall-a31b941c.3mf?v=3d6bb530"
 },
 "hidden": false,
 "default_mirror": false,
@@ -15805,7 +16343,7 @@
 "mirror_note": "its name lettering would read backwards; turn it around instead (join it by its other ends)",
 "personal": false,
 "files": {
-"3mf": "files/central_station-86156ae6.3mf?v=266eb71a"
+"3mf": "files/central_station-86156ae6.3mf?v=819f3f0d"
 },
 "hidden": false,
 "default_mirror": false,
@@ -16000,7 +16538,7 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_straight-6f5b6557.3mf?v=9da8a8a3"
+"3mf": "files/brio_straight-6f5b6557.3mf?v=9a6136e0"
 },
 "hidden": true,
 "default_mirror": false,
@@ -16165,7 +16703,7 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_straight-545feb7f.3mf?v=54beebc0"
+"3mf": "files/brio_straight-545feb7f.3mf?v=34ab6b68"
 },
 "hidden": true,
 "default_mirror": false,
@@ -16425,8 +16963,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_switch-235bfe87.3mf?v=62844ffb",
-"3mf_mirror": "files/brio_switch-235bfe87-mirror.3mf?v=16b50701"
+"3mf": "files/brio_switch-235bfe87.3mf?v=7957909a",
+"3mf_mirror": "files/brio_switch-235bfe87-mirror.3mf?v=005af609"
 },
 "hidden": true,
 "default_mirror": false,
@@ -16621,8 +17159,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_ascending-b5f2948d.3mf?v=dc9eb2cb",
-"3mf_mirror": "files/brio_ascending-b5f2948d-mirror.3mf?v=f80f1d36"
+"3mf": "files/brio_ascending-b5f2948d.3mf?v=af15b418",
+"3mf_mirror": "files/brio_ascending-b5f2948d-mirror.3mf?v=90095a2b"
 },
 "hidden": true,
 "default_mirror": false,
@@ -16817,8 +17355,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_overpass-0704b7b2.3mf?v=af75b3f1",
-"3mf_mirror": "files/brio_overpass-0704b7b2-mirror.3mf?v=1d14dcf6"
+"3mf": "files/brio_overpass-0704b7b2.3mf?v=0a70b75a",
+"3mf_mirror": "files/brio_overpass-0704b7b2-mirror.3mf?v=e882eb85"
 },
 "hidden": true,
 "default_mirror": false,
@@ -17013,8 +17551,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_ascending-5919407a.3mf?v=16ef0702",
-"3mf_mirror": "files/brio_ascending-5919407a-mirror.3mf?v=1be2ab46"
+"3mf": "files/brio_ascending-5919407a.3mf?v=279f9d5e",
+"3mf_mirror": "files/brio_ascending-5919407a-mirror.3mf?v=c8e7ebcc"
 },
 "hidden": true,
 "default_mirror": false,
@@ -17101,8 +17639,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_buffer-a5f4ce76.3mf?v=a48c04e9",
-"3mf_mirror": "files/brio_buffer-a5f4ce76-mirror.3mf?v=ce82060f"
+"3mf": "files/brio_buffer-a5f4ce76.3mf?v=86e3636b",
+"3mf_mirror": "files/brio_buffer-a5f4ce76-mirror.3mf?v=02140659"
 },
 "hidden": true,
 "default_mirror": false,
@@ -17292,8 +17830,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/viaduct-3a2c9b89.3mf?v=c9bcf89c",
-"3mf_mirror": "files/viaduct-3a2c9b89-mirror.3mf?v=deda26d9"
+"3mf": "files/viaduct-3a2c9b89.3mf?v=ff7ac8cc",
+"3mf_mirror": "files/viaduct-3a2c9b89-mirror.3mf?v=0e6b1af6"
 },
 "hidden": true,
 "default_mirror": false,
@@ -17483,8 +18021,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/viaduct-dad8ad8d.3mf?v=c13d23c2",
-"3mf_mirror": "files/viaduct-dad8ad8d-mirror.3mf?v=5192aff0"
+"3mf": "files/viaduct-dad8ad8d.3mf?v=7fefc831",
+"3mf_mirror": "files/viaduct-dad8ad8d-mirror.3mf?v=a108a2db"
 },
 "hidden": true,
 "default_mirror": false,
@@ -17864,8 +18402,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/viaduct-2777e46c.3mf?v=f2dc6bce",
-"3mf_mirror": "files/viaduct-2777e46c-mirror.3mf?v=7c7e4444"
+"3mf": "files/viaduct-2777e46c.3mf?v=8001c394",
+"3mf_mirror": "files/viaduct-2777e46c-mirror.3mf?v=e1abfde4"
 },
 "hidden": true,
 "default_mirror": false,
@@ -18080,8 +18618,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/viaduct-c1bb9519.3mf?v=1415f213",
-"3mf_mirror": "files/viaduct-c1bb9519-mirror.3mf?v=8c544e84"
+"3mf": "files/viaduct-c1bb9519.3mf?v=d4d5f665",
+"3mf_mirror": "files/viaduct-c1bb9519-mirror.3mf?v=e9747f43"
 },
 "hidden": true,
 "default_mirror": false,
@@ -18289,7 +18827,7 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/straight-1c61c2ab.3mf?v=a0f16d9a"
+"3mf": "files/straight-1c61c2ab.3mf?v=b41cafd3"
 },
 "hidden": true,
 "default_mirror": false,
@@ -18501,8 +19039,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/curve-78b76326.3mf?v=f0b6f381",
-"3mf_mirror": "files/curve-78b76326-mirror.3mf?v=69d6e8ec"
+"3mf": "files/curve-78b76326.3mf?v=eedfc5c0",
+"3mf_mirror": "files/curve-78b76326-mirror.3mf?v=425f0858"
 },
 "hidden": true,
 "default_mirror": false,
@@ -18675,7 +19213,7 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/straight-9d5e4e44.3mf?v=deecffa2"
+"3mf": "files/straight-9d5e4e44.3mf?v=f139a1f6"
 },
 "hidden": true,
 "default_mirror": false,
@@ -18846,8 +19384,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/girder_bridge-82f01ee8.3mf?v=37e7f031",
-"3mf_mirror": "files/girder_bridge-82f01ee8-mirror.3mf?v=f70d9bc9"
+"3mf": "files/girder_bridge-82f01ee8.3mf?v=908786bf",
+"3mf_mirror": "files/girder_bridge-82f01ee8-mirror.3mf?v=76324c8a"
 },
 "hidden": true,
 "default_mirror": false,

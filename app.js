@@ -114,7 +114,7 @@ function choose(lay, at, tile, size, hand) {      // the piece this shape means 
   const o = lay.options(sys, at, tile.of).filter(c => !tile.want || tile.want(c)), ok = o.filter(c => c.ok);
   if (!ok.length) return { why: o.length ? o.map(c => c.why) : ['none'], o };
   const want = size || sizeMem[sys + tile.id], flat = c => c.e.type.includes('climb') && c.e.type !== 'climb' ? 1 : 0;
-  const rank = c => (want && c.e.size === want && (!sizeMem[sys + tile.id + 't'] || sizeMem[sys + tile.id + 't'] === c.e.type) ? 0 : 10) + (['216', 'M', 'Straight', 'Parallel', 'Junction'].includes(c.e.size) ? 0 : 2) + flat(c) + (hand !== undefined ? (c.mirror === hand ? 0 : .5) : c.mirror === !!c.e.default_mirror ? 0 : .5) + (c.port === 'in' || c.port === 'road_in' ? 0 : .2);
+  const rank = c => (want && c.e.size === want && (!sizeMem[sys + tile.id + 't'] || sizeMem[sys + tile.id + 't'] === c.e.type) ? 0 : 10) + (['216', 'M', 'Straight', 'Parallel', 'Junction', 'Level'].includes(c.e.size) ? 0 : 2) + flat(c) + (hand !== undefined ? (c.mirror === hand ? 0 : .5) : c.mirror === !!c.e.default_mirror ? 0 : .5) + (c.port === 'in' || c.port === 'road_in' ? 0 : .2);
   return { c: ok.sort((a, b) => rank(a) - rank(b))[0] };
 }
 function put(c, at) {                             // place one piece; what already hangs on an inserted spot moves along

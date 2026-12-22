@@ -25,7 +25,7 @@ export function cards(CAT) {
   for (const s of ['road', 'rail']) { const b = out.find(c => c.sys === s && c.type === 'bridge'); if (b) out.push({ key: `${s}|over`, sys: s, type: 'over', size: '', vars: b.vars, name: 'Up and over', tile: 'over' }); }
   for (const c of out) {
     c.cat = CATS.findIndex(x => x[3].includes(c.type));
-    c.words = words([c.name, c.vars.map(e => e.name).join(' '), c.type, TAGS[c.type] || '', SYS[c.sys], c.size, SIZE[(c.size.match(/\b[SML]\b/) || [])[0]] || '', c.type === 'crossing' && c.sys === 'both' ? 'level railroad' : ''].join(' ')); c.nameWords = words(c.name); c.noteWords = words(c.vars.map(e => e.note || '').join(' '));
+    c.words = words([c.name, c.vars.map(e => e.name).join(' '), c.type, TAGS[c.type] || '', SYS[c.sys], c.size, SIZE[(c.size.match(/\b[SML]\b/) || [])[0]] || '', c.type === 'crossing' && c.sys === 'both' ? 'level railroad' : '', c.size === 'Barriers' ? 'barrier gate gates boom arm swing moving lever' : '', c.size === 'Mountain' ? 'peak summit arch alps' : ''].join(' ')); c.nameWords = words(c.name); c.noteWords = words(c.vars.map(e => e.note || '').join(' '));
   }
   const rank = c => { const t = CATS[c.cat]?.[3] || []; return c.cat * 100 + t.indexOf(c.type) * 10; };
   return out.sort((a, b) => rank(a) - rank(b));
