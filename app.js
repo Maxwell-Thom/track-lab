@@ -547,7 +547,7 @@ function drawPiece(e, placed, mirrored) {
     const on = (a, fn) => { const x = b.querySelector(`[data-a=${a}]`); if (x) x.onclick = fn; };
     on('f', () => shareFile('catalog/' + (dl || f['3mf']), e.name + (dl ? ' flipped' : ''))); on('m', () => shareFile('catalog/' + (dl ? f['3mf'] : f['3mf_mirror']), e.name + (dl ? '' : ' flipped')));
     on('try', () => tryAlone(e)); on('test', () => shareFile('catalog/' + f.test, e.name + ' test print')); on('add', () => addEntry(e, at)); b.querySelectorAll('[data-v]').forEach(x => x.onclick = () => drawPiece(kin.vars[+x.dataset.v]));
-  }, placed ? null : drawPieces);
+  }, placed ? null : () => drawPieces());
 }
 function addEntry(e) {
   closeSheet(); pcQ = ''; if (swapping) return swapTo({ id: '', label: e.name, of: x => x === e }); if (e.sys !== 'both' && e.sys !== sys) { sys = e.sys; const p = active && L.port(active.uid, active.port); if (!p || sysOf(p.kind) !== sys) active = pickEnd(sys); }
