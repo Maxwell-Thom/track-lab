@@ -96,7 +96,7 @@ export class View {
   mark(sel, bad) {
     this.sel = sel; this.bad = bad;
     for (const [u, o] of this.objs) {
-      const st = u === sel ? 1 : (bad && bad.has(u)) ? 2 : 0; if (o.userData.st === st) continue; o.userData.st = st;
+      const st = (sel instanceof Set ? sel.has(u) : u === sel) ? 1 : (bad && bad.has(u)) ? 2 : 0; if (o.userData.st === st) continue; o.userData.st = st;
       o.traverse(m => { if (!m.isMesh) return; const base = this.mat(m.name); if (!st) { m.material = base; return; } const k = m.name + st; m.material = this.mats[k] ||= Object.assign(base.clone(), { emissive: new THREE.Color(st === 1 ? 0xf26a1b : 0xe09a00), emissiveIntensity: st === 1 ? .38 : .3 }); });
     }
     this.dirty = true;

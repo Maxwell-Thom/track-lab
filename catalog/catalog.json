@@ -2,8 +2,8 @@
 "version": 2,
 "grid": 36,
 "cell": 5.0,
-"shapes": "shapes.json?v=97a031cb",
-"mech": "mech.json?v=5a5ea738",
+"shapes": "shapes.json?v=8b66a3a3",
+"mech": "mech.json?v=21ea138e",
 "filaments": {
 "blue": "#1E5AC8",
 "black": "#1C1C1E",
@@ -126,7 +126,7 @@
 40,
 15
 ],
-"grams": 12,
+"grams": 14,
 "stands": -4.8,
 "colours": [
 "black"
@@ -136,11 +136,12 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/straight-bf6cd36d.3mf?v=e623dd98"
+"3mf": "files/straight-bf6cd36d.3mf?v=a4e979e7"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
+"pull": 2,
 "mesh": "pieces/straight-bf6cd36d.glb?v=ea51c37a",
 "thumb": "thumbs/straight-bf6cd36d.jpg?v=8402ff20"
 },
@@ -274,7 +275,7 @@
 40,
 15
 ],
-"grams": 18,
+"grams": 21,
 "stands": -4.8,
 "colours": [
 "black"
@@ -284,12 +285,13 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/straight-844e472e.3mf?v=fa123fea"
+"3mf": "files/straight-844e472e.3mf?v=57085d4b"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
-"mesh": "pieces/straight-844e472e.glb?v=5ad4ca03",
+"pull": 2,
+"mesh": "pieces/straight-844e472e.glb?v=80e4a477",
 "thumb": "thumbs/straight-844e472e.jpg?v=d49059f8"
 },
 {
@@ -437,7 +439,7 @@
 40,
 15
 ],
-"grams": 23,
+"grams": 28,
 "stands": -4.8,
 "colours": [
 "black"
@@ -447,11 +449,12 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/straight-93e9acc4.3mf?v=3d8876d0"
+"3mf": "files/straight-93e9acc4.3mf?v=143e4339"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
+"pull": 2,
 "mesh": "pieces/straight-93e9acc4.glb?v=167e14e7",
 "thumb": "thumbs/straight-93e9acc4.jpg?v=8b8f6384"
 },
@@ -630,7 +633,7 @@
 40,
 15
 ],
-"grams": 35,
+"grams": 41,
 "stands": -4.8,
 "colours": [
 "black"
@@ -640,11 +643,12 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/straight-452dd2bb.3mf?v=2315509a"
+"3mf": "files/straight-452dd2bb.3mf?v=75152636"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
+"pull": 2,
 "mesh": "pieces/straight-452dd2bb.glb?v=3dc20e40",
 "thumb": "thumbs/straight-452dd2bb.jpg?v=0e67116a"
 },
@@ -837,7 +841,7 @@
 164,
 15
 ],
-"grams": 39,
+"grams": 46,
 "stands": -4.8,
 "colours": [
 "black"
@@ -847,12 +851,13 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/curve-2a8e4d9b.3mf?v=eb9f343f",
-"3mf_mirror": "files/curve-2a8e4d9b-mirror.3mf?v=d9d95987"
+"3mf": "files/curve-2a8e4d9b.3mf?v=c1bf8999",
+"3mf_mirror": "files/curve-2a8e4d9b-mirror.3mf?v=b1185097"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
+"pull": 2,
 "mesh": "pieces/curve-2a8e4d9b.glb?v=0ed5c79e",
 "thumb": "thumbs/curve-2a8e4d9b.jpg?v=cfcc50de"
 },
@@ -1065,7 +1070,7 @@
 200,
 15
 ],
-"grams": 48,
+"grams": 56,
 "stands": -4.8,
 "colours": [
 "black"
@@ -1075,12 +1080,13 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/curve-11c18dfb.3mf?v=9f8f2c7f",
-"3mf_mirror": "files/curve-11c18dfb-mirror.3mf?v=ed1c5197"
+"3mf": "files/curve-11c18dfb.3mf?v=e805097a",
+"3mf_mirror": "files/curve-11c18dfb-mirror.3mf?v=6e8d19bc"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
+"pull": 2,
 "mesh": "pieces/curve-11c18dfb.glb?v=9ffeeb3b",
 "thumb": "thumbs/curve-11c18dfb.jpg?v=2720daaa"
 },
@@ -1318,7 +1324,7 @@
 236,
 15
 ],
-"grams": 57,
+"grams": 67,
 "stands": -4.8,
 "colours": [
 "black"
@@ -1328,12 +1334,13 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/curve-69f0d369.3mf?v=6d61f8ad",
-"3mf_mirror": "files/curve-69f0d369-mirror.3mf?v=6ba6ecf1"
+"3mf": "files/curve-69f0d369.3mf?v=3d09638f",
+"3mf_mirror": "files/curve-69f0d369-mirror.3mf?v=090b06d0"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
+"pull": 2,
 "mesh": "pieces/curve-69f0d369.glb?v=6d86bbb7",
 "thumb": "thumbs/curve-69f0d369.jpg?v=6cd431fc"
 },
@@ -1496,7 +1503,7 @@
 97,
 15
 ],
-"grams": 28,
+"grams": 33,
 "stands": -4.8,
 "colours": [
 "black"
@@ -1506,12 +1513,13 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/curve-354969fe.3mf?v=64531093",
-"3mf_mirror": "files/curve-354969fe-mirror.3mf?v=676b5750"
+"3mf": "files/curve-354969fe.3mf?v=316a68b9",
+"3mf_mirror": "files/curve-354969fe-mirror.3mf?v=bda227d9"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
+"pull": 2,
 "mesh": "pieces/curve-354969fe.glb?v=511e19a3",
 "thumb": "thumbs/curve-354969fe.jpg?v=d340b84f"
 },
@@ -1725,7 +1733,7 @@
 112,
 15
 ],
-"grams": 49,
+"grams": 57,
 "stands": -4.8,
 "colours": [
 "black"
@@ -1735,12 +1743,13 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/s_bend-75a0b397.3mf?v=999f4f9b",
-"3mf_mirror": "files/s_bend-75a0b397-mirror.3mf?v=d6406494"
+"3mf": "files/s_bend-75a0b397.3mf?v=5362f68c",
+"3mf_mirror": "files/s_bend-75a0b397-mirror.3mf?v=85aa9a1f"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
+"pull": 2,
 "mesh": "pieces/s_bend-75a0b397.glb?v=7f4ede11",
 "thumb": "thumbs/s_bend-75a0b397.jpg?v=e0347c39"
 },
@@ -2097,15 +2106,15 @@
 [
 288.0,
 92.0,
-10.2
+11.8
 ]
 ],
 "size_mm": [
 288,
 112,
-15
+17
 ],
-"grams": 76,
+"grams": 92,
 "stands": -4.8,
 "colours": [
 "black",
@@ -2116,15 +2125,16 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_fork-18aabaee.3mf?v=d583678e",
-"3mf_mirror": "files/road_fork-18aabaee-mirror.3mf?v=44bae091"
+"3mf": "files/road_fork-18aabaee.3mf?v=df99b712",
+"3mf_mirror": "files/road_fork-18aabaee-mirror.3mf?v=651eeed1"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
+"pull": 3,
 "mech": true,
-"mesh": "pieces/road_fork-18aabaee.glb?v=d23665eb",
-"thumb": "thumbs/road_fork-18aabaee.jpg?v=a5d728db"
+"mesh": "pieces/road_fork-18aabaee.glb?v=63d185fd",
+"thumb": "thumbs/road_fork-18aabaee.jpg?v=3a858547"
 },
 {
 "id": "road_fork-16f9b876",
@@ -2394,15 +2404,15 @@
 [
 216.0,
 77.4,
-10.2
+11.8
 ]
 ],
 "size_mm": [
 216,
 97,
-15
+17
 ],
-"grams": 46,
+"grams": 57,
 "stands": -4.8,
 "colours": [
 "black",
@@ -2413,15 +2423,16 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_fork-16f9b876.3mf?v=3634f7f7",
-"3mf_mirror": "files/road_fork-16f9b876-mirror.3mf?v=1f11d1fd"
+"3mf": "files/road_fork-16f9b876.3mf?v=c6b7b656",
+"3mf_mirror": "files/road_fork-16f9b876-mirror.3mf?v=a3f976ea"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
+"pull": 3,
 "mech": true,
-"mesh": "pieces/road_fork-16f9b876.glb?v=07799152",
-"thumb": "thumbs/road_fork-16f9b876.jpg?v=b5cd9248"
+"mesh": "pieces/road_fork-16f9b876.glb?v=d91f5418",
+"thumb": "thumbs/road_fork-16f9b876.jpg?v=1b7d9d66"
 },
 {
 "id": "road_crossing-d35a0a5d",
@@ -2679,7 +2690,7 @@
 144,
 15
 ],
-"grams": 39,
+"grams": 46,
 "stands": -4.8,
 "colours": [
 "black"
@@ -2689,12 +2700,13 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_crossing-d35a0a5d.3mf?v=ac00925e",
-"3mf_mirror": "files/road_crossing-d35a0a5d-mirror.3mf?v=aa73662a"
+"3mf": "files/road_crossing-d35a0a5d.3mf?v=1dfe995d",
+"3mf_mirror": "files/road_crossing-d35a0a5d-mirror.3mf?v=f3c68662"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
+"pull": 4,
 "mesh": "pieces/road_crossing-d35a0a5d.glb?v=e8bba829",
 "thumb": "thumbs/road_crossing-d35a0a5d.jpg?v=1a20550f"
 },
@@ -2879,7 +2891,7 @@
 40,
 59
 ],
-"grams": 58,
+"grams": 65,
 "stands": -4.8,
 "colours": [
 "black"
@@ -2889,14 +2901,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_track-93a0d08a.3mf?v=fe9be1cd",
-"3mf_mirror": "files/road_track-93a0d08a-mirror.3mf?v=538b6dd0"
+"3mf": "files/road_track-93a0d08a.3mf?v=480abbfc",
+"3mf_mirror": "files/road_track-93a0d08a-mirror.3mf?v=de7c1f7c"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
-"mesh": "pieces/road_track-93a0d08a.glb?v=a6b63c94",
-"thumb": "thumbs/road_track-93a0d08a.jpg?v=58d7d4ea"
+"pull": 2,
+"mesh": "pieces/road_track-93a0d08a.glb?v=6e7a16f0",
+"thumb": "thumbs/road_track-93a0d08a.jpg?v=fd448fa0"
 },
 {
 "id": "road_track-8bffe555",
@@ -3079,7 +3092,7 @@
 40,
 103
 ],
-"grams": 100,
+"grams": 112,
 "stands": -48.8,
 "colours": [
 "black"
@@ -3089,14 +3102,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_track-8bffe555.3mf?v=34a3eff7",
-"3mf_mirror": "files/road_track-8bffe555-mirror.3mf?v=5b2ce853"
+"3mf": "files/road_track-8bffe555.3mf?v=d52bdea8",
+"3mf_mirror": "files/road_track-8bffe555-mirror.3mf?v=6175a7c7"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
-"mesh": "pieces/road_track-8bffe555.glb?v=710b4fc0",
-"thumb": "thumbs/road_track-8bffe555.jpg?v=c31bd9c1"
+"pull": 2,
+"mesh": "pieces/road_track-8bffe555.glb?v=36431731",
+"thumb": "thumbs/road_track-8bffe555.jpg?v=e1ede745"
 },
 {
 "id": "road_track-d49964f7",
@@ -3314,7 +3328,7 @@
 214,
 59
 ],
-"grams": 74,
+"grams": 84,
 "stands": -4.8,
 "colours": [
 "black"
@@ -3324,14 +3338,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_track-d49964f7.3mf?v=f8eb1b09",
-"3mf_mirror": "files/road_track-d49964f7-mirror.3mf?v=9f4fdf33"
+"3mf": "files/road_track-d49964f7.3mf?v=fdd39b73",
+"3mf_mirror": "files/road_track-d49964f7-mirror.3mf?v=ab1690ca"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
-"mesh": "pieces/road_track-d49964f7.glb?v=f053761e",
-"thumb": "thumbs/road_track-d49964f7.jpg?v=d579167e"
+"pull": 2,
+"mesh": "pieces/road_track-d49964f7.glb?v=56172c45",
+"thumb": "thumbs/road_track-d49964f7.jpg?v=83291bb3"
 },
 {
 "id": "road_track-177391a8",
@@ -3549,7 +3564,7 @@
 200,
 103
 ],
-"grams": 163,
+"grams": 181,
 "stands": -48.8,
 "colours": [
 "black"
@@ -3559,13 +3574,14 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_track-177391a8.3mf?v=1e48fec9",
-"3mf_mirror": "files/road_track-177391a8-mirror.3mf?v=71c51485"
+"3mf": "files/road_track-177391a8.3mf?v=f578b905",
+"3mf_mirror": "files/road_track-177391a8-mirror.3mf?v=ae70d5ac"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
-"mesh": "pieces/road_track-177391a8.glb?v=94aca082",
+"pull": 2,
+"mesh": "pieces/road_track-177391a8.glb?v=661598a7",
 "thumb": "thumbs/road_track-177391a8.jpg?v=03a1f57c"
 },
 {
@@ -3689,7 +3705,7 @@
 40,
 103
 ],
-"grams": 49,
+"grams": 55,
 "stands": -92.8,
 "colours": [
 "black"
@@ -3699,14 +3715,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_track-76296f44.3mf?v=80f76676",
-"3mf_mirror": "files/road_track-76296f44-mirror.3mf?v=415f2d19"
+"3mf": "files/road_track-76296f44.3mf?v=8b062a63",
+"3mf_mirror": "files/road_track-76296f44-mirror.3mf?v=0db17468"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
-"mesh": "pieces/road_track-76296f44.glb?v=e249da55",
-"thumb": "thumbs/road_track-76296f44.jpg?v=7a0fae4d"
+"pull": 2,
+"mesh": "pieces/road_track-76296f44.glb?v=7f762e67",
+"thumb": "thumbs/road_track-76296f44.jpg?v=fab5b210"
 },
 {
 "id": "road_track-9cd9724b",
@@ -3844,7 +3861,7 @@
 40,
 103
 ],
-"grams": 70,
+"grams": 78,
 "stands": -92.8,
 "colours": [
 "black"
@@ -3854,14 +3871,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_track-9cd9724b.3mf?v=e24ddec8",
-"3mf_mirror": "files/road_track-9cd9724b-mirror.3mf?v=bd8b92c7"
+"3mf": "files/road_track-9cd9724b.3mf?v=e4684808",
+"3mf_mirror": "files/road_track-9cd9724b-mirror.3mf?v=d9b95937"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
-"mesh": "pieces/road_track-9cd9724b.glb?v=ed3a6e79",
-"thumb": "thumbs/road_track-9cd9724b.jpg?v=efe9ea2b"
+"pull": 2,
+"mesh": "pieces/road_track-9cd9724b.glb?v=0bd5d147",
+"thumb": "thumbs/road_track-9cd9724b.jpg?v=0b541a84"
 },
 {
 "id": "road_track-de5413dd",
@@ -4014,7 +4032,7 @@
 40,
 103
 ],
-"grams": 84,
+"grams": 94,
 "stands": -92.8,
 "colours": [
 "black"
@@ -4024,14 +4042,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_track-de5413dd.3mf?v=a2ebf13d",
-"3mf_mirror": "files/road_track-de5413dd-mirror.3mf?v=cf579e55"
+"3mf": "files/road_track-de5413dd.3mf?v=5d6eb597",
+"3mf_mirror": "files/road_track-de5413dd-mirror.3mf?v=5f52bf4f"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
-"mesh": "pieces/road_track-de5413dd.glb?v=c1c5cb12",
-"thumb": "thumbs/road_track-de5413dd.jpg?v=4c2eeab4"
+"pull": 2,
+"mesh": "pieces/road_track-de5413dd.glb?v=28c0c259",
+"thumb": "thumbs/road_track-de5413dd.jpg?v=bc60d8bf"
 },
 {
 "id": "road_track-e7f672aa",
@@ -4214,7 +4233,7 @@
 40,
 103
 ],
-"grams": 111,
+"grams": 125,
 "stands": -92.8,
 "colours": [
 "black"
@@ -4224,14 +4243,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_track-e7f672aa.3mf?v=dc9ac13d",
-"3mf_mirror": "files/road_track-e7f672aa-mirror.3mf?v=0aedaa91"
+"3mf": "files/road_track-e7f672aa.3mf?v=6f2730e9",
+"3mf_mirror": "files/road_track-e7f672aa-mirror.3mf?v=c1637979"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
-"mesh": "pieces/road_track-e7f672aa.glb?v=c024cce9",
-"thumb": "thumbs/road_track-e7f672aa.jpg?v=f61401f0"
+"pull": 2,
+"mesh": "pieces/road_track-e7f672aa.glb?v=0460cca3",
+"thumb": "thumbs/road_track-e7f672aa.jpg?v=54a95e45"
 },
 {
 "id": "road_track-64cf6729",
@@ -4424,7 +4444,7 @@
 164,
 103
 ],
-"grams": 149,
+"grams": 166,
 "stands": -92.8,
 "colours": [
 "black"
@@ -4434,14 +4454,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_track-64cf6729.3mf?v=23f37c6b",
-"3mf_mirror": "files/road_track-64cf6729-mirror.3mf?v=dc7cdba0"
+"3mf": "files/road_track-64cf6729.3mf?v=b0ff9a73",
+"3mf_mirror": "files/road_track-64cf6729-mirror.3mf?v=180365aa"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
-"mesh": "pieces/road_track-64cf6729.glb?v=b65e5b51",
-"thumb": "thumbs/road_track-64cf6729.jpg?v=489c98ca"
+"pull": 2,
+"mesh": "pieces/road_track-64cf6729.glb?v=b1b46d7a",
+"thumb": "thumbs/road_track-64cf6729.jpg?v=3a8be986"
 },
 {
 "id": "road_track-e81f4ac3",
@@ -4654,7 +4675,7 @@
 200,
 103
 ],
-"grams": 183,
+"grams": 203,
 "stands": -92.8,
 "colours": [
 "black"
@@ -4664,13 +4685,14 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_track-e81f4ac3.3mf?v=b3463ce4",
-"3mf_mirror": "files/road_track-e81f4ac3-mirror.3mf?v=fa6cbfe9"
+"3mf": "files/road_track-e81f4ac3.3mf?v=b76948e4",
+"3mf_mirror": "files/road_track-e81f4ac3-mirror.3mf?v=13612daa"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
-"mesh": "pieces/road_track-e81f4ac3.glb?v=8b8f729f",
+"pull": 2,
+"mesh": "pieces/road_track-e81f4ac3.glb?v=e8b7e983",
 "thumb": "thumbs/road_track-e81f4ac3.jpg?v=15a5778c"
 },
 {
@@ -4909,7 +4931,7 @@
 236,
 103
 ],
-"grams": 217,
+"grams": 240,
 "stands": -92.8,
 "colours": [
 "black"
@@ -4919,13 +4941,14 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/road_track-c3af0fa5.3mf?v=97a29318",
-"3mf_mirror": "files/road_track-c3af0fa5-mirror.3mf?v=c19eae90"
+"3mf": "files/road_track-c3af0fa5.3mf?v=817dd437",
+"3mf_mirror": "files/road_track-c3af0fa5-mirror.3mf?v=33b5e662"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
-"mesh": "pieces/road_track-c3af0fa5.glb?v=3bbfd69f",
+"pull": 2,
+"mesh": "pieces/road_track-c3af0fa5.glb?v=f00affc8",
 "thumb": "thumbs/road_track-c3af0fa5.jpg?v=4e1dbd59"
 },
 {
@@ -4939,9 +4962,11 @@
 "length": 216,
 "base": 92.8,
 "girder": 18.0,
-"pier": 46
+"pier": 46,
+"flat": 18.0,
+"shift": 0.0
 },
-"note": "Solid girders on stone piers, a train fits under",
+"note": "A stone arch under solid girders, a train fits under",
 "ports": [
 {
 "name": "in",
@@ -5105,7 +5130,7 @@
 75,
 111
 ],
-"grams": 234,
+"grams": 284,
 "stands": -92.8,
 "colours": [
 "green",
@@ -5116,14 +5141,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/girder_bridge-e14abc0f.3mf?v=a07941a3",
-"3mf_mirror": "files/girder_bridge-e14abc0f-mirror.3mf?v=dd41ef64"
+"3mf": "files/girder_bridge-e14abc0f.3mf?v=b23b987d",
+"3mf_mirror": "files/girder_bridge-e14abc0f-mirror.3mf?v=a788aeac"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
-"mesh": "pieces/girder_bridge-e14abc0f.glb?v=272ed3ed",
-"thumb": "thumbs/girder_bridge-e14abc0f.jpg?v=8c6c50a1"
+"pull": 2,
+"mesh": "pieces/girder_bridge-e14abc0f.glb?v=dc73a1bd",
+"thumb": "thumbs/girder_bridge-e14abc0f.jpg?v=c862a531"
 },
 {
 "id": "lift_bridge-62ba1b44",
@@ -5442,7 +5468,7 @@
 162,
 161
 ],
-"grams": 420,
+"grams": 467,
 "stands": -92.8,
 "colours": [
 "blue",
@@ -5455,16 +5481,17 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/lift_bridge-62ba1b44.3mf?v=ef1da681",
-"3mf_mirror": "files/lift_bridge-62ba1b44-mirror.3mf?v=0d74c8c4",
-"test": "files/lift_bridge-test.3mf?v=277a716a"
+"3mf": "files/lift_bridge-62ba1b44.3mf?v=fc6ebd3d",
+"3mf_mirror": "files/lift_bridge-62ba1b44-mirror.3mf?v=8abce467",
+"test": "files/lift_bridge-test.3mf?v=d4251718"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
+"pull": 2,
 "mech": true,
-"mesh": "pieces/lift_bridge-62ba1b44.glb?v=194fce26",
-"thumb": "thumbs/lift_bridge-62ba1b44.jpg?v=391cf952"
+"mesh": "pieces/lift_bridge-62ba1b44.glb?v=4dd2f585",
+"thumb": "thumbs/lift_bridge-62ba1b44.jpg?v=8a5cb38f"
 },
 {
 "id": "rock_tunnel-d5a19fe6",
@@ -5485,7 +5512,8 @@
 "side": "right",
 "window": true,
 "trees": 2,
-"seed": 11
+"seed": 11,
+"line": "road"
 },
 "note": "On the floor, with a window to reach in",
 "ports": [
@@ -5637,7 +5665,7 @@
 "bounds": [
 [
 0.0,
--65.7,
+-68.0,
 -4.8
 ],
 [
@@ -5648,10 +5676,10 @@
 ],
 "size_mm": [
 216,
-137,
+139,
 129
 ],
-"grams": 338,
+"grams": 421,
 "stands": -4.8,
 "colours": [
 "black",
@@ -5663,8 +5691,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-d5a19fe6.3mf?v=cbc3afef",
-"3mf_mirror": "files/rock_tunnel-d5a19fe6-mirror.3mf?v=ecde54eb"
+"3mf": "files/rock_tunnel-d5a19fe6.3mf?v=4781db2f",
+"3mf_mirror": "files/rock_tunnel-d5a19fe6-mirror.3mf?v=67e74c97"
 },
 "hidden": false,
 "default_mirror": false,
@@ -5672,8 +5700,250 @@
 "green",
 "white"
 ],
-"mesh": "pieces/rock_tunnel-d5a19fe6.glb?v=91b76292",
-"thumb": "thumbs/rock_tunnel-d5a19fe6.jpg?v=367e4fef"
+"pull": 2,
+"mesh": "pieces/rock_tunnel-d5a19fe6.glb?v=052896d7",
+"thumb": "thumbs/rock_tunnel-d5a19fe6.jpg?v=41eabd0d"
+},
+{
+"id": "rock_tunnel-01c3d563",
+"name": "Rock tunnel curve",
+"sys": "road",
+"type": "tunnel",
+"size": "Curve M",
+"gen": "rock_tunnel",
+"params": {
+"length": 229.0,
+"base": 4.8,
+"rise": 0,
+"grade_in": 0,
+"grade_out": 0,
+"radius": 146,
+"angle": 90,
+"turn": "left",
+"side": "left",
+"window": true,
+"trees": 2,
+"seed": 11,
+"line": "road"
+},
+"note": "On the floor, turning",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+180.001,
+180.001,
+0.0
+],
+"dir": [
+-0.0,
+1.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "hw",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.4,
+0.0,
+0.0
+],
+[
+24.8,
+0.0,
+0.0
+],
+[
+37.2,
+0.0,
+0.0
+],
+[
+49.5,
+0.8,
+0.0
+],
+[
+61.8,
+2.7,
+0.0
+],
+[
+73.8,
+5.5,
+0.0
+],
+[
+85.6,
+9.4,
+0.0
+],
+[
+97.0,
+14.3,
+0.0
+],
+[
+107.9,
+20.1,
+0.0
+],
+[
+118.3,
+26.8,
+0.0
+],
+[
+128.1,
+34.4,
+0.0
+],
+[
+137.2,
+42.8,
+0.0
+],
+[
+145.6,
+51.9,
+0.0
+],
+[
+153.2,
+61.7,
+0.0
+],
+[
+159.9,
+72.1,
+0.0
+],
+[
+165.7,
+83.0,
+0.0
+],
+[
+170.6,
+94.4,
+0.0
+],
+[
+174.5,
+106.2,
+0.0
+],
+[
+177.3,
+118.2,
+0.0
+],
+[
+179.2,
+130.5,
+0.0
+],
+[
+180.0,
+142.8,
+0.0
+],
+[
+180.0,
+155.2,
+0.0
+],
+[
+180.0,
+167.6,
+0.0
+],
+[
+180.0,
+180.0,
+0.0
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-72.5,
+-4.8
+],
+[
+248.0,
+180.0,
+124.6
+]
+],
+"size_mm": [
+248,
+252,
+129
+],
+"grams": 646,
+"stands": -4.8,
+"colours": [
+"black",
+"green",
+"white"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/rock_tunnel-01c3d563.3mf?v=9af414b5",
+"3mf_mirror": "files/rock_tunnel-01c3d563-mirror.3mf?v=34165801"
+},
+"hidden": false,
+"default_mirror": true,
+"faceted": [
+"green",
+"white"
+],
+"pull": 2,
+"mesh": "pieces/rock_tunnel-01c3d563.glb?v=afed9125",
+"thumb": "thumbs/rock_tunnel-01c3d563.jpg?v=8c00c6a3"
 },
 {
 "id": "rock_tunnel-83f68c5e",
@@ -5694,7 +5964,8 @@
 "side": "right",
 "window": true,
 "trees": 2,
-"seed": 11
+"seed": 11,
+"line": "road"
 },
 "note": "Bridge height to half way",
 "ports": [
@@ -5852,15 +6123,15 @@
 [
 218.9,
 71.6,
-116.5
+81.6
 ]
 ],
 "size_mm": [
 219,
 140,
-209
+174
 ],
-"grams": 723,
+"grams": 801,
 "stands": -92.8,
 "colours": [
 "black",
@@ -5872,8 +6143,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-83f68c5e.3mf?v=a02671fa",
-"3mf_mirror": "files/rock_tunnel-83f68c5e-mirror.3mf?v=a6b5c56c"
+"3mf": "files/rock_tunnel-83f68c5e.3mf?v=17b82f26",
+"3mf_mirror": "files/rock_tunnel-83f68c5e-mirror.3mf?v=db0ac72d"
 },
 "hidden": false,
 "default_mirror": false,
@@ -5881,8 +6152,9 @@
 "green",
 "white"
 ],
-"mesh": "pieces/rock_tunnel-83f68c5e.glb?v=e1832545",
-"thumb": "thumbs/rock_tunnel-83f68c5e.jpg?v=696cbf99"
+"pull": 2,
+"mesh": "pieces/rock_tunnel-83f68c5e.glb?v=e0973b0f",
+"thumb": "thumbs/rock_tunnel-83f68c5e.jpg?v=3b1b2340"
 },
 {
 "id": "rock_tunnel-460e15d0",
@@ -5903,7 +6175,8 @@
 "side": "right",
 "window": true,
 "trees": 2,
-"seed": 11
+"seed": 11,
+"line": "road"
 },
 "note": "Half way to the floor",
 "ports": [
@@ -6061,15 +6334,15 @@
 [
 216.0,
 73.1,
-98.1
+66.6
 ]
 ],
 "size_mm": [
 230,
 140,
-147
+115
 ],
-"grams": 455,
+"grams": 518,
 "stands": -48.8,
 "colours": [
 "black",
@@ -6081,8 +6354,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-460e15d0.3mf?v=c4f12ca5",
-"3mf_mirror": "files/rock_tunnel-460e15d0-mirror.3mf?v=ac87dd01"
+"3mf": "files/rock_tunnel-460e15d0.3mf?v=941e75ef",
+"3mf_mirror": "files/rock_tunnel-460e15d0-mirror.3mf?v=64078d26"
 },
 "hidden": false,
 "default_mirror": false,
@@ -6090,8 +6363,9 @@
 "green",
 "white"
 ],
-"mesh": "pieces/rock_tunnel-460e15d0.glb?v=029edc7d",
-"thumb": "thumbs/rock_tunnel-460e15d0.jpg?v=9ca33cec"
+"pull": 2,
+"mesh": "pieces/rock_tunnel-460e15d0.glb?v=aeab6100",
+"thumb": "thumbs/rock_tunnel-460e15d0.jpg?v=7cf278a0"
 },
 {
 "id": "rock_tunnel-0b81f57f",
@@ -6112,7 +6386,8 @@
 "side": "left",
 "window": true,
 "trees": 2,
-"seed": 11
+"seed": 11,
+"line": "road"
 },
 "note": "Bridge height to half way, turning",
 "ports": [
@@ -6305,15 +6580,15 @@
 [
 249.1,
 182.9,
-121.1
+84.4
 ]
 ],
 "size_mm": [
 249,
 254,
-214
+177
 ],
-"grams": 1073,
+"grams": 1202,
 "stands": -92.8,
 "colours": [
 "black",
@@ -6325,8 +6600,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-0b81f57f.3mf?v=05ea1faa",
-"3mf_mirror": "files/rock_tunnel-0b81f57f-mirror.3mf?v=f252af11"
+"3mf": "files/rock_tunnel-0b81f57f.3mf?v=34da2f83",
+"3mf_mirror": "files/rock_tunnel-0b81f57f-mirror.3mf?v=68aa6944"
 },
 "hidden": false,
 "default_mirror": true,
@@ -6334,8 +6609,9 @@
 "green",
 "white"
 ],
-"mesh": "pieces/rock_tunnel-0b81f57f.glb?v=ff68bae5",
-"thumb": "thumbs/rock_tunnel-0b81f57f.jpg?v=13395292"
+"pull": 2,
+"mesh": "pieces/rock_tunnel-0b81f57f.glb?v=a1beb4b1",
+"thumb": "thumbs/rock_tunnel-0b81f57f.jpg?v=c552c7dc"
 },
 {
 "id": "rock_tunnel-b81d942c",
@@ -6356,7 +6632,8 @@
 "side": "left",
 "window": true,
 "trees": 2,
-"seed": 11
+"seed": 11,
+"line": "road"
 },
 "note": "Half way to the floor, turning",
 "ports": [
@@ -6557,7 +6834,7 @@
 251,
 151
 ],
-"grams": 666,
+"grams": 770,
 "stands": -48.8,
 "colours": [
 "black",
@@ -6569,8 +6846,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rock_tunnel-b81d942c.3mf?v=487fd0c0",
-"3mf_mirror": "files/rock_tunnel-b81d942c-mirror.3mf?v=e1fb3781"
+"3mf": "files/rock_tunnel-b81d942c.3mf?v=e6bd32ee",
+"3mf_mirror": "files/rock_tunnel-b81d942c-mirror.3mf?v=9111f65a"
 },
 "hidden": false,
 "default_mirror": true,
@@ -6578,8 +6855,1377 @@
 "green",
 "white"
 ],
-"mesh": "pieces/rock_tunnel-b81d942c.glb?v=b0a48312",
-"thumb": "thumbs/rock_tunnel-b81d942c.jpg?v=6bc49c05"
+"pull": 2,
+"mesh": "pieces/rock_tunnel-b81d942c.glb?v=b0b88729",
+"thumb": "thumbs/rock_tunnel-b81d942c.jpg?v=893c99e2"
+},
+{
+"id": "cliff_road-412102ac",
+"name": "Cliff road, floor",
+"sys": "road",
+"type": "cliff",
+"size": "216",
+"gen": "cliff_road",
+"params": {
+"length": 216,
+"base": 4.8,
+"side": "left",
+"radius": 0.0,
+"angle": 0.0,
+"turn": "left",
+"waterfall": true,
+"trees": 3,
+"seed": 7,
+"line": "road",
+"rise": 0.0,
+"grade_in": 0.0,
+"grade_out": 0.0
+},
+"note": "On the floor: rock wall, waterfall, pines",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+216.0,
+0.0,
+0.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+-0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "hw",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.0,
+0.0,
+0.0
+],
+[
+24.0,
+0.0,
+0.0
+],
+[
+36.0,
+0.0,
+0.0
+],
+[
+48.0,
+0.0,
+0.0
+],
+[
+60.0,
+0.0,
+0.0
+],
+[
+72.0,
+0.0,
+0.0
+],
+[
+84.0,
+0.0,
+0.0
+],
+[
+96.0,
+0.0,
+0.0
+],
+[
+108.0,
+0.0,
+0.0
+],
+[
+120.0,
+0.0,
+0.0
+],
+[
+132.0,
+0.0,
+0.0
+],
+[
+144.0,
+0.0,
+0.0
+],
+[
+156.0,
+0.0,
+0.0
+],
+[
+168.0,
+0.0,
+0.0
+],
+[
+180.0,
+0.0,
+0.0
+],
+[
+192.0,
+0.0,
+0.0
+],
+[
+204.0,
+0.0,
+0.0
+],
+[
+216.0,
+0.0,
+0.0
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-57.5,
+-4.8
+],
+[
+216.0,
+88.6,
+80.7
+]
+],
+"size_mm": [
+216,
+146,
+86
+],
+"grams": 276,
+"stands": -4.8,
+"colours": [
+"blue",
+"black",
+"green",
+"white"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/cliff_road-412102ac.3mf?v=a5e84537",
+"3mf_mirror": "files/cliff_road-412102ac-mirror.3mf?v=635f1f06"
+},
+"hidden": false,
+"default_mirror": false,
+"faceted": [
+"green",
+"white"
+],
+"pull": 2,
+"mesh": "pieces/cliff_road-412102ac.glb?v=4c6a20a3",
+"thumb": "thumbs/cliff_road-412102ac.jpg?v=cb7a83f5"
+},
+{
+"id": "cliff_road-523a898b",
+"name": "Cliff road curve, floor",
+"sys": "road",
+"type": "cliff",
+"size": "Curve M",
+"gen": "cliff_road",
+"params": {
+"length": 216.0,
+"base": 4.8,
+"side": "right",
+"radius": 146,
+"angle": 90,
+"turn": "left",
+"waterfall": true,
+"trees": 3,
+"seed": 7,
+"line": "road",
+"rise": 0.0,
+"grade_in": 0.0,
+"grade_out": 0.0
+},
+"note": "On the floor, rock on the outside",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+180.001,
+180.001,
+0.0
+],
+"dir": [
+-0.0,
+1.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "hw",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.4,
+0.0,
+0.0
+],
+[
+24.8,
+0.0,
+0.0
+],
+[
+37.2,
+0.0,
+0.0
+],
+[
+49.5,
+0.8,
+0.0
+],
+[
+61.8,
+2.7,
+0.0
+],
+[
+73.8,
+5.5,
+0.0
+],
+[
+85.6,
+9.4,
+0.0
+],
+[
+97.0,
+14.3,
+0.0
+],
+[
+107.9,
+20.1,
+0.0
+],
+[
+118.3,
+26.8,
+0.0
+],
+[
+128.1,
+34.4,
+0.0
+],
+[
+137.2,
+42.8,
+0.0
+],
+[
+145.6,
+51.9,
+0.0
+],
+[
+153.2,
+61.7,
+0.0
+],
+[
+159.9,
+72.1,
+0.0
+],
+[
+165.7,
+83.0,
+0.0
+],
+[
+170.6,
+94.4,
+0.0
+],
+[
+174.5,
+106.2,
+0.0
+],
+[
+177.3,
+118.2,
+0.0
+],
+[
+179.2,
+130.5,
+0.0
+],
+[
+180.0,
+142.8,
+0.0
+],
+[
+180.0,
+155.2,
+0.0
+],
+[
+180.0,
+167.6,
+0.0
+],
+[
+180.0,
+180.0,
+0.0
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-85.1,
+-4.8
+],
+[
+264.7,
+180.0,
+84.4
+]
+],
+"size_mm": [
+265,
+265,
+89
+],
+"grams": 419,
+"stands": -4.8,
+"colours": [
+"blue",
+"black",
+"green",
+"white"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/cliff_road-523a898b.3mf?v=82187701",
+"3mf_mirror": "files/cliff_road-523a898b-mirror.3mf?v=bd0697ac"
+},
+"hidden": false,
+"default_mirror": true,
+"faceted": [
+"green",
+"white"
+],
+"pull": 2,
+"mesh": "pieces/cliff_road-523a898b.glb?v=7ecca20d",
+"thumb": "thumbs/cliff_road-523a898b.jpg?v=56c027bd"
+},
+{
+"id": "cliff_road-9b409d9c",
+"name": "Cliff road climb, low half",
+"sys": "road",
+"type": "cliff climb",
+"size": "Straight",
+"gen": "cliff_road",
+"params": {
+"length": 216,
+"base": 4.8,
+"side": "left",
+"radius": 0.0,
+"angle": 0.0,
+"turn": "left",
+"waterfall": true,
+"trees": 3,
+"seed": 7,
+"line": "road",
+"rise": 44,
+"grade_in": 0.0,
+"grade_out": 0.29
+},
+"note": "Floor to half way, along the rock",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+216.0,
+0.0,
+44.0
+],
+"dir": [
+0.96043,
+0.0,
+0.27852
+],
+"up": [
+-0.27852,
+-0.0,
+0.96043
+],
+"kind": "hw",
+"gender": null
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "hw",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.3,
+0.0,
+0.0
+],
+[
+24.7,
+0.0,
+0.0
+],
+[
+37.0,
+0.0,
+0.0
+],
+[
+49.3,
+0.0,
+0.6
+],
+[
+61.5,
+0.0,
+1.9
+],
+[
+73.7,
+0.0,
+3.8
+],
+[
+85.8,
+0.0,
+6.2
+],
+[
+97.8,
+0.0,
+9.0
+],
+[
+109.7,
+0.0,
+12.2
+],
+[
+121.6,
+0.0,
+15.6
+],
+[
+133.4,
+0.0,
+19.1
+],
+[
+145.1,
+0.0,
+22.8
+],
+[
+156.9,
+0.0,
+26.5
+],
+[
+168.7,
+0.0,
+30.2
+],
+[
+180.5,
+0.0,
+33.7
+],
+[
+192.3,
+0.0,
+37.1
+],
+[
+204.2,
+0.0,
+40.6
+],
+[
+216.0,
+0.0,
+44.0
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-67.2,
+-4.8
+],
+[
+230.2,
+86.8,
+114.0
+]
+],
+"size_mm": [
+230,
+154,
+119
+],
+"grams": 372,
+"stands": -4.8,
+"colours": [
+"black",
+"green",
+"white"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/cliff_road-9b409d9c.3mf?v=a5f1aba2",
+"3mf_mirror": "files/cliff_road-9b409d9c-mirror.3mf?v=a0fc241d"
+},
+"hidden": false,
+"default_mirror": false,
+"faceted": [
+"green",
+"white"
+],
+"pull": 2,
+"mesh": "pieces/cliff_road-9b409d9c.glb?v=1bdb9f63",
+"thumb": "thumbs/cliff_road-9b409d9c.jpg?v=1932e4ea"
+},
+{
+"id": "cliff_road-6a367f4f",
+"name": "Cliff road climb, high half",
+"sys": "road",
+"type": "cliff climb",
+"size": "Straight",
+"gen": "cliff_road",
+"params": {
+"length": 216,
+"base": 48.8,
+"side": "left",
+"radius": 0.0,
+"angle": 0.0,
+"turn": "left",
+"waterfall": true,
+"trees": 3,
+"seed": 7,
+"line": "road",
+"rise": 44,
+"grade_in": 0.29,
+"grade_out": 0.0
+},
+"note": "Half way to bridge height, along the rock",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-0.96043,
+-0.0,
+-0.27852
+],
+"up": [
+-0.27852,
+0.0,
+0.96043
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+216.0,
+0.0,
+44.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+-0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "hw",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+11.8,
+0.0,
+3.4
+],
+[
+23.7,
+0.0,
+6.9
+],
+[
+35.5,
+0.0,
+10.3
+],
+[
+47.3,
+0.0,
+13.8
+],
+[
+59.1,
+0.0,
+17.5
+],
+[
+70.9,
+0.0,
+21.2
+],
+[
+82.6,
+0.0,
+24.9
+],
+[
+94.4,
+0.0,
+28.4
+],
+[
+106.3,
+0.0,
+31.8
+],
+[
+118.2,
+0.0,
+35.0
+],
+[
+130.2,
+0.0,
+37.8
+],
+[
+142.3,
+0.0,
+40.2
+],
+[
+154.5,
+0.0,
+42.1
+],
+[
+166.7,
+0.0,
+43.4
+],
+[
+179.0,
+0.0,
+44.0
+],
+[
+191.3,
+0.0,
+44.0
+],
+[
+203.7,
+0.0,
+44.0
+],
+[
+216.0,
+0.0,
+44.0
+]
+]
+}
+],
+"bounds": [
+[
+-2.9,
+-74.0,
+-48.8
+],
+[
+216.0,
+86.8,
+122.6
+]
+],
+"size_mm": [
+219,
+161,
+171
+],
+"grams": 741,
+"stands": -48.8,
+"colours": [
+"black",
+"green",
+"white"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/cliff_road-6a367f4f.3mf?v=0c028b26",
+"3mf_mirror": "files/cliff_road-6a367f4f-mirror.3mf?v=f53d1901"
+},
+"hidden": false,
+"default_mirror": false,
+"faceted": [
+"green",
+"white"
+],
+"pull": 2,
+"mesh": "pieces/cliff_road-6a367f4f.glb?v=baf81201",
+"thumb": "thumbs/cliff_road-6a367f4f.jpg?v=e06938d8"
+},
+{
+"id": "cliff_road-aa108294",
+"name": "Cliff road climb curve, low half",
+"sys": "road",
+"type": "cliff climb",
+"size": "Curve M",
+"gen": "cliff_road",
+"params": {
+"length": 216.0,
+"base": 4.8,
+"side": "right",
+"radius": 146,
+"angle": 90,
+"turn": "left",
+"waterfall": true,
+"trees": 3,
+"seed": 7,
+"line": "road",
+"rise": 44,
+"grade_in": 0.0,
+"grade_out": 0.29
+},
+"note": "Floor to half way, turning, along the rock",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+180.001,
+180.001,
+44.0
+],
+"dir": [
+-0.0,
+0.96043,
+0.27852
+],
+"up": [
+0.0,
+-0.27852,
+0.96043
+],
+"kind": "hw",
+"gender": null
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "hw",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.1,
+0.0,
+0.0
+],
+[
+24.2,
+0.0,
+0.0
+],
+[
+36.2,
+0.0,
+0.0
+],
+[
+48.3,
+0.7,
+0.1
+],
+[
+60.3,
+2.4,
+0.5
+],
+[
+72.0,
+5.0,
+1.0
+],
+[
+83.5,
+8.7,
+1.7
+],
+[
+94.7,
+13.2,
+2.6
+],
+[
+105.4,
+18.7,
+3.7
+],
+[
+115.6,
+25.0,
+5.0
+],
+[
+125.3,
+32.1,
+6.5
+],
+[
+134.3,
+39.9,
+8.2
+],
+[
+142.6,
+48.5,
+10.0
+],
+[
+150.2,
+57.6,
+12.0
+],
+[
+157.0,
+67.4,
+14.2
+],
+[
+163.0,
+77.6,
+16.5
+],
+[
+168.1,
+88.3,
+19.0
+],
+[
+172.3,
+99.3,
+21.7
+],
+[
+175.6,
+110.5,
+24.5
+],
+[
+178.0,
+122.0,
+27.5
+],
+[
+179.5,
+133.6,
+30.6
+],
+[
+180.0,
+145.2,
+33.9
+],
+[
+180.0,
+156.8,
+37.3
+],
+[
+180.0,
+168.4,
+40.6
+],
+[
+180.0,
+180.0,
+44.0
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-83.7,
+-4.8
+],
+[
+267.5,
+194.2,
+114.6
+]
+],
+"size_mm": [
+267,
+278,
+119
+],
+"grams": 536,
+"stands": -4.8,
+"colours": [
+"black",
+"green",
+"white"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/cliff_road-aa108294.3mf?v=49a0ff2e",
+"3mf_mirror": "files/cliff_road-aa108294-mirror.3mf?v=dc4da437"
+},
+"hidden": false,
+"default_mirror": true,
+"faceted": [
+"green",
+"white"
+],
+"pull": 2,
+"mesh": "pieces/cliff_road-aa108294.glb?v=ecd990ae",
+"thumb": "thumbs/cliff_road-aa108294.jpg?v=271e2082"
+},
+{
+"id": "cliff_road-b41fd431",
+"name": "Cliff road climb curve, high half",
+"sys": "road",
+"type": "cliff climb",
+"size": "Curve M",
+"gen": "cliff_road",
+"params": {
+"length": 216.0,
+"base": 48.8,
+"side": "right",
+"radius": 146,
+"angle": 90,
+"turn": "left",
+"waterfall": true,
+"trees": 3,
+"seed": 7,
+"line": "road",
+"rise": 44,
+"grade_in": 0.29,
+"grade_out": 0.0
+},
+"note": "Half way to bridge height, turning, along the rock",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-0.96043,
+-0.0,
+-0.27852
+],
+"up": [
+-0.27852,
+0.0,
+0.96043
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+180.001,
+180.001,
+44.0
+],
+"dir": [
+-0.0,
+1.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "hw",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+11.6,
+0.0,
+3.4
+],
+[
+23.2,
+0.0,
+6.7
+],
+[
+34.8,
+0.0,
+10.1
+],
+[
+46.4,
+0.5,
+13.4
+],
+[
+58.0,
+2.0,
+16.5
+],
+[
+69.5,
+4.4,
+19.5
+],
+[
+80.7,
+7.7,
+22.3
+],
+[
+91.7,
+11.9,
+25.0
+],
+[
+102.4,
+17.0,
+27.5
+],
+[
+112.6,
+23.0,
+29.8
+],
+[
+122.4,
+29.8,
+32.0
+],
+[
+131.5,
+37.4,
+34.0
+],
+[
+140.1,
+45.7,
+35.8
+],
+[
+147.9,
+54.7,
+37.5
+],
+[
+155.0,
+64.4,
+39.0
+],
+[
+161.3,
+74.6,
+40.3
+],
+[
+166.8,
+85.3,
+41.4
+],
+[
+171.3,
+96.5,
+42.3
+],
+[
+175.0,
+108.0,
+43.0
+],
+[
+177.6,
+119.7,
+43.5
+],
+[
+179.3,
+131.7,
+43.9
+],
+[
+180.0,
+143.8,
+44.0
+],
+[
+180.0,
+155.8,
+44.0
+],
+[
+180.0,
+167.9,
+44.0
+],
+[
+180.0,
+180.0,
+44.0
+]
+]
+}
+],
+"bounds": [
+[
+-2.9,
+-84.3,
+-48.8
+],
+[
+264.6,
+180.0,
+126.8
+]
+],
+"size_mm": [
+267,
+264,
+176
+],
+"grams": 1093,
+"stands": -48.8,
+"colours": [
+"black",
+"green",
+"white"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/cliff_road-b41fd431.3mf?v=b09aaa56",
+"3mf_mirror": "files/cliff_road-b41fd431-mirror.3mf?v=6e51189f"
+},
+"hidden": false,
+"default_mirror": true,
+"faceted": [
+"green",
+"white"
+],
+"pull": 2,
+"mesh": "pieces/cliff_road-b41fd431.glb?v=ea7fa0ed",
+"thumb": "thumbs/cliff_road-b41fd431.jpg?v=360291af"
 },
 {
 "id": "cliff_road-66dead40",
@@ -6598,7 +8244,10 @@
 "waterfall": true,
 "trees": 3,
 "seed": 7,
-"line": "road"
+"line": "road",
+"rise": 0.0,
+"grade_in": 0.0,
+"grade_out": 0.0
 },
 "note": "At bridge height: rock wall, waterfall, pines",
 "ports": [
@@ -6764,7 +8413,7 @@
 160,
 174
 ],
-"grams": 794,
+"grams": 862,
 "stands": -92.8,
 "colours": [
 "blue",
@@ -6777,8 +8426,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/cliff_road-66dead40.3mf?v=2ba1af30",
-"3mf_mirror": "files/cliff_road-66dead40-mirror.3mf?v=34a40cf2"
+"3mf": "files/cliff_road-66dead40.3mf?v=8cb0f14f",
+"3mf_mirror": "files/cliff_road-66dead40-mirror.3mf?v=8ebf053a"
 },
 "hidden": false,
 "default_mirror": false,
@@ -6786,8 +8435,9 @@
 "green",
 "white"
 ],
-"mesh": "pieces/cliff_road-66dead40.glb?v=2611fc0e",
-"thumb": "thumbs/cliff_road-66dead40.jpg?v=3378d6e8"
+"pull": 2,
+"mesh": "pieces/cliff_road-66dead40.glb?v=2508e09c",
+"thumb": "thumbs/cliff_road-66dead40.jpg?v=baf1f3c5"
 },
 {
 "id": "cliff_road-9a9874e6",
@@ -6806,7 +8456,10 @@
 "waterfall": true,
 "trees": 3,
 "seed": 7,
-"line": "road"
+"line": "road",
+"rise": 0.0,
+"grade_in": 0.0,
+"grade_out": 0.0
 },
 "note": "At bridge height, rock on the outside",
 "ports": [
@@ -6994,15 +8647,15 @@
 [
 263.7,
 180.0,
-82.6
+80.0
 ]
 ],
 "size_mm": [
 264,
 266,
-175
+173
 ],
-"grams": 1157,
+"grams": 1244,
 "stands": -92.8,
 "colours": [
 "blue",
@@ -7015,8 +8668,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/cliff_road-9a9874e6.3mf?v=c0c1d9e1",
-"3mf_mirror": "files/cliff_road-9a9874e6-mirror.3mf?v=29af469c"
+"3mf": "files/cliff_road-9a9874e6.3mf?v=1ee3325e",
+"3mf_mirror": "files/cliff_road-9a9874e6-mirror.3mf?v=91f020e5"
 },
 "hidden": false,
 "default_mirror": true,
@@ -7024,8 +8677,9 @@
 "green",
 "white"
 ],
-"mesh": "pieces/cliff_road-9a9874e6.glb?v=f727e91a",
-"thumb": "thumbs/cliff_road-9a9874e6.jpg?v=c5627588"
+"pull": 2,
+"mesh": "pieces/cliff_road-9a9874e6.glb?v=51fc6de9",
+"thumb": "thumbs/cliff_road-9a9874e6.jpg?v=3bd7fbcd"
 },
 {
 "id": "end_bumper-82341e34",
@@ -7097,7 +8751,7 @@
 40,
 25
 ],
-"grams": 14,
+"grams": 17,
 "stands": -4.8,
 "colours": [
 "black"
@@ -7107,12 +8761,13 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/end_bumper-82341e34.3mf?v=0728df5f",
-"3mf_mirror": "files/end_bumper-82341e34-mirror.3mf?v=108eeffb"
+"3mf": "files/end_bumper-82341e34.3mf?v=97a0b6a6",
+"3mf_mirror": "files/end_bumper-82341e34-mirror.3mf?v=5704731d"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
+"pull": 1,
 "mesh": "pieces/end_bumper-82341e34.glb?v=30a160fc",
 "thumb": "thumbs/end_bumper-82341e34.jpg?v=97a6d8d7"
 },
@@ -7187,7 +8842,7 @@
 52,
 115
 ],
-"grams": 84,
+"grams": 91,
 "stands": -92.8,
 "colours": [
 "black"
@@ -7197,13 +8852,14 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/start_tower-46274ac1.3mf?v=b1639a01",
-"3mf_mirror": "files/start_tower-46274ac1-mirror.3mf?v=c3e046e2"
+"3mf": "files/start_tower-46274ac1.3mf?v=3e620ff0",
+"3mf_mirror": "files/start_tower-46274ac1-mirror.3mf?v=b2f351ec"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
-"mesh": "pieces/start_tower-46274ac1.glb?v=6d4d18c6",
+"pull": 1,
+"mesh": "pieces/start_tower-46274ac1.glb?v=8f2274e8",
 "thumb": "thumbs/start_tower-46274ac1.jpg?v=7a736f80"
 },
 {
@@ -7315,7 +8971,7 @@
 40,
 12
 ],
-"grams": 12,
+"grams": 13,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -7325,8 +8981,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-c23fadad.3mf?v=863bf93f",
-"3mf_mirror": "files/rail_track-c23fadad-mirror.3mf?v=c94b4bfb"
+"3mf": "files/rail_track-c23fadad.3mf?v=3bee10eb",
+"3mf_mirror": "files/rail_track-c23fadad-mirror.3mf?v=44b5e7d6"
 },
 "hidden": false,
 "default_mirror": false,
@@ -7453,7 +9109,7 @@
 40,
 12
 ],
-"grams": 15,
+"grams": 17,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -7463,8 +9119,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-c25dc98f.3mf?v=e339ce5f",
-"3mf_mirror": "files/rail_track-c25dc98f-mirror.3mf?v=51ce9fff"
+"3mf": "files/rail_track-c25dc98f.3mf?v=33041e0c",
+"3mf_mirror": "files/rail_track-c25dc98f-mirror.3mf?v=9a6fab34"
 },
 "hidden": false,
 "default_mirror": false,
@@ -7606,7 +9262,7 @@
 40,
 12
 ],
-"grams": 21,
+"grams": 24,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -7616,8 +9272,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-6096928d.3mf?v=a0f607d3",
-"3mf_mirror": "files/rail_track-6096928d-mirror.3mf?v=f1f08ae5"
+"3mf": "files/rail_track-6096928d.3mf?v=9b6ae2ea",
+"3mf_mirror": "files/rail_track-6096928d-mirror.3mf?v=6ffcf8be"
 },
 "hidden": false,
 "default_mirror": false,
@@ -7774,7 +9430,7 @@
 40,
 12
 ],
-"grams": 28,
+"grams": 32,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -7784,8 +9440,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-a33ffd14.3mf?v=c617683e",
-"3mf_mirror": "files/rail_track-a33ffd14-mirror.3mf?v=b2c461db"
+"3mf": "files/rail_track-a33ffd14.3mf?v=e3508d72",
+"3mf_mirror": "files/rail_track-a33ffd14-mirror.3mf?v=87ba618c"
 },
 "hidden": false,
 "default_mirror": false,
@@ -7972,7 +9628,7 @@
 40,
 12
 ],
-"grams": 41,
+"grams": 47,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -7982,8 +9638,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-ad57a4bd.3mf?v=3b6c015e",
-"3mf_mirror": "files/rail_track-ad57a4bd-mirror.3mf?v=32fecbef"
+"3mf": "files/rail_track-ad57a4bd.3mf?v=19470a0a",
+"3mf_mirror": "files/rail_track-ad57a4bd-mirror.3mf?v=99488cd1"
 },
 "hidden": false,
 "default_mirror": false,
@@ -8170,7 +9826,7 @@
 182,
 12
 ],
-"grams": 43,
+"grams": 49,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -8180,8 +9836,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-acf2b3b8.3mf?v=70b5b417",
-"3mf_mirror": "files/rail_track-acf2b3b8-mirror.3mf?v=f6e308a9"
+"3mf": "files/rail_track-acf2b3b8.3mf?v=a9b48782",
+"3mf_mirror": "files/rail_track-acf2b3b8-mirror.3mf?v=1adde2bf"
 },
 "hidden": false,
 "default_mirror": false,
@@ -8393,7 +10049,7 @@
 218,
 12
 ],
-"grams": 54,
+"grams": 61,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -8403,8 +10059,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-38069d71.3mf?v=673340f8",
-"3mf_mirror": "files/rail_track-38069d71-mirror.3mf?v=d64615fc"
+"3mf": "files/rail_track-38069d71.3mf?v=18e3ae3d",
+"3mf_mirror": "files/rail_track-38069d71-mirror.3mf?v=9825e8df"
 },
 "hidden": false,
 "default_mirror": false,
@@ -8641,7 +10297,7 @@
 254,
 12
 ],
-"grams": 64,
+"grams": 72,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -8651,8 +10307,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-3dda84ec.3mf?v=a8d91902",
-"3mf_mirror": "files/rail_track-3dda84ec-mirror.3mf?v=ac94f709"
+"3mf": "files/rail_track-3dda84ec.3mf?v=f3248537",
+"3mf_mirror": "files/rail_track-3dda84ec-mirror.3mf?v=239e0685"
 },
 "hidden": false,
 "default_mirror": false,
@@ -8819,7 +10475,7 @@
 98,
 12
 ],
-"grams": 33,
+"grams": 37,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -8829,8 +10485,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-01adf1d1.3mf?v=157a9e77",
-"3mf_mirror": "files/rail_track-01adf1d1-mirror.3mf?v=3f9c7428"
+"3mf": "files/rail_track-01adf1d1.3mf?v=63d1863c",
+"3mf_mirror": "files/rail_track-01adf1d1-mirror.3mf?v=baf827c9"
 },
 "hidden": false,
 "default_mirror": false,
@@ -9043,7 +10699,7 @@
 112,
 12
 ],
-"grams": 57,
+"grams": 64,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -9053,8 +10709,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_s_bend-10ec6eef.3mf?v=f89c4347",
-"3mf_mirror": "files/rail_s_bend-10ec6eef-mirror.3mf?v=70b8687d"
+"3mf": "files/rail_s_bend-10ec6eef.3mf?v=c9589986",
+"3mf_mirror": "files/rail_s_bend-10ec6eef-mirror.3mf?v=a1045e3f"
 },
 "hidden": false,
 "default_mirror": false,
@@ -9419,7 +11075,7 @@
 112,
 12
 ],
-"grams": 91,
+"grams": 102,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -9429,8 +11085,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_fork-b26f55db.3mf?v=c94abe77",
-"3mf_mirror": "files/rail_fork-b26f55db-mirror.3mf?v=09326901"
+"3mf": "files/rail_fork-b26f55db.3mf?v=5425c9c3",
+"3mf_mirror": "files/rail_fork-b26f55db-mirror.3mf?v=527355c8"
 },
 "hidden": false,
 "default_mirror": false,
@@ -9715,7 +11371,7 @@
 98,
 12
 ],
-"grams": 57,
+"grams": 64,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -9725,8 +11381,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_fork-3d88d8d5.3mf?v=d894235c",
-"3mf_mirror": "files/rail_fork-3d88d8d5-mirror.3mf?v=37bc7d84"
+"3mf": "files/rail_fork-3d88d8d5.3mf?v=755994d7",
+"3mf_mirror": "files/rail_fork-3d88d8d5-mirror.3mf?v=abb35b10"
 },
 "hidden": false,
 "default_mirror": false,
@@ -10091,7 +11747,7 @@
 112,
 12
 ],
-"grams": 89,
+"grams": 101,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -10101,8 +11757,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_fork-5b2a70ec.3mf?v=00a1e78c",
-"3mf_mirror": "files/rail_fork-5b2a70ec-mirror.3mf?v=2b8f7a70"
+"3mf": "files/rail_fork-5b2a70ec.3mf?v=84e3685a",
+"3mf_mirror": "files/rail_fork-5b2a70ec-mirror.3mf?v=840082d6"
 },
 "hidden": false,
 "default_mirror": false,
@@ -10387,7 +12043,7 @@
 97,
 12
 ],
-"grams": 55,
+"grams": 63,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -10397,8 +12053,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_fork-5352c6c2.3mf?v=ec2fdf2d",
-"3mf_mirror": "files/rail_fork-5352c6c2-mirror.3mf?v=41cb122a"
+"3mf": "files/rail_fork-5352c6c2.3mf?v=bcd138e6",
+"3mf_mirror": "files/rail_fork-5352c6c2-mirror.3mf?v=927a0fdc"
 },
 "hidden": false,
 "default_mirror": false,
@@ -10662,7 +12318,7 @@
 162,
 12
 ],
-"grams": 48,
+"grams": 54,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -10672,8 +12328,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_crossing-6bc543b8.3mf?v=6620b7d8",
-"3mf_mirror": "files/rail_crossing-6bc543b8-mirror.3mf?v=f950aeb5"
+"3mf": "files/rail_crossing-6bc543b8.3mf?v=b7f753a4",
+"3mf_mirror": "files/rail_crossing-6bc543b8-mirror.3mf?v=1e1b8f1a"
 },
 "hidden": false,
 "default_mirror": false,
@@ -10860,7 +12516,7 @@
 40,
 66
 ],
-"grams": 75,
+"grams": 83,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -10870,8 +12526,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-36bfe118.3mf?v=9613144d",
-"3mf_mirror": "files/rail_track-36bfe118-mirror.3mf?v=7c31823e"
+"3mf": "files/rail_track-36bfe118.3mf?v=ea68d846",
+"3mf_mirror": "files/rail_track-36bfe118-mirror.3mf?v=72e3c8ac"
 },
 "hidden": false,
 "default_mirror": false,
@@ -11058,7 +12714,7 @@
 40,
 66
 ],
-"grams": 75,
+"grams": 83,
 "stands": -66.0,
 "colours": [
 "blue"
@@ -11068,8 +12724,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-0487569b.3mf?v=3e1edb06",
-"3mf_mirror": "files/rail_track-0487569b-mirror.3mf?v=3ffd37a3"
+"3mf": "files/rail_track-0487569b.3mf?v=85ed5417",
+"3mf_mirror": "files/rail_track-0487569b-mirror.3mf?v=bacb8213"
 },
 "hidden": false,
 "default_mirror": false,
@@ -11286,7 +12942,7 @@
 218,
 66
 ],
-"grams": 104,
+"grams": 115,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -11296,8 +12952,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-2a750e77.3mf?v=2c8e9520",
-"3mf_mirror": "files/rail_track-2a750e77-mirror.3mf?v=7eac3a81"
+"3mf": "files/rail_track-2a750e77.3mf?v=ceb0439c",
+"3mf_mirror": "files/rail_track-2a750e77-mirror.3mf?v=b42e1ecc"
 },
 "hidden": false,
 "default_mirror": false,
@@ -11514,7 +13170,7 @@
 218,
 66
 ],
-"grams": 104,
+"grams": 114,
 "stands": -66.0,
 "colours": [
 "blue"
@@ -11524,8 +13180,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-b2bda1ac.3mf?v=34cab366",
-"3mf_mirror": "files/rail_track-b2bda1ac-mirror.3mf?v=bb95979b"
+"3mf": "files/rail_track-b2bda1ac.3mf?v=3f95d49f",
+"3mf_mirror": "files/rail_track-b2bda1ac-mirror.3mf?v=298ad63a"
 },
 "hidden": false,
 "default_mirror": false,
@@ -11652,7 +13308,7 @@
 40,
 66
 ],
-"grams": 40,
+"grams": 44,
 "stands": -66.0,
 "colours": [
 "blue"
@@ -11662,8 +13318,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-be08bc54.3mf?v=946d80f5",
-"3mf_mirror": "files/rail_track-be08bc54-mirror.3mf?v=27fe1a04"
+"3mf": "files/rail_track-be08bc54.3mf?v=746c2eeb",
+"3mf_mirror": "files/rail_track-be08bc54-mirror.3mf?v=966cd991"
 },
 "hidden": false,
 "default_mirror": false,
@@ -11805,7 +13461,7 @@
 40,
 66
 ],
-"grams": 53,
+"grams": 59,
 "stands": -66.0,
 "colours": [
 "blue"
@@ -11815,8 +13471,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-fb51c84b.3mf?v=c269fe63",
-"3mf_mirror": "files/rail_track-fb51c84b-mirror.3mf?v=a2a4f13b"
+"3mf": "files/rail_track-fb51c84b.3mf?v=bb31d881",
+"3mf_mirror": "files/rail_track-fb51c84b-mirror.3mf?v=48db5f9e"
 },
 "hidden": false,
 "default_mirror": false,
@@ -11973,7 +13629,7 @@
 40,
 66
 ],
-"grams": 66,
+"grams": 74,
 "stands": -66.0,
 "colours": [
 "blue"
@@ -11983,8 +13639,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-74f1a9a6.3mf?v=d284c51b",
-"3mf_mirror": "files/rail_track-74f1a9a6-mirror.3mf?v=bb10ad63"
+"3mf": "files/rail_track-74f1a9a6.3mf?v=88aa633d",
+"3mf_mirror": "files/rail_track-74f1a9a6-mirror.3mf?v=1502978c"
 },
 "hidden": false,
 "default_mirror": false,
@@ -12171,7 +13827,7 @@
 40,
 66
 ],
-"grams": 98,
+"grams": 108,
 "stands": -66.0,
 "colours": [
 "blue"
@@ -12181,8 +13837,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-e5a0da05.3mf?v=7ce3bc4b",
-"3mf_mirror": "files/rail_track-e5a0da05-mirror.3mf?v=01703954"
+"3mf": "files/rail_track-e5a0da05.3mf?v=7966042a",
+"3mf_mirror": "files/rail_track-e5a0da05-mirror.3mf?v=718d6447"
 },
 "hidden": false,
 "default_mirror": false,
@@ -12369,7 +14025,7 @@
 182,
 66
 ],
-"grams": 116,
+"grams": 127,
 "stands": -66.0,
 "colours": [
 "blue"
@@ -12379,8 +14035,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-c3b0a2c2.3mf?v=ad8184aa",
-"3mf_mirror": "files/rail_track-c3b0a2c2-mirror.3mf?v=ede2ec72"
+"3mf": "files/rail_track-c3b0a2c2.3mf?v=317f3e8b",
+"3mf_mirror": "files/rail_track-c3b0a2c2-mirror.3mf?v=63124f95"
 },
 "hidden": false,
 "default_mirror": false,
@@ -12592,7 +14248,7 @@
 218,
 66
 ],
-"grams": 144,
+"grams": 157,
 "stands": -66.0,
 "colours": [
 "blue"
@@ -12602,8 +14258,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-ee57f795.3mf?v=ef15d6ad",
-"3mf_mirror": "files/rail_track-ee57f795-mirror.3mf?v=84d0caf7"
+"3mf": "files/rail_track-ee57f795.3mf?v=4b146f76",
+"3mf_mirror": "files/rail_track-ee57f795-mirror.3mf?v=700cf0d4"
 },
 "hidden": false,
 "default_mirror": false,
@@ -12840,7 +14496,7 @@
 254,
 66
 ],
-"grams": 171,
+"grams": 188,
 "stands": -66.0,
 "colours": [
 "blue"
@@ -12850,8 +14506,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-59d5f528.3mf?v=291a4ba4",
-"3mf_mirror": "files/rail_track-59d5f528-mirror.3mf?v=5a3f2190"
+"3mf": "files/rail_track-59d5f528.3mf?v=ad2412f7",
+"3mf_mirror": "files/rail_track-59d5f528-mirror.3mf?v=347fdd41"
 },
 "hidden": false,
 "default_mirror": false,
@@ -13034,7 +14690,7 @@
 40,
 66
 ],
-"grams": 117,
+"grams": 128,
 "stands": -66.0,
 "colours": [
 "blue"
@@ -13044,14 +14700,14 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_bridge-1a5a75e5.3mf?v=78980803",
-"3mf_mirror": "files/rail_bridge-1a5a75e5-mirror.3mf?v=f48173ae"
+"3mf": "files/rail_bridge-1a5a75e5.3mf?v=6213ef4a",
+"3mf_mirror": "files/rail_bridge-1a5a75e5-mirror.3mf?v=4216337f"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
-"mesh": "pieces/rail_bridge-1a5a75e5.glb?v=f628275b",
-"thumb": "thumbs/rail_bridge-1a5a75e5.jpg?v=e4cc01ea"
+"mesh": "pieces/rail_bridge-1a5a75e5.glb?v=6f9d4fcf",
+"thumb": "thumbs/rail_bridge-1a5a75e5.jpg?v=b26002bc"
 },
 {
 "id": "lift_bridge-c06deb24",
@@ -13370,7 +15026,7 @@
 144,
 129
 ],
-"grams": 340,
+"grams": 379,
 "stands": -66.0,
 "colours": [
 "blue",
@@ -13383,15 +15039,16 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/lift_bridge-c06deb24.3mf?v=60497d56",
-"3mf_mirror": "files/lift_bridge-c06deb24-mirror.3mf?v=3259cca2",
-"test": "files/lift_bridge-test.3mf?v=277a716a"
+"3mf": "files/lift_bridge-c06deb24.3mf?v=5235ba4c",
+"3mf_mirror": "files/lift_bridge-c06deb24-mirror.3mf?v=281fddad",
+"test": "files/lift_bridge-test.3mf?v=d4251718"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
+"pull": 2,
 "mech": true,
-"mesh": "pieces/lift_bridge-c06deb24.glb?v=bac1c260",
+"mesh": "pieces/lift_bridge-c06deb24.glb?v=dbf769be",
 "thumb": "thumbs/lift_bridge-c06deb24.jpg?v=dffffcef"
 },
 {
@@ -13563,15 +15220,15 @@
 [
 234.0,
 72.0,
-174.7
+170.3
 ]
 ],
 "size_mm": [
 234,
 144,
-187
+182
 ],
-"grams": 604,
+"grams": 667,
 "stands": -12.0,
 "colours": [
 "blue",
@@ -13583,8 +15240,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/mountain_tunnel-4070f22f.3mf?v=5ab49d63",
-"3mf_mirror": "files/mountain_tunnel-4070f22f-mirror.3mf?v=30da1f0b"
+"3mf": "files/mountain_tunnel-4070f22f.3mf?v=6eafc196",
+"3mf_mirror": "files/mountain_tunnel-4070f22f-mirror.3mf?v=a916512c"
 },
 "hidden": false,
 "default_mirror": false,
@@ -13592,8 +15249,2708 @@
 "white",
 "green"
 ],
-"mesh": "pieces/mountain_tunnel-4070f22f.glb?v=af9c82f9",
-"thumb": "thumbs/mountain_tunnel-4070f22f.jpg?v=433126aa"
+"mesh": "pieces/mountain_tunnel-4070f22f.glb?v=2065f695",
+"thumb": "thumbs/mountain_tunnel-4070f22f.jpg?v=c19f2a80"
+},
+{
+"id": "rock_tunnel-06ee9e54",
+"name": "Rail rock tunnel",
+"sys": "rail",
+"type": "tunnel",
+"size": "Rock",
+"gen": "rock_tunnel",
+"params": {
+"length": 216,
+"base": 12,
+"rise": 0,
+"grade_in": 0.0,
+"grade_out": 0.0,
+"radius": 0.0,
+"angle": 0.0,
+"turn": "left",
+"side": "right",
+"window": true,
+"trees": 2,
+"seed": 11,
+"line": "rail"
+},
+"note": "On the floor, with a window to reach in",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+216.0,
+0.0,
+0.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+-0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "brio",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.0,
+0.0,
+0.0
+],
+[
+24.0,
+0.0,
+0.0
+],
+[
+36.0,
+0.0,
+0.0
+],
+[
+48.0,
+0.0,
+0.0
+],
+[
+60.0,
+0.0,
+0.0
+],
+[
+72.0,
+0.0,
+0.0
+],
+[
+84.0,
+0.0,
+0.0
+],
+[
+96.0,
+0.0,
+0.0
+],
+[
+108.0,
+0.0,
+0.0
+],
+[
+120.0,
+0.0,
+0.0
+],
+[
+132.0,
+0.0,
+0.0
+],
+[
+144.0,
+0.0,
+0.0
+],
+[
+156.0,
+0.0,
+0.0
+],
+[
+168.0,
+0.0,
+0.0
+],
+[
+180.0,
+0.0,
+0.0
+],
+[
+192.0,
+0.0,
+0.0
+],
+[
+204.0,
+0.0,
+0.0
+],
+[
+216.0,
+0.0,
+0.0
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-70.0,
+-12.0
+],
+[
+234.0,
+78.0,
+114.2
+]
+],
+"size_mm": [
+234,
+148,
+126
+],
+"grams": 558,
+"stands": -12.0,
+"colours": [
+"blue",
+"green",
+"white"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/rock_tunnel-06ee9e54.3mf?v=46f5cc23",
+"3mf_mirror": "files/rock_tunnel-06ee9e54-mirror.3mf?v=2b7532f2"
+},
+"hidden": false,
+"default_mirror": false,
+"faceted": [
+"green",
+"white"
+],
+"mesh": "pieces/rock_tunnel-06ee9e54.glb?v=9a58a7ea",
+"thumb": "thumbs/rock_tunnel-06ee9e54.jpg?v=8feaf8ec"
+},
+{
+"id": "rock_tunnel-718d0801",
+"name": "Rail rock tunnel slope, up",
+"sys": "rail",
+"type": "tunnel climb",
+"size": "Straight",
+"gen": "rock_tunnel",
+"params": {
+"length": 216,
+"base": 12,
+"rise": 54,
+"grade_in": 0.0,
+"grade_out": 0.0,
+"radius": 0.0,
+"angle": 0.0,
+"turn": "left",
+"side": "right",
+"window": true,
+"trees": 2,
+"seed": 11,
+"line": "rail"
+},
+"note": "Floor to bridge height",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+216.0,
+0.0,
+54.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+-0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "brio",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.5,
+0.0,
+0.0
+],
+[
+25.1,
+0.0,
+0.1
+],
+[
+37.5,
+0.0,
+1.5
+],
+[
+49.8,
+0.0,
+4.1
+],
+[
+61.8,
+0.0,
+7.7
+],
+[
+73.6,
+0.0,
+12.0
+],
+[
+85.1,
+0.0,
+16.7
+],
+[
+96.6,
+0.0,
+21.8
+],
+[
+108.0,
+0.0,
+27.0
+],
+[
+119.4,
+0.0,
+32.2
+],
+[
+130.9,
+0.0,
+37.3
+],
+[
+142.4,
+0.0,
+42.0
+],
+[
+154.2,
+0.0,
+46.3
+],
+[
+166.2,
+0.0,
+49.9
+],
+[
+178.5,
+0.0,
+52.5
+],
+[
+190.9,
+0.0,
+53.9
+],
+[
+203.5,
+0.0,
+54.0
+],
+[
+216.0,
+0.0,
+54.0
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-71.2,
+-12.0
+],
+[
+234.0,
+75.5,
+196.3
+]
+],
+"size_mm": [
+234,
+147,
+208
+],
+"grams": 721,
+"stands": -12.0,
+"colours": [
+"blue",
+"green",
+"white"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/rock_tunnel-718d0801.3mf?v=bb17df8b",
+"3mf_mirror": "files/rock_tunnel-718d0801-mirror.3mf?v=9ce48789"
+},
+"hidden": false,
+"default_mirror": false,
+"faceted": [
+"green",
+"white"
+],
+"mesh": "pieces/rock_tunnel-718d0801.glb?v=f84fb08e",
+"thumb": "thumbs/rock_tunnel-718d0801.jpg?v=77599b59"
+},
+{
+"id": "rock_tunnel-6763baa9",
+"name": "Rail rock tunnel slope, down",
+"sys": "rail",
+"type": "tunnel climb",
+"size": "Straight",
+"gen": "rock_tunnel",
+"params": {
+"length": 216,
+"base": 66.0,
+"rise": -54,
+"grade_in": 0.0,
+"grade_out": 0.0,
+"radius": 0.0,
+"angle": 0.0,
+"turn": "left",
+"side": "right",
+"window": true,
+"trees": 2,
+"seed": 11,
+"line": "rail"
+},
+"note": "Bridge height to the floor",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+216.0,
+0.0,
+-54.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+-0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "brio",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.5,
+0.0,
+0.0
+],
+[
+25.1,
+0.0,
+-0.1
+],
+[
+37.5,
+0.0,
+-1.5
+],
+[
+49.8,
+0.0,
+-4.1
+],
+[
+61.8,
+0.0,
+-7.7
+],
+[
+73.6,
+0.0,
+-12.0
+],
+[
+85.1,
+0.0,
+-16.7
+],
+[
+96.6,
+0.0,
+-21.8
+],
+[
+108.0,
+0.0,
+-27.0
+],
+[
+119.4,
+0.0,
+-32.2
+],
+[
+130.9,
+0.0,
+-37.3
+],
+[
+142.4,
+0.0,
+-42.0
+],
+[
+154.2,
+0.0,
+-46.3
+],
+[
+166.2,
+0.0,
+-49.9
+],
+[
+178.5,
+0.0,
+-52.5
+],
+[
+190.9,
+0.0,
+-53.9
+],
+[
+203.5,
+0.0,
+-54.0
+],
+[
+216.0,
+0.0,
+-54.0
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-70.6,
+-66.0
+],
+[
+234.0,
+78.0,
+103.5
+]
+],
+"size_mm": [
+234,
+149,
+170
+],
+"grams": 677,
+"stands": -66.0,
+"colours": [
+"blue",
+"green",
+"white"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/rock_tunnel-6763baa9.3mf?v=845233ab",
+"3mf_mirror": "files/rock_tunnel-6763baa9-mirror.3mf?v=1ed9f999"
+},
+"hidden": false,
+"default_mirror": false,
+"faceted": [
+"green",
+"white"
+],
+"mesh": "pieces/rock_tunnel-6763baa9.glb?v=8eb457aa",
+"thumb": "thumbs/rock_tunnel-6763baa9.jpg?v=ab42d470"
+},
+{
+"id": "rock_tunnel-37917894",
+"name": "Rail rock tunnel curve",
+"sys": "rail",
+"type": "tunnel",
+"size": "Curve M",
+"gen": "rock_tunnel",
+"params": {
+"length": 229.0,
+"base": 12,
+"rise": 0,
+"grade_in": 0.0,
+"grade_out": 0.0,
+"radius": 160,
+"angle": 90,
+"turn": "left",
+"side": "left",
+"window": true,
+"trees": 2,
+"seed": 11,
+"line": "rail"
+},
+"note": "On the floor, turning, with a window to reach in",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+180.001,
+180.001,
+0.0
+],
+"dir": [
+-0.0,
+1.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "brio",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.1,
+0.0,
+0.0
+],
+[
+24.3,
+0.1,
+0.0
+],
+[
+36.4,
+0.8,
+0.0
+],
+[
+48.4,
+2.5,
+0.0
+],
+[
+60.3,
+5.1,
+0.0
+],
+[
+71.9,
+8.6,
+0.0
+],
+[
+83.2,
+13.0,
+0.0
+],
+[
+94.2,
+18.2,
+0.0
+],
+[
+104.7,
+24.3,
+0.0
+],
+[
+114.7,
+31.1,
+0.0
+],
+[
+124.2,
+38.6,
+0.0
+],
+[
+133.1,
+46.9,
+0.0
+],
+[
+141.4,
+55.8,
+0.0
+],
+[
+148.9,
+65.3,
+0.0
+],
+[
+155.7,
+75.3,
+0.0
+],
+[
+161.8,
+85.8,
+0.0
+],
+[
+167.0,
+96.8,
+0.0
+],
+[
+171.4,
+108.1,
+0.0
+],
+[
+174.9,
+119.7,
+0.0
+],
+[
+177.5,
+131.6,
+0.0
+],
+[
+179.2,
+143.6,
+0.0
+],
+[
+179.9,
+155.7,
+0.0
+],
+[
+180.0,
+167.9,
+0.0
+],
+[
+180.0,
+180.0,
+0.0
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-73.5,
+-12.0
+],
+[
+258.0,
+198.0,
+151.9
+]
+],
+"size_mm": [
+258,
+272,
+164
+],
+"grams": 887,
+"stands": -12.0,
+"colours": [
+"blue",
+"green",
+"white"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/rock_tunnel-37917894.3mf?v=b8dbbcb1",
+"3mf_mirror": "files/rock_tunnel-37917894-mirror.3mf?v=304cfce6"
+},
+"hidden": false,
+"default_mirror": true,
+"faceted": [
+"green",
+"white"
+],
+"mesh": "pieces/rock_tunnel-37917894.glb?v=b6d05e8b",
+"thumb": "thumbs/rock_tunnel-37917894.jpg?v=8c3f4ab3"
+},
+{
+"id": "rock_tunnel-8ce58786",
+"name": "Rail rock tunnel slope curve, up",
+"sys": "rail",
+"type": "tunnel climb",
+"size": "Curve M",
+"gen": "rock_tunnel",
+"params": {
+"length": 229.0,
+"base": 12,
+"rise": 54,
+"grade_in": 0.0,
+"grade_out": 0.0,
+"radius": 160,
+"angle": 90,
+"turn": "left",
+"side": "left",
+"window": true,
+"trees": 2,
+"seed": 11,
+"line": "rail"
+},
+"note": "Floor to bridge height, turning",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+180.001,
+180.001,
+54.0
+],
+"dir": [
+-0.0,
+1.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "brio",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.4,
+0.0,
+0.0
+],
+[
+24.8,
+0.1,
+0.1
+],
+[
+37.2,
+0.9,
+0.7
+],
+[
+49.4,
+2.7,
+2.1
+],
+[
+61.4,
+5.4,
+4.0
+],
+[
+73.0,
+9.0,
+6.4
+],
+[
+84.3,
+13.5,
+9.3
+],
+[
+95.1,
+18.7,
+12.4
+],
+[
+105.4,
+24.7,
+15.8
+],
+[
+115.2,
+31.4,
+19.5
+],
+[
+124.5,
+38.8,
+23.2
+],
+[
+133.1,
+46.9,
+27.0
+],
+[
+141.2,
+55.5,
+30.8
+],
+[
+148.6,
+64.8,
+34.5
+],
+[
+155.3,
+74.6,
+38.2
+],
+[
+161.3,
+84.9,
+41.6
+],
+[
+166.5,
+95.7,
+44.7
+],
+[
+171.0,
+107.0,
+47.6
+],
+[
+174.6,
+118.6,
+50.0
+],
+[
+177.3,
+130.6,
+51.9
+],
+[
+179.1,
+142.8,
+53.3
+],
+[
+179.9,
+155.2,
+53.9
+],
+[
+180.0,
+167.6,
+54.0
+],
+[
+180.0,
+180.0,
+54.0
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-78.4,
+-12.0
+],
+[
+259.5,
+198.0,
+177.4
+]
+],
+"size_mm": [
+260,
+276,
+189
+],
+"grams": 1123,
+"stands": -12.0,
+"colours": [
+"blue",
+"green",
+"white"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/rock_tunnel-8ce58786.3mf?v=06fefc2d",
+"3mf_mirror": "files/rock_tunnel-8ce58786-mirror.3mf?v=8d5f8fc7"
+},
+"hidden": false,
+"default_mirror": true,
+"faceted": [
+"green",
+"white"
+],
+"mesh": "pieces/rock_tunnel-8ce58786.glb?v=0cc52dcb",
+"thumb": "thumbs/rock_tunnel-8ce58786.jpg?v=9109d7ff"
+},
+{
+"id": "rock_tunnel-0ccb7a57",
+"name": "Rail rock tunnel slope curve, down",
+"sys": "rail",
+"type": "tunnel climb",
+"size": "Curve M",
+"gen": "rock_tunnel",
+"params": {
+"length": 229.0,
+"base": 66.0,
+"rise": -54,
+"grade_in": 0.0,
+"grade_out": 0.0,
+"radius": 160,
+"angle": 90,
+"turn": "left",
+"side": "left",
+"window": true,
+"trees": 2,
+"seed": 11,
+"line": "rail"
+},
+"note": "Bridge height to the floor, turning",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+180.001,
+180.001,
+-54.0
+],
+"dir": [
+-0.0,
+1.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "brio",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.4,
+0.0,
+0.0
+],
+[
+24.8,
+0.1,
+-0.1
+],
+[
+37.2,
+0.9,
+-0.7
+],
+[
+49.4,
+2.7,
+-2.1
+],
+[
+61.4,
+5.4,
+-4.0
+],
+[
+73.0,
+9.0,
+-6.4
+],
+[
+84.3,
+13.5,
+-9.3
+],
+[
+95.1,
+18.7,
+-12.4
+],
+[
+105.4,
+24.7,
+-15.8
+],
+[
+115.2,
+31.4,
+-19.5
+],
+[
+124.5,
+38.8,
+-23.2
+],
+[
+133.1,
+46.9,
+-27.0
+],
+[
+141.2,
+55.5,
+-30.8
+],
+[
+148.6,
+64.8,
+-34.5
+],
+[
+155.3,
+74.6,
+-38.2
+],
+[
+161.3,
+84.9,
+-41.6
+],
+[
+166.5,
+95.7,
+-44.7
+],
+[
+171.0,
+107.0,
+-47.6
+],
+[
+174.6,
+118.6,
+-50.0
+],
+[
+177.3,
+130.6,
+-51.9
+],
+[
+179.1,
+142.8,
+-53.3
+],
+[
+179.9,
+155.2,
+-53.9
+],
+[
+180.0,
+167.6,
+-54.0
+],
+[
+180.0,
+180.0,
+-54.0
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-80.5,
+-66.0
+],
+[
+256.0,
+198.0,
+147.2
+]
+],
+"size_mm": [
+256,
+278,
+213
+],
+"grams": 1050,
+"stands": -66.0,
+"colours": [
+"blue",
+"green",
+"white"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/rock_tunnel-0ccb7a57.3mf?v=b48e313a",
+"3mf_mirror": "files/rock_tunnel-0ccb7a57-mirror.3mf?v=0f55ddd2"
+},
+"hidden": false,
+"default_mirror": true,
+"faceted": [
+"green",
+"white"
+],
+"mesh": "pieces/rock_tunnel-0ccb7a57.glb?v=54625e4b",
+"thumb": "thumbs/rock_tunnel-0ccb7a57.jpg?v=5e241148"
+},
+{
+"id": "cliff_road-7cfc111b",
+"name": "Cliff railway, floor",
+"sys": "rail",
+"type": "cliff",
+"size": "216",
+"gen": "cliff_road",
+"params": {
+"length": 216,
+"base": 12,
+"side": "left",
+"radius": 0.0,
+"angle": 0.0,
+"turn": "left",
+"waterfall": true,
+"trees": 3,
+"seed": 7,
+"line": "rail",
+"rise": 0.0,
+"grade_in": 0.0,
+"grade_out": 0.0
+},
+"note": "On the floor: rock wall, waterfall, pines",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+216.0,
+0.0,
+0.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+-0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "brio",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.0,
+0.0,
+0.0
+],
+[
+24.0,
+0.0,
+0.0
+],
+[
+36.0,
+0.0,
+0.0
+],
+[
+48.0,
+0.0,
+0.0
+],
+[
+60.0,
+0.0,
+0.0
+],
+[
+72.0,
+0.0,
+0.0
+],
+[
+84.0,
+0.0,
+0.0
+],
+[
+96.0,
+0.0,
+0.0
+],
+[
+108.0,
+0.0,
+0.0
+],
+[
+120.0,
+0.0,
+0.0
+],
+[
+132.0,
+0.0,
+0.0
+],
+[
+144.0,
+0.0,
+0.0
+],
+[
+156.0,
+0.0,
+0.0
+],
+[
+168.0,
+0.0,
+0.0
+],
+[
+180.0,
+0.0,
+0.0
+],
+[
+192.0,
+0.0,
+0.0
+],
+[
+204.0,
+0.0,
+0.0
+],
+[
+216.0,
+0.0,
+0.0
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-58.0,
+-12.0
+],
+[
+234.0,
+87.4,
+83.0
+]
+],
+"size_mm": [
+234,
+145,
+95
+],
+"grams": 313,
+"stands": -12.0,
+"colours": [
+"blue",
+"green",
+"white"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/cliff_road-7cfc111b.3mf?v=d8b4bd20",
+"3mf_mirror": "files/cliff_road-7cfc111b-mirror.3mf?v=673de35f"
+},
+"hidden": false,
+"default_mirror": false,
+"faceted": [
+"green",
+"white"
+],
+"mesh": "pieces/cliff_road-7cfc111b.glb?v=fef59e37",
+"thumb": "thumbs/cliff_road-7cfc111b.jpg?v=d3a66fd8"
+},
+{
+"id": "cliff_road-d2c61fba",
+"name": "Cliff railway climb, up",
+"sys": "rail",
+"type": "cliff climb",
+"size": "Straight",
+"gen": "cliff_road",
+"params": {
+"length": 216,
+"base": 12,
+"side": "left",
+"radius": 0.0,
+"angle": 0.0,
+"turn": "left",
+"waterfall": true,
+"trees": 3,
+"seed": 7,
+"line": "rail",
+"rise": 54,
+"grade_in": 0.0,
+"grade_out": 0.0
+},
+"note": "Floor to bridge height, along the rock",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+216.0,
+0.0,
+54.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+-0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "brio",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.5,
+0.0,
+0.0
+],
+[
+25.1,
+0.0,
+0.1
+],
+[
+37.5,
+0.0,
+1.5
+],
+[
+49.8,
+0.0,
+4.1
+],
+[
+61.8,
+0.0,
+7.7
+],
+[
+73.6,
+0.0,
+12.0
+],
+[
+85.1,
+0.0,
+16.7
+],
+[
+96.6,
+0.0,
+21.8
+],
+[
+108.0,
+0.0,
+27.0
+],
+[
+119.4,
+0.0,
+32.2
+],
+[
+130.9,
+0.0,
+37.3
+],
+[
+142.4,
+0.0,
+42.0
+],
+[
+154.2,
+0.0,
+46.3
+],
+[
+166.2,
+0.0,
+49.9
+],
+[
+178.5,
+0.0,
+52.5
+],
+[
+190.9,
+0.0,
+53.9
+],
+[
+203.5,
+0.0,
+54.0
+],
+[
+216.0,
+0.0,
+54.0
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-72.1,
+-12.0
+],
+[
+234.0,
+85.7,
+132.2
+]
+],
+"size_mm": [
+234,
+158,
+144
+],
+"grams": 491,
+"stands": -12.0,
+"colours": [
+"blue",
+"green",
+"white"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/cliff_road-d2c61fba.3mf?v=c591530d",
+"3mf_mirror": "files/cliff_road-d2c61fba-mirror.3mf?v=e75133e5"
+},
+"hidden": false,
+"default_mirror": false,
+"faceted": [
+"green",
+"white"
+],
+"mesh": "pieces/cliff_road-d2c61fba.glb?v=e5b0c395",
+"thumb": "thumbs/cliff_road-d2c61fba.jpg?v=6ad47092"
+},
+{
+"id": "cliff_road-6ba4602e",
+"name": "Cliff railway climb, down",
+"sys": "rail",
+"type": "cliff climb",
+"size": "Straight",
+"gen": "cliff_road",
+"params": {
+"length": 216,
+"base": 66.0,
+"side": "left",
+"radius": 0.0,
+"angle": 0.0,
+"turn": "left",
+"waterfall": true,
+"trees": 3,
+"seed": 7,
+"line": "rail",
+"rise": -54,
+"grade_in": 0.0,
+"grade_out": 0.0
+},
+"note": "Bridge height to the floor, along the rock",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+216.0,
+0.0,
+-54.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+-0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "brio",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.5,
+0.0,
+0.0
+],
+[
+25.1,
+0.0,
+-0.1
+],
+[
+37.5,
+0.0,
+-1.5
+],
+[
+49.8,
+0.0,
+-4.1
+],
+[
+61.8,
+0.0,
+-7.7
+],
+[
+73.6,
+0.0,
+-12.0
+],
+[
+85.1,
+0.0,
+-16.7
+],
+[
+96.6,
+0.0,
+-21.8
+],
+[
+108.0,
+0.0,
+-27.0
+],
+[
+119.4,
+0.0,
+-32.2
+],
+[
+130.9,
+0.0,
+-37.3
+],
+[
+142.4,
+0.0,
+-42.0
+],
+[
+154.2,
+0.0,
+-46.3
+],
+[
+166.2,
+0.0,
+-49.9
+],
+[
+178.5,
+0.0,
+-52.5
+],
+[
+190.9,
+0.0,
+-53.9
+],
+[
+203.5,
+0.0,
+-54.0
+],
+[
+216.0,
+0.0,
+-54.0
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-72.8,
+-66.0
+],
+[
+234.0,
+87.3,
+75.6
+]
+],
+"size_mm": [
+234,
+160,
+142
+],
+"grams": 464,
+"stands": -66.0,
+"colours": [
+"blue",
+"green",
+"white"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/cliff_road-6ba4602e.3mf?v=c24645fd",
+"3mf_mirror": "files/cliff_road-6ba4602e-mirror.3mf?v=bc4fba8b"
+},
+"hidden": false,
+"default_mirror": false,
+"faceted": [
+"green",
+"white"
+],
+"mesh": "pieces/cliff_road-6ba4602e.glb?v=bc911dac",
+"thumb": "thumbs/cliff_road-6ba4602e.jpg?v=caef6562"
+},
+{
+"id": "cliff_road-15b3b9f6",
+"name": "Cliff railway curve, floor",
+"sys": "rail",
+"type": "cliff",
+"size": "Curve M",
+"gen": "cliff_road",
+"params": {
+"length": 216.0,
+"base": 12,
+"side": "right",
+"radius": 160,
+"angle": 90,
+"turn": "left",
+"waterfall": true,
+"trees": 3,
+"seed": 7,
+"line": "rail",
+"rise": 0.0,
+"grade_in": 0.0,
+"grade_out": 0.0
+},
+"note": "On the floor, rock on the outside",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+180.001,
+180.001,
+0.0
+],
+"dir": [
+-0.0,
+1.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "brio",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.1,
+0.0,
+0.0
+],
+[
+24.3,
+0.1,
+0.0
+],
+[
+36.4,
+0.8,
+0.0
+],
+[
+48.4,
+2.5,
+0.0
+],
+[
+60.3,
+5.1,
+0.0
+],
+[
+71.9,
+8.6,
+0.0
+],
+[
+83.2,
+13.0,
+0.0
+],
+[
+94.2,
+18.2,
+0.0
+],
+[
+104.7,
+24.3,
+0.0
+],
+[
+114.7,
+31.1,
+0.0
+],
+[
+124.2,
+38.6,
+0.0
+],
+[
+133.1,
+46.9,
+0.0
+],
+[
+141.4,
+55.8,
+0.0
+],
+[
+148.9,
+65.3,
+0.0
+],
+[
+155.7,
+75.3,
+0.0
+],
+[
+161.8,
+85.8,
+0.0
+],
+[
+167.0,
+96.8,
+0.0
+],
+[
+171.4,
+108.1,
+0.0
+],
+[
+174.9,
+119.7,
+0.0
+],
+[
+177.5,
+131.6,
+0.0
+],
+[
+179.2,
+143.6,
+0.0
+],
+[
+179.9,
+155.7,
+0.0
+],
+[
+180.0,
+167.9,
+0.0
+],
+[
+180.0,
+180.0,
+0.0
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-90.8,
+-12.0
+],
+[
+273.0,
+198.0,
+81.7
+]
+],
+"size_mm": [
+273,
+289,
+94
+],
+"grams": 498,
+"stands": -12.0,
+"colours": [
+"blue",
+"green",
+"white"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/cliff_road-15b3b9f6.3mf?v=c8614d0b",
+"3mf_mirror": "files/cliff_road-15b3b9f6-mirror.3mf?v=b9d84b5e"
+},
+"hidden": false,
+"default_mirror": true,
+"faceted": [
+"green",
+"white"
+],
+"mesh": "pieces/cliff_road-15b3b9f6.glb?v=2ad10850",
+"thumb": "thumbs/cliff_road-15b3b9f6.jpg?v=37edac79"
+},
+{
+"id": "cliff_road-98cc04eb",
+"name": "Cliff railway climb curve, up",
+"sys": "rail",
+"type": "cliff climb",
+"size": "Curve M",
+"gen": "cliff_road",
+"params": {
+"length": 216.0,
+"base": 12,
+"side": "right",
+"radius": 160,
+"angle": 90,
+"turn": "left",
+"waterfall": true,
+"trees": 3,
+"seed": 7,
+"line": "rail",
+"rise": 54,
+"grade_in": 0.0,
+"grade_out": 0.0
+},
+"note": "Floor to bridge height, turning, along the rock",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+180.001,
+180.001,
+54.0
+],
+"dir": [
+-0.0,
+1.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "brio",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.4,
+0.0,
+0.0
+],
+[
+24.8,
+0.1,
+0.1
+],
+[
+37.2,
+0.9,
+0.7
+],
+[
+49.4,
+2.7,
+2.1
+],
+[
+61.4,
+5.4,
+4.0
+],
+[
+73.0,
+9.0,
+6.4
+],
+[
+84.3,
+13.5,
+9.3
+],
+[
+95.1,
+18.7,
+12.4
+],
+[
+105.4,
+24.7,
+15.8
+],
+[
+115.2,
+31.4,
+19.5
+],
+[
+124.5,
+38.8,
+23.2
+],
+[
+133.1,
+46.9,
+27.0
+],
+[
+141.2,
+55.5,
+30.8
+],
+[
+148.6,
+64.8,
+34.5
+],
+[
+155.3,
+74.6,
+38.2
+],
+[
+161.3,
+84.9,
+41.6
+],
+[
+166.5,
+95.7,
+44.7
+],
+[
+171.0,
+107.0,
+47.6
+],
+[
+174.6,
+118.6,
+50.0
+],
+[
+177.3,
+130.6,
+51.9
+],
+[
+179.1,
+142.8,
+53.3
+],
+[
+179.9,
+155.2,
+53.9
+],
+[
+180.0,
+167.6,
+54.0
+],
+[
+180.0,
+180.0,
+54.0
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-92.0,
+-12.0
+],
+[
+271.8,
+198.0,
+136.2
+]
+],
+"size_mm": [
+272,
+290,
+148
+],
+"grams": 752,
+"stands": -12.0,
+"colours": [
+"blue",
+"green",
+"white"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/cliff_road-98cc04eb.3mf?v=71bf7ec6",
+"3mf_mirror": "files/cliff_road-98cc04eb-mirror.3mf?v=39b535b8"
+},
+"hidden": false,
+"default_mirror": true,
+"faceted": [
+"green",
+"white"
+],
+"mesh": "pieces/cliff_road-98cc04eb.glb?v=ee94ad75",
+"thumb": "thumbs/cliff_road-98cc04eb.jpg?v=9c516c07"
+},
+{
+"id": "cliff_road-aecaea38",
+"name": "Cliff railway climb curve, down",
+"sys": "rail",
+"type": "cliff climb",
+"size": "Curve M",
+"gen": "cliff_road",
+"params": {
+"length": 216.0,
+"base": 66.0,
+"side": "right",
+"radius": 160,
+"angle": 90,
+"turn": "left",
+"waterfall": true,
+"trees": 3,
+"seed": 7,
+"line": "rail",
+"rise": -54,
+"grade_in": 0.0,
+"grade_out": 0.0
+},
+"note": "Bridge height to the floor, turning, along the rock",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+180.001,
+180.001,
+-54.0
+],
+"dir": [
+-0.0,
+1.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "brio",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.4,
+0.0,
+0.0
+],
+[
+24.8,
+0.1,
+-0.1
+],
+[
+37.2,
+0.9,
+-0.7
+],
+[
+49.4,
+2.7,
+-2.1
+],
+[
+61.4,
+5.4,
+-4.0
+],
+[
+73.0,
+9.0,
+-6.4
+],
+[
+84.3,
+13.5,
+-9.3
+],
+[
+95.1,
+18.7,
+-12.4
+],
+[
+105.4,
+24.7,
+-15.8
+],
+[
+115.2,
+31.4,
+-19.5
+],
+[
+124.5,
+38.8,
+-23.2
+],
+[
+133.1,
+46.9,
+-27.0
+],
+[
+141.2,
+55.5,
+-30.8
+],
+[
+148.6,
+64.8,
+-34.5
+],
+[
+155.3,
+74.6,
+-38.2
+],
+[
+161.3,
+84.9,
+-41.6
+],
+[
+166.5,
+95.7,
+-44.7
+],
+[
+171.0,
+107.0,
+-47.6
+],
+[
+174.6,
+118.6,
+-50.0
+],
+[
+177.3,
+130.6,
+-51.9
+],
+[
+179.1,
+142.8,
+-53.3
+],
+[
+179.9,
+155.2,
+-53.9
+],
+[
+180.0,
+167.6,
+-54.0
+],
+[
+180.0,
+180.0,
+-54.0
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-94.8,
+-66.0
+],
+[
+272.2,
+198.0,
+72.3
+]
+],
+"size_mm": [
+272,
+293,
+138
+],
+"grams": 724,
+"stands": -66.0,
+"colours": [
+"blue",
+"green",
+"white"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/cliff_road-aecaea38.3mf?v=919c923c",
+"3mf_mirror": "files/cliff_road-aecaea38-mirror.3mf?v=456575c0"
+},
+"hidden": false,
+"default_mirror": true,
+"faceted": [
+"green",
+"white"
+],
+"mesh": "pieces/cliff_road-aecaea38.glb?v=598479cd",
+"thumb": "thumbs/cliff_road-aecaea38.jpg?v=a0225b87"
 },
 {
 "id": "cliff_road-62408693",
@@ -13612,7 +17969,10 @@
 "waterfall": true,
 "trees": 3,
 "seed": 7,
-"line": "rail"
+"line": "rail",
+"rise": 0.0,
+"grade_in": 0.0,
+"grade_out": 0.0
 },
 "note": "At bridge height: rock wall, waterfall, pines",
 "ports": [
@@ -13778,7 +18138,7 @@
 161,
 149
 ],
-"grams": 604,
+"grams": 638,
 "stands": -66.0,
 "colours": [
 "blue",
@@ -13790,8 +18150,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/cliff_road-62408693.3mf?v=41a81d8d",
-"3mf_mirror": "files/cliff_road-62408693-mirror.3mf?v=2f0db2c0"
+"3mf": "files/cliff_road-62408693.3mf?v=be4f1c4d",
+"3mf_mirror": "files/cliff_road-62408693-mirror.3mf?v=41948840"
 },
 "hidden": false,
 "default_mirror": false,
@@ -13799,8 +18159,8 @@
 "green",
 "white"
 ],
-"mesh": "pieces/cliff_road-62408693.glb?v=634a4800",
-"thumb": "thumbs/cliff_road-62408693.jpg?v=c80e5cdb"
+"mesh": "pieces/cliff_road-62408693.glb?v=0a007e45",
+"thumb": "thumbs/cliff_road-62408693.jpg?v=9e2c102e"
 },
 {
 "id": "cliff_road-afe242d4",
@@ -13819,7 +18179,10 @@
 "waterfall": true,
 "trees": 3,
 "seed": 7,
-"line": "rail"
+"line": "rail",
+"rise": 0.0,
+"grade_in": 0.0,
+"grade_out": 0.0
 },
 "note": "At bridge height, rock on the outside",
 "ports": [
@@ -14007,7 +18370,7 @@
 [
 272.1,
 198.0,
-85.2
+84.6
 ]
 ],
 "size_mm": [
@@ -14015,7 +18378,7 @@
 290,
 151
 ],
-"grams": 952,
+"grams": 976,
 "stands": -66.0,
 "colours": [
 "blue",
@@ -14027,8 +18390,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/cliff_road-afe242d4.3mf?v=3cb1048d",
-"3mf_mirror": "files/cliff_road-afe242d4-mirror.3mf?v=070f58b9"
+"3mf": "files/cliff_road-afe242d4.3mf?v=babde045",
+"3mf_mirror": "files/cliff_road-afe242d4-mirror.3mf?v=ea8f2c1c"
 },
 "hidden": false,
 "default_mirror": true,
@@ -14036,8 +18399,8 @@
 "green",
 "white"
 ],
-"mesh": "pieces/cliff_road-afe242d4.glb?v=08841851",
-"thumb": "thumbs/cliff_road-afe242d4.jpg?v=0a9af30d"
+"mesh": "pieces/cliff_road-afe242d4.glb?v=e4d72e86",
+"thumb": "thumbs/cliff_road-afe242d4.jpg?v=914f478d"
 },
 {
 "id": "mountain_curve-01d29942",
@@ -14237,15 +18600,15 @@
 [
 249.9,
 198.0,
-92.7
+103.2
 ]
 ],
 "size_mm": [
 250,
 269,
-159
+169
 ],
-"grams": 758,
+"grams": 833,
 "stands": -66.0,
 "colours": [
 "blue",
@@ -14257,8 +18620,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/mountain_curve-01d29942.3mf?v=ca49fa0c",
-"3mf_mirror": "files/mountain_curve-01d29942-mirror.3mf?v=fecd1b06"
+"3mf": "files/mountain_curve-01d29942.3mf?v=b6171ea8",
+"3mf_mirror": "files/mountain_curve-01d29942-mirror.3mf?v=ea9f6bad"
 },
 "hidden": false,
 "default_mirror": false,
@@ -14266,8 +18629,8 @@
 "green",
 "white"
 ],
-"mesh": "pieces/mountain_curve-01d29942.glb?v=99a8e30d",
-"thumb": "thumbs/mountain_curve-01d29942.jpg?v=eca10b71"
+"mesh": "pieces/mountain_curve-01d29942.glb?v=869036bf",
+"thumb": "thumbs/mountain_curve-01d29942.jpg?v=344017bc"
 },
 {
 "id": "rail_buffer-4e52fc8e",
@@ -14338,7 +18701,7 @@
 40,
 38
 ],
-"grams": 19,
+"grams": 22,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -14348,8 +18711,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_buffer-4e52fc8e.3mf?v=663e7406",
-"3mf_mirror": "files/rail_buffer-4e52fc8e-mirror.3mf?v=2e965be1"
+"3mf": "files/rail_buffer-4e52fc8e.3mf?v=7dee392c",
+"3mf_mirror": "files/rail_buffer-4e52fc8e-mirror.3mf?v=5397aee5"
 },
 "hidden": false,
 "default_mirror": false,
@@ -14462,7 +18825,7 @@
 40,
 12
 ],
-"grams": 13,
+"grams": 15,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -14472,8 +18835,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_adapter-8d45a602.3mf?v=ccca6dc6",
-"3mf_mirror": "files/rail_adapter-8d45a602-mirror.3mf?v=1537476f"
+"3mf": "files/rail_adapter-8d45a602.3mf?v=1038d7f2",
+"3mf_mirror": "files/rail_adapter-8d45a602-mirror.3mf?v=56208278"
 },
 "hidden": false,
 "default_mirror": false,
@@ -14586,7 +18949,7 @@
 40,
 12
 ],
-"grams": 10,
+"grams": 12,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -14596,8 +18959,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_adapter-a3e5ded6.3mf?v=8ba6989d",
-"3mf_mirror": "files/rail_adapter-a3e5ded6-mirror.3mf?v=ee11f5c3"
+"3mf": "files/rail_adapter-a3e5ded6.3mf?v=bb2d5c7b",
+"3mf_mirror": "files/rail_adapter-a3e5ded6-mirror.3mf?v=9cf68341"
 },
 "hidden": false,
 "default_mirror": false,
@@ -14756,7 +19119,7 @@
 94,
 12
 ],
-"grams": 31,
+"grams": 35,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -14766,8 +19129,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_curve-e569f4a7.3mf?v=51b94e50",
-"3mf_mirror": "files/brio_curve-e569f4a7-mirror.3mf?v=468d5937"
+"3mf": "files/brio_curve-e569f4a7.3mf?v=fc76eac8",
+"3mf_mirror": "files/brio_curve-e569f4a7-mirror.3mf?v=0a2f77a2"
 },
 "hidden": false,
 "default_mirror": false,
@@ -14896,7 +19259,7 @@
 67,
 12
 ],
-"grams": 17,
+"grams": 20,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -14906,8 +19269,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_curve-4cfe7c3f.3mf?v=c2856f46",
-"3mf_mirror": "files/brio_curve-4cfe7c3f-mirror.3mf?v=7f9986fe"
+"3mf": "files/brio_curve-4cfe7c3f.3mf?v=6d366a29",
+"3mf_mirror": "files/brio_curve-4cfe7c3f-mirror.3mf?v=69748951"
 },
 "hidden": false,
 "default_mirror": false,
@@ -14924,7 +19287,8 @@
 "gen": "level_crossing",
 "params": {
 "rail": 144.0,
-"road": 216.0
+"road": 216.0,
+"foot": true
 },
 "note": "The road humps over the rails",
 "ports": [
@@ -15202,7 +19566,7 @@
 216,
 32
 ],
-"grams": 71,
+"grams": 97,
 "stands": -12.0,
 "colours": [
 "blue",
@@ -15214,16 +19578,17 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/level_crossing-eecfdd63.3mf?v=46494441",
-"3mf_mirror": "files/level_crossing-eecfdd63-mirror.3mf?v=c4bea439"
+"3mf": "files/level_crossing-eecfdd63.3mf?v=9515df8e",
+"3mf_mirror": "files/level_crossing-eecfdd63-mirror.3mf?v=026c8c30"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [
 "white"
 ],
-"mesh": "pieces/level_crossing-eecfdd63.glb?v=751afac4",
-"thumb": "thumbs/level_crossing-eecfdd63.jpg?v=ad031e40"
+"pull": 2,
+"mesh": "pieces/level_crossing-eecfdd63.glb?v=37cbd143",
+"thumb": "thumbs/level_crossing-eecfdd63.jpg?v=f1440e44"
 },
 {
 "id": "crossing_gate-f368cb24",
@@ -15511,7 +19876,7 @@
 216,
 103
 ],
-"grams": 154,
+"grams": 190,
 "stands": -12.0,
 "colours": [
 "blue",
@@ -15524,16 +19889,17 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/crossing_gate-f368cb24.3mf?v=3ddccb00",
-"3mf_mirror": "files/crossing_gate-f368cb24-mirror.3mf?v=d9a8c480",
-"test": "files/crossing_gate-test.3mf?v=90c40e71"
+"3mf": "files/crossing_gate-f368cb24.3mf?v=05b832b2",
+"3mf_mirror": "files/crossing_gate-f368cb24-mirror.3mf?v=83117ba3",
+"test": "files/crossing_gate-test.3mf?v=d1de2e5f"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
+"pull": 2,
 "mech": true,
-"mesh": "pieces/crossing_gate-f368cb24.glb?v=81938cb7",
-"thumb": "thumbs/crossing_gate-f368cb24.jpg?v=509de1d1"
+"mesh": "pieces/crossing_gate-f368cb24.glb?v=ec38acee",
+"thumb": "thumbs/crossing_gate-f368cb24.jpg?v=2b677b5b"
 },
 {
 "id": "junction_hall-a31b941c",
@@ -15544,11 +19910,7 @@
 "gen": "junction_hall",
 "params": {
 "length": 288.0,
-"eave": 95.0,
-"platform_top": 20.0,
-"bays": 3,
-"name_text": "JUNCTION",
-"filaments": null
+"name_text": "JUNCTION"
 },
 "note": "Rail and road through one hall. Printed",
 "ports": [
@@ -15902,21 +20264,21 @@
 "bounds": [
 [
 0.0,
--40.0,
+-39.0,
 -0.0
 ],
 [
 306.0,
-132.0,
-248.2
+131.0,
+219.5
 ]
 ],
 "size_mm": [
 306,
-172,
-248
+170,
+220
 ],
-"grams": 449,
+"grams": 681,
 "stands": -0.0,
 "colours": [
 "blue",
@@ -15929,13 +20291,14 @@
 "mirror_note": "its name lettering would read backwards; turn it around instead (join it by its other ends)",
 "personal": false,
 "files": {
-"3mf": "files/junction_hall-a31b941c.3mf?v=5623cfdf"
+"3mf": "files/junction_hall-a31b941c.3mf?v=31f245e5"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
-"mesh": "pieces/junction_hall-a31b941c.glb?v=3f174ebb",
-"thumb": "thumbs/junction_hall-a31b941c.jpg?v=72b074cc"
+"pull": 2,
+"mesh": "pieces/junction_hall-a31b941c.glb?v=54c426db",
+"thumb": "thumbs/junction_hall-a31b941c.jpg?v=0ee80739"
 },
 {
 "id": "central_station-86156ae6",
@@ -15949,7 +20312,7 @@
 "name_text": "CENTRAL STATION",
 "filaments": null
 },
-"note": "Clock tower, canopies over both lines",
+"note": "Clock tower, a canopy on each side",
 "ports": [
 {
 "name": "rail_in",
@@ -16301,21 +20664,21 @@
 "bounds": [
 [
 0.0,
--39.0,
+-20.0,
 -0.0
 ],
 [
 306.0,
-183.0,
-269.3
+164.0,
+264.0
 ]
 ],
 "size_mm": [
 306,
-222,
-269
+184,
+264
 ],
-"grams": 718,
+"grams": 672,
 "stands": -0.0,
 "colours": [
 "blue",
@@ -16328,13 +20691,353 @@
 "mirror_note": "its name lettering would read backwards; turn it around instead (join it by its other ends)",
 "personal": false,
 "files": {
-"3mf": "files/central_station-86156ae6.3mf?v=e0cca685"
+"3mf": "files/central_station-86156ae6.3mf?v=59ce7116"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
-"mesh": "pieces/central_station-86156ae6.glb?v=8bdcf362",
-"thumb": "thumbs/central_station-86156ae6.jpg?v=37496ff2"
+"pull": 2,
+"mesh": "pieces/central_station-86156ae6.glb?v=4e67aefe",
+"thumb": "thumbs/central_station-86156ae6.jpg?v=fd1d66e8"
+},
+{
+"id": "engine_shed-d9839a3f",
+"name": "Engine shed",
+"sys": "both",
+"type": "station",
+"size": "Shed",
+"gen": "engine_shed",
+"params": {
+"length": 216.0,
+"name_text": "ENGINE SHED"
+},
+"note": "Trains go through, cars go past. Coal, water tower, no posts to snap",
+"ports": [
+{
+"name": "rail_in",
+"pos": [
+0.0,
+0.0,
+12.0
+],
+"dir": [
+-1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "rail_out",
+"pos": [
+216.0,
+0.0,
+12.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+},
+{
+"name": "in",
+"pos": [
+0.0,
+72.0,
+4.8
+],
+"dir": [
+-1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+216.0,
+72.0,
+4.8
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"lines": [
+{
+"a": "rail_in",
+"b": "rail_out",
+"kind": "brio",
+"p": [
+[
+0.0,
+0.0,
+12.0
+],
+[
+12.0,
+0.0,
+12.0
+],
+[
+24.0,
+0.0,
+12.0
+],
+[
+36.0,
+0.0,
+12.0
+],
+[
+48.0,
+0.0,
+12.0
+],
+[
+60.0,
+0.0,
+12.0
+],
+[
+72.0,
+0.0,
+12.0
+],
+[
+84.0,
+0.0,
+12.0
+],
+[
+96.0,
+0.0,
+12.0
+],
+[
+108.0,
+0.0,
+12.0
+],
+[
+120.0,
+0.0,
+12.0
+],
+[
+132.0,
+0.0,
+12.0
+],
+[
+144.0,
+0.0,
+12.0
+],
+[
+156.0,
+0.0,
+12.0
+],
+[
+168.0,
+0.0,
+12.0
+],
+[
+180.0,
+0.0,
+12.0
+],
+[
+192.0,
+0.0,
+12.0
+],
+[
+204.0,
+0.0,
+12.0
+],
+[
+216.0,
+0.0,
+12.0
+]
+]
+},
+{
+"a": "in",
+"b": "out",
+"kind": "hw",
+"p": [
+[
+0.0,
+72.0,
+4.8
+],
+[
+12.0,
+72.0,
+4.8
+],
+[
+24.0,
+72.0,
+4.8
+],
+[
+36.0,
+72.0,
+4.8
+],
+[
+48.0,
+72.0,
+4.8
+],
+[
+60.0,
+72.0,
+4.8
+],
+[
+72.0,
+72.0,
+4.8
+],
+[
+84.0,
+72.0,
+4.8
+],
+[
+96.0,
+72.0,
+4.8
+],
+[
+108.0,
+72.0,
+4.8
+],
+[
+120.0,
+72.0,
+4.8
+],
+[
+132.0,
+72.0,
+4.8
+],
+[
+144.0,
+72.0,
+4.8
+],
+[
+156.0,
+72.0,
+4.8
+],
+[
+168.0,
+72.0,
+4.8
+],
+[
+180.0,
+72.0,
+4.8
+],
+[
+192.0,
+72.0,
+4.8
+],
+[
+204.0,
+72.0,
+4.8
+],
+[
+216.0,
+72.0,
+4.8
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-40.5,
+-0.0
+],
+[
+234.0,
+92.0,
+133.0
+]
+],
+"size_mm": [
+234,
+132,
+133
+],
+"grams": 439,
+"stands": -0.0,
+"colours": [
+"blue",
+"black",
+"green",
+"white"
+],
+"mirror": false,
+"sym": false,
+"mirror_note": "its name lettering would read backwards; turn it around instead (join it by its other ends)",
+"personal": false,
+"files": {
+"3mf": "files/engine_shed-d9839a3f.3mf?v=ef1cb97c"
+},
+"hidden": false,
+"default_mirror": false,
+"faceted": [],
+"pull": 2,
+"mesh": "pieces/engine_shed-d9839a3f.glb?v=371e272e",
+"thumb": "thumbs/engine_shed-d9839a3f.jpg?v=a3c1c02c"
 },
 {
 "id": "brio_straight-6f5b6557",
@@ -16513,7 +21216,7 @@
 40,
 12
 ],
-"grams": 41,
+"grams": 47,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -16523,13 +21226,13 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_straight-6f5b6557.3mf?v=8d02a100"
+"3mf": "files/brio_straight-6f5b6557.3mf?v=ce2cfb73"
 },
 "hidden": true,
 "default_mirror": false,
 "faceted": [],
 "mesh": "pieces/brio_straight-6f5b6557.glb?v=f1e3d4d2",
-"thumb": "thumbs/brio_straight-6f5b6557.jpg?v=028a5f60"
+"thumb": "thumbs/brio_straight-6f5b6557.jpg?v=97a4475e"
 },
 {
 "id": "brio_straight-545feb7f",
@@ -16678,7 +21381,7 @@
 40,
 12
 ],
-"grams": 28,
+"grams": 32,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -16688,7 +21391,7 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_straight-545feb7f.3mf?v=361bac7f"
+"3mf": "files/brio_straight-545feb7f.3mf?v=ecc3e4e6"
 },
 "hidden": true,
 "default_mirror": false,
@@ -16938,7 +21641,7 @@
 94,
 12
 ],
-"grams": 42,
+"grams": 47,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -16948,8 +21651,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_switch-235bfe87.3mf?v=7d7c2713",
-"3mf_mirror": "files/brio_switch-235bfe87-mirror.3mf?v=c130a133"
+"3mf": "files/brio_switch-235bfe87.3mf?v=1967792a",
+"3mf_mirror": "files/brio_switch-235bfe87-mirror.3mf?v=57e16c8a"
 },
 "hidden": true,
 "default_mirror": false,
@@ -17134,7 +21837,7 @@
 40,
 66
 ],
-"grams": 78,
+"grams": 86,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -17144,8 +21847,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_ascending-b5f2948d.3mf?v=6cb9176c",
-"3mf_mirror": "files/brio_ascending-b5f2948d-mirror.3mf?v=42c5a3a9"
+"3mf": "files/brio_ascending-b5f2948d.3mf?v=dc0cd12f",
+"3mf_mirror": "files/brio_ascending-b5f2948d-mirror.3mf?v=7c57fffb"
 },
 "hidden": true,
 "default_mirror": false,
@@ -17330,7 +22033,7 @@
 40,
 66
 ],
-"grams": 117,
+"grams": 127,
 "stands": -66.0,
 "colours": [
 "blue"
@@ -17340,8 +22043,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_overpass-0704b7b2.3mf?v=7dadfd07",
-"3mf_mirror": "files/brio_overpass-0704b7b2-mirror.3mf?v=dd5aad85"
+"3mf": "files/brio_overpass-0704b7b2.3mf?v=21f7a69b",
+"3mf_mirror": "files/brio_overpass-0704b7b2-mirror.3mf?v=446bd6c4"
 },
 "hidden": true,
 "default_mirror": false,
@@ -17526,7 +22229,7 @@
 40,
 66
 ],
-"grams": 77,
+"grams": 86,
 "stands": -66.0,
 "colours": [
 "blue"
@@ -17536,8 +22239,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_ascending-5919407a.3mf?v=bfa6b5be",
-"3mf_mirror": "files/brio_ascending-5919407a-mirror.3mf?v=0599dc1b"
+"3mf": "files/brio_ascending-5919407a.3mf?v=03324332",
+"3mf_mirror": "files/brio_ascending-5919407a-mirror.3mf?v=0422fefd"
 },
 "hidden": true,
 "default_mirror": false,
@@ -17614,7 +22317,7 @@
 40,
 38
 ],
-"grams": 16,
+"grams": 18,
 "stands": -12.0,
 "colours": [
 "blue"
@@ -17624,8 +22327,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/brio_buffer-a5f4ce76.3mf?v=481e6663",
-"3mf_mirror": "files/brio_buffer-a5f4ce76-mirror.3mf?v=fa6f3da5"
+"3mf": "files/brio_buffer-a5f4ce76.3mf?v=11269bdf",
+"3mf_mirror": "files/brio_buffer-a5f4ce76-mirror.3mf?v=6875c1f0"
 },
 "hidden": true,
 "default_mirror": false,
@@ -17805,7 +22508,7 @@
 40,
 58
 ],
-"grams": 52,
+"grams": 59,
 "stands": -4.8,
 "colours": [
 "black"
@@ -17815,14 +22518,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/viaduct-3a2c9b89.3mf?v=dd8d42f1",
-"3mf_mirror": "files/viaduct-3a2c9b89-mirror.3mf?v=acfb2634"
+"3mf": "files/viaduct-3a2c9b89.3mf?v=71fd0715",
+"3mf_mirror": "files/viaduct-3a2c9b89-mirror.3mf?v=5e3517fb"
 },
 "hidden": true,
 "default_mirror": false,
 "faceted": [],
-"mesh": "pieces/viaduct-3a2c9b89.glb?v=c5930c3e",
-"thumb": "thumbs/viaduct-3a2c9b89.jpg?v=7eed5e88"
+"pull": 2,
+"mesh": "pieces/viaduct-3a2c9b89.glb?v=59eaa17f",
+"thumb": "thumbs/viaduct-3a2c9b89.jpg?v=1059786d"
 },
 {
 "id": "viaduct-dad8ad8d",
@@ -17996,7 +22700,7 @@
 40,
 103
 ],
-"grams": 94,
+"grams": 106,
 "stands": -48.8,
 "colours": [
 "black"
@@ -18006,14 +22710,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/viaduct-dad8ad8d.3mf?v=f5c047c2",
-"3mf_mirror": "files/viaduct-dad8ad8d-mirror.3mf?v=76ca308b"
+"3mf": "files/viaduct-dad8ad8d.3mf?v=e2118955",
+"3mf_mirror": "files/viaduct-dad8ad8d-mirror.3mf?v=33c4a1dd"
 },
 "hidden": true,
 "default_mirror": false,
 "faceted": [],
-"mesh": "pieces/viaduct-dad8ad8d.glb?v=66514afa",
-"thumb": "thumbs/viaduct-dad8ad8d.jpg?v=98cfad24"
+"pull": 2,
+"mesh": "pieces/viaduct-dad8ad8d.glb?v=9753423c",
+"thumb": "thumbs/viaduct-dad8ad8d.jpg?v=ffd202f4"
 },
 {
 "id": "koaxke_bridge_65-eaa8d3ad",
@@ -18164,7 +22869,7 @@
 50,
 180
 ],
-"grams": 106,
+"grams": 125,
 "stands": -92.8,
 "colours": [
 "green"
@@ -18377,7 +23082,7 @@
 177,
 103
 ],
-"grams": 139,
+"grams": 155,
 "stands": -92.8,
 "colours": [
 "black"
@@ -18387,13 +23092,14 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/viaduct-2777e46c.3mf?v=ae4e5242",
-"3mf_mirror": "files/viaduct-2777e46c-mirror.3mf?v=39fe7692"
+"3mf": "files/viaduct-2777e46c.3mf?v=78186c15",
+"3mf_mirror": "files/viaduct-2777e46c-mirror.3mf?v=d6bc1a9e"
 },
 "hidden": true,
 "default_mirror": false,
 "faceted": [],
-"mesh": "pieces/viaduct-2777e46c.glb?v=e966b952",
+"pull": 2,
+"mesh": "pieces/viaduct-2777e46c.glb?v=5779599f",
 "thumb": "thumbs/viaduct-2777e46c.jpg?v=89bc056c"
 },
 {
@@ -18593,7 +23299,7 @@
 174,
 59
 ],
-"grams": 67,
+"grams": 76,
 "stands": -48.8,
 "colours": [
 "black"
@@ -18603,14 +23309,15 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/viaduct-c1bb9519.3mf?v=c0b021a0",
-"3mf_mirror": "files/viaduct-c1bb9519-mirror.3mf?v=67ec50af"
+"3mf": "files/viaduct-c1bb9519.3mf?v=966f0f48",
+"3mf_mirror": "files/viaduct-c1bb9519-mirror.3mf?v=baff722a"
 },
 "hidden": true,
 "default_mirror": false,
 "faceted": [],
-"mesh": "pieces/viaduct-c1bb9519.glb?v=0e67fe24",
-"thumb": "thumbs/viaduct-c1bb9519.jpg?v=1de3aae3"
+"pull": 2,
+"mesh": "pieces/viaduct-c1bb9519.glb?v=993d5b21",
+"thumb": "thumbs/viaduct-c1bb9519.jpg?v=b89e73d2"
 },
 {
 "id": "straight-1c61c2ab",
@@ -18802,7 +23509,7 @@
 40,
 15
 ],
-"grams": 41,
+"grams": 48,
 "stands": -4.8,
 "colours": [
 "black"
@@ -18812,11 +23519,12 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/straight-1c61c2ab.3mf?v=c2c15fe2"
+"3mf": "files/straight-1c61c2ab.3mf?v=6d1ce8a5"
 },
 "hidden": true,
 "default_mirror": false,
 "faceted": [],
+"pull": 2,
 "mesh": "pieces/straight-1c61c2ab.glb?v=71b529fc",
 "thumb": "thumbs/straight-1c61c2ab.jpg?v=cd84556d"
 },
@@ -19014,7 +23722,7 @@
 174,
 15
 ],
-"grams": 42,
+"grams": 49,
 "stands": -4.8,
 "colours": [
 "black"
@@ -19024,12 +23732,13 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/curve-78b76326.3mf?v=54b7527b",
-"3mf_mirror": "files/curve-78b76326-mirror.3mf?v=bea689dc"
+"3mf": "files/curve-78b76326.3mf?v=5e3442f6",
+"3mf_mirror": "files/curve-78b76326-mirror.3mf?v=3d3f612a"
 },
 "hidden": true,
 "default_mirror": false,
 "faceted": [],
+"pull": 2,
 "mesh": "pieces/curve-78b76326.glb?v=6541b1b9",
 "thumb": "thumbs/curve-78b76326.jpg?v=9860c8a1"
 },
@@ -19188,7 +23897,7 @@
 40,
 15
 ],
-"grams": 28,
+"grams": 33,
 "stands": -4.8,
 "colours": [
 "black"
@@ -19198,11 +23907,12 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/straight-9d5e4e44.3mf?v=4ebce333"
+"3mf": "files/straight-9d5e4e44.3mf?v=5c0adb42"
 },
 "hidden": true,
 "default_mirror": false,
 "faceted": [],
+"pull": 2,
 "mesh": "pieces/straight-9d5e4e44.glb?v=d4bcc230",
 "thumb": "thumbs/straight-9d5e4e44.jpg?v=79ff47a5"
 },
@@ -19217,7 +23927,9 @@
 "length": 165.1,
 "base": 92.8,
 "girder": 18.0,
-"pier": 22.0
+"pier": 22.0,
+"flat": 18.0,
+"shift": 0.0
 },
 "note": "From Over and Under (sturdy bridge)",
 "ports": [
@@ -19358,7 +24070,7 @@
 75,
 111
 ],
-"grams": 150,
+"grams": 193,
 "stands": -92.8,
 "colours": [
 "green",
@@ -19369,58 +24081,60 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/girder_bridge-82f01ee8.3mf?v=41e7a0c5",
-"3mf_mirror": "files/girder_bridge-82f01ee8-mirror.3mf?v=117d52ca"
+"3mf": "files/girder_bridge-82f01ee8.3mf?v=ef141600",
+"3mf_mirror": "files/girder_bridge-82f01ee8-mirror.3mf?v=4531e432"
 },
 "hidden": true,
 "default_mirror": false,
 "faceted": [],
-"mesh": "pieces/girder_bridge-82f01ee8.glb?v=5e9ae9a2",
-"thumb": "thumbs/girder_bridge-82f01ee8.jpg?v=878d70ea"
+"pull": 2,
+"mesh": "pieces/girder_bridge-82f01ee8.glb?v=9ca55e30",
+"thumb": "thumbs/girder_bridge-82f01ee8.jpg?v=01a6f857"
 }
 ],
 "examples": [
 {
 "id": "lift_bridge",
 "name": "Lift Bridge",
-"file": "examples/lift_bridge.json?v=93eef67c",
+"file": "examples/lift_bridge.json?v=50d1854c",
 "pieces": 23,
-"thumb": "catalog/examples/lift_bridge.jpg?v=513666ac"
+"thumb": "catalog/examples/lift_bridge.jpg?v=cd683606"
 },
 {
 "id": "cliffs_and_tunnels",
 "name": "Cliffs and Tunnels",
-"file": "examples/cliffs_and_tunnels.json?v=5b319894",
+"file": "examples/cliffs_and_tunnels.json?v=cb262d51",
 "pieces": 34,
-"thumb": "catalog/examples/cliffs_and_tunnels.jpg?v=2db5f227"
+"thumb": "catalog/examples/cliffs_and_tunnels.jpg?v=c21cf2f3"
 },
 {
 "id": "crossroads",
 "name": "Crossroads",
-"file": "examples/crossroads.json?v=b19da533",
+"file": "examples/crossroads.json?v=540038aa",
 "pieces": 16,
-"thumb": "catalog/examples/crossroads.jpg?v=cff3bd37"
+"thumb": "catalog/examples/crossroads.jpg?v=6101fa22"
 },
 {
 "id": "central_loops",
 "name": "Central Station loops",
-"file": "examples/central_loops.json?v=49991f86",
+"file": "examples/central_loops.json?v=438375a7",
 "pieces": 13,
-"thumb": "catalog/examples/central_loops.jpg?v=ec853bb5"
+"thumb": "catalog/examples/central_loops.jpg?v=575f3c97"
 },
 {
 "id": "over_and_under",
 "name": "Over and Under",
-"file": "examples/over_and_under.json?v=5e700000",
+"file": "examples/over_and_under.json?v=5aa8f7e2",
 "pieces": 36,
-"thumb": "catalog/examples/over_and_under.jpg?v=a41117f4"
+"thumb": "catalog/examples/over_and_under.jpg?v=6c251a0e"
 },
 {
 "id": "over_and_under_sturdy_bridge",
 "name": "Over and Under (sturdy bridge)",
-"file": "examples/over_and_under_sturdy_bridge.json?v=7818a5f6",
+"file": "examples/over_and_under_sturdy_bridge.json?v=019edfac",
 "pieces": 36,
-"thumb": "catalog/examples/over_and_under_sturdy_bridge.jpg?v=af28f49a"
+"hidden": true,
+"thumb": "catalog/examples/over_and_under_sturdy_bridge.jpg?v=c2ad4c72"
 }
 ]
 }

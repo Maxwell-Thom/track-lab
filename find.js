@@ -4,18 +4,18 @@
 export const CATS = [
   ['straight', 'Straight', 'straight', ['straight']], ['curve', 'Curves', 'left', ['curve', 'sbend']], ['climb', 'Climbs', 'up', ['climb']],
   ['station', 'Stations', 'station', ['station']], ['bridge', 'Bridges', 'bridge', ['bridge', 'over', 'lift']], ['tunnel', 'Tunnels', 'tunnel', ['tunnel', 'tunnel climb']],
-  ['cliff', 'Cliffs', 'cliff', ['cliff']], ['fork', 'Forks', 'fork', ['fork', 'merge']], ['crossing', 'Crossings', 'crossing', ['crossing']], ['end', 'Ends', 'stop', ['end', 'start', 'adapter']],
+  ['cliff', 'Cliffs', 'cliff', ['cliff', 'cliff climb']], ['fork', 'Forks', 'fork', ['fork', 'merge']], ['crossing', 'Crossings', 'crossing', ['crossing']], ['end', 'Ends', 'stop', ['end', 'start', 'adapter']],
   ['tools', 'Tools', null, []], ['layouts', 'Layouts', 'loops', []],
 ];
 const TAGS = {
   straight: 'line long short basic plain', curve: 'turn bend corner left right round arc circle', sbend: 'curve chicane wiggle wave shift sidestep esses', climb: 'ramp slope hill incline up down rise raise lower ascending descending',
-  station: 'building house hall depot platform stop town city terminal roof', bridge: 'overpass over viaduct girder arch raised', over: 'bridge overpass hump hill up down', lift: 'bridge drawbridge crank lever raise lower open moving bascule hinge swing',
-  tunnel: 'rock mountain cave trees nature scenery landscape natural through hole', 'tunnel climb': 'rock mountain cave trees nature scenery landscape natural slope ramp hill down slant', cliff: 'waterfall water river pond rock mountain trees pines forest nature scenery landscape natural feature raised',
+  station: 'building house hall depot platform stop town city terminal roof garage shed engine workshop', bridge: 'overpass over viaduct girder arch raised', over: 'bridge overpass hump hill up down', lift: 'bridge drawbridge crank lever raise lower open moving bascule hinge swing',
+  tunnel: 'rock mountain cave trees nature scenery landscape natural through hole', 'tunnel climb': 'rock mountain cave trees nature scenery landscape natural slope ramp hill down slant', 'cliff climb': 'rock mountain trees pines nature scenery landscape natural slope ramp hill up down rise raise', cliff: 'waterfall water river pond rock mountain trees pines forest nature scenery landscape natural feature raised',
   fork: 'switch split junction points turnout branch siding y pointer', merge: 'switch join junction points turnout branch siding y', crossing: 'cross intersection x junction plus', end: 'stop buffer bumper wall last finish', start: 'launch tower gravity drop hill begin ramp', adapter: 'peg hole connector male female join convert',
 };
 const SYS = { road: 'road car cars hot wheels hotwheels truck street', rail: 'rail train trains brio thomas wooden railway tracks', both: 'road rail car cars train trains both shared' };
 const SIZE = { S: 'small', M: 'medium', L: 'large big' };
-const bare = n => { const s = n.replace(/^Raised /, '').replace(/^(Road|Rail) /i, '').replace(/, (low half|high half|up|down)$/, ''); return s[0].toUpperCase() + s.slice(1); };
+const bare = n => { const s = n.replace(/^Raised /, '').replace(/^(Road|Rail) /i, '').replace(/, (low half|high half|up|down|floor)$/, ''); return s[0].toUpperCase() + s.slice(1); };
 
 export function cards(CAT) {
   const m = new Map();

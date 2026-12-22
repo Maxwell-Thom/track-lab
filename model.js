@@ -477,8 +477,9 @@ export const TILES = [
   { id: 'over', label: 'Over', section: { road: ['up', 'up', 'bridge', 'down', 'down'], rail: ['up', 'bridge', 'down'] } },
   { id: 'station', label: 'Junction Hall', of: e => e.type === 'station' && e.size === 'Junction', kin: is('station'), wide: true },
   { id: 'central', label: 'Central Station', of: e => e.type === 'station' && e.size === 'Central', kin: is('station'), wide: true },
+  { id: 'shed', label: 'Engine shed', of: e => e.type === 'station' && e.size === 'Shed', kin: is('station'), wide: true },
   { id: 'tunnel', label: 'Tunnel', of: is('tunnel', 'tunnel climb') },
-  { id: 'cliff', label: 'Cliff', of: is('cliff') },
+  { id: 'cliff', label: 'Cliff', of: is('cliff', 'cliff climb') },
   { id: 'sbend', label: 'S-bend', of: is('sbend') },
   { id: 'fork', label: 'Fork', of: is('fork'), want: o => o.port === 'in' },
   { id: 'merge', label: 'Merge', of: e => e.type === 'merge' || (e.type === 'fork' && e.sys === 'road'), want: o => o.port !== 'in' },
@@ -489,4 +490,4 @@ export const TILES = [
   { id: 'adapter', label: 'Adapter', of: is('adapter'), only: 'rail' },
 ];
 export const tileOf = (e, o) => TILES.find(t => t.of && t.of(e) && (!t.want || !o || t.want(o)));
-export function sizeLabel(e) { return e.type === 'tunnel climb' ? (e.size === 'Curve M' ? 'Slope, curve' : 'Slope') : e.type === 'curve' ? e.size.replace('L 45°', '45°').replace('Brio large', 'Brio').replace('Brio small', 'Brio small') : e.size; }
+export function sizeLabel(e) { return e.type === 'tunnel climb' || e.type === 'cliff climb' ? (e.size === 'Curve M' ? 'Slope, curve' : 'Slope') : e.type === 'curve' ? e.size.replace('L 45°', '45°').replace('Brio large', 'Brio').replace('Brio small', 'Brio small') : e.size; }

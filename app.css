@@ -69,7 +69,8 @@ input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px;
 
 /* the build dock */
 #dock { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; max-width: 780px; margin: 0 auto; background: var(--card); border-radius: 24px 24px 0 0; box-shadow: 0 -8px 30px rgba(18,24,34,.13); padding: 11px 0 calc(11px + var(--sb)); display: flex; flex-direction: column; gap: 10px; }
-#finish { position: absolute; left: 12px; right: 70px; bottom: calc(100% + 12px); height: 52px; border-radius: 17px; background: var(--accent); color: #fff; font-size: 16px; font-weight: 700; box-shadow: 0 8px 22px rgba(201,64,10,.35); display: flex; align-items: center; justify-content: center; gap: 8px; }
+#fin { position: absolute; left: 12px; right: 70px; bottom: calc(100% + 12px); height: 52px; display: flex; gap: 8px; } #other { width: 64px; border-radius: 17px; background: var(--card); color: var(--ink); box-shadow: 0 8px 22px rgba(20,30,50,.18); display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 14px; font-weight: 700; }
+#finish { flex: 1; min-width: 0; height: 52px; border-radius: 17px; background: var(--accent); color: #fff; font-size: 16px; font-weight: 700; box-shadow: 0 8px 22px rgba(201,64,10,.35); display: flex; align-items: center; justify-content: center; gap: 8px; }
 .hd { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 12px 0 14px; min-height: 36px; }
 .hd .nm { min-width: 0; display: flex; flex-direction: column; } .hd .nm b { font-size: 15px; font-weight: 700; } .hd .nm span { font-size: 12.5px; color: var(--mut); }
 .hd .nm b, .hd .nm span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -139,3 +140,6 @@ body.busy #side, body.busy #chip, body.busy #marks { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 
 #fnote { margin: 2px 4px 0; font-size: 13.5px; color: var(--mut); } .shelf .cards { grid-template-columns: repeat(auto-fill, minmax(min(46%, 220px), 1fr)); }
+
+.two.three { grid-template-columns: 1.35fr 1fr 1fr; padding: 0 12px; } .two.three button { background: var(--bg); justify-content: center; padding: 0 6px; }
+.pick3 { gap: 8px; } .pick3 .tool { flex: 1; padding: 0 6px; font-size: 14px; } .pick3 .tool:disabled { opacity: .4; } .acts.two2 { grid-template-columns: 1fr 1fr; }
