@@ -21,14 +21,12 @@ export class Catalogue {
   }
   setShapes(json) {
     const dec = s => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new Int16Array(u.buffer); };
+    // flat arrays and a grid to look a spot up in: the search for a way round asks this a hundred thousand times
     const load = s => {
-      const a = dec(s), cells = [], map = new Map();
-      for (let i = 0; i < a.length; i += 4) {
-        const k = a[i] * 4096 + a[i + 1]; let c = map.get(k);
-        if (!c) { c = { x: (a[i] + 0.5) * this.cell, y: (a[i + 1] + 0.5) * this.cell, s: [] }; map.set(k, c); cells.push(c); }
-        c.s.push(a[i + 2] / 2, a[i + 3] / 2);
-      }
-      return { cells, map };
+      const a = dec(s), by = new Map(); for (let i = 0; i < a.length; i += 4) { const k = a[i] * 4096 + a[i + 1]; (by.get(k) || by.set(k, []).get(k)).push(i); }
+      const n = by.size, X = new Float32Array(n), Y = new Float32Array(n), at = new Int32Array(n + 1), S = new Float32Array(a.length / 2); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, c = 0, k = 0; for (const l of by.values()) { x0 = Math.min(x0, a[l[0]]); y0 = Math.min(y0, a[l[0] + 1]); x1 = Math.max(x1, a[l[0]]); y1 = Math.max(y1, a[l[0] + 1]); }
+      const w = n ? x1 - x0 + 1 : 0, h = n ? y1 - y0 + 1 : 0, G = new Int32Array(w * h).fill(-1); for (const l of by.values()) { X[c] = (a[l[0]] + .5) * this.cell; Y[c] = (a[l[0] + 1] + .5) * this.cell; G[(a[l[0]] - x0) * h + a[l[0] + 1] - y0] = c; at[c] = k; for (const i of l) { S[k++] = a[i + 2] / 2; S[k++] = a[i + 3] / 2; } c++; } at[n] = k;
+      return { n, X, Y, at, S, G, x0, y0, w, h };
     };
     this.shapes = new Map(); const raw = json; const cat = this;
     this.shape = id => { if (!cat.shapes.has(id)) { const r = raw[id]; cat.shapes.set(id, r ? { solid: load(r.solid), air: load(r.air) } : null); } return cat.shapes.get(id); };
@@ -70,7 +68,7 @@ const sysOf = kind => kind === 'brio' ? 'rail' : 'road';
 export const kindOf = sys => sys === 'rail' ? 'brio' : 'hw';
 
 // ------------------------------------------------------------------ the layout
-let uidN = 1;
+let uidN = 1; const PLACED = new WeakMap(), TMP = new THREE.Matrix4();
 export const newUid = () => 'p' + Date.now().toString(36).slice(-5) + (uidN++).toString(36);
 
 export class Layout {
@@ -103,6 +101,8 @@ export class Layout {
     const open = ends.filter(p => !joined.has(key(p)));
     return this._g = { ends, joints, open, joined, clash };
   }
+  // where the road's connectors go: into every joint between two road ends
+  clips() { return this.graph().joints.filter(([a]) => a.kind === 'hw').map(([a, b]) => { const M = frame(a); M.setPosition(a.pos.clone().add(b.pos).multiplyScalar(.5).addScaledVector(a.up, -3.45)); return M; }); }
   neighbours(uid) { return this.graph().joints.filter(([a, b]) => a.uid === uid || b.uid === uid).map(([a, b]) => a.uid === uid ? { mine: a, other: b } : { mine: b, other: a }); }
   reach(start, block) {
     const seen = new Set([start]), st = [start];
@@ -127,7 +127,9 @@ export class Layout {
     for (const pc of this.pieces) { const e = this.e(pc); b.union(this.boxOf(pc, e)); }
     return b;
   }
-  boxOf(pc, e = this.e(pc)) { return new THREE.Box3(V(e.bounds[0]), V(e.bounds[1])).applyMatrix4(this.matrix(pc)); }
+  // where a piece stands, worked out once: a placed piece's matrix is never changed in place, only replaced
+  placed(pc, e = this.e(pc)) { let k = PLACED.get(pc.matrix); if (!k || k.e !== e || k.mirror !== !!pc.mirror) { const M = fromRows(pc.matrix), w = pc.mirror ? M.multiply(reflectAbout(homePort(e))) : M; k = { e, mirror: !!pc.mirror, w, i: null, box: new THREE.Box3(V(e.bounds[0]), V(e.bounds[1])).applyMatrix4(w) }; PLACED.set(pc.matrix, k); } return k; }
+  boxOf(pc, e) { return this.placed(pc, e).box.clone(); }
 
   // ---------------------------------------------------------------- what fits at an end
   // Every piece, port and hand that joins `at` (a world port, or null for a fresh start), with why not if it doesn't.
@@ -254,27 +256,25 @@ export class Layout {
   }
 
   // ---------------------------------------------------------------- what is wrong
-  overlap(A, B, what, skip) {                   // cells of A's solid / driving space that B's solid fills
+  overlap(A, B, what, skip, stop = 1e9) {       // cells of A's solid / driving space that B's solid fills (stop: that many will do)
     const a = this.cat.shape(A.ref.piece || this.e(A).id), b = this.cat.shape(B.ref.piece || this.e(B).id);
     if (!a || !b) return 0;
-    const Ma = this.matrix(A), Mb = this.matrix(B), inv = Mb.clone().invert();
-    const T = inv.clone().multiply(Ma).elements, W = Ma.elements, cell = this.cat.cell;
+    const p = a[what], q = b.solid, ka = this.placed(A), kb = this.placed(B), W = ka.w.elements, Mb = kb.w, T = TMP.multiplyMatrices(kb.i ||= Mb.clone().invert(), ka.w).elements, cell = this.cat.cell, dz = T[14];
     const need = what === 'air' ? 2.0 : 2.5; let n = 0, sx = 0, sy = 0, sz = 0;
-    for (const c of a[what].cells) {
-      const x = T[0] * c.x + T[4] * c.y + T[12], y = T[1] * c.x + T[5] * c.y + T[13];
-      const q = b.solid.map.get(Math.floor(x / cell) * 4096 + Math.floor(y / cell)); if (!q) continue;
-      const wx = W[0] * c.x + W[4] * c.y + W[12], wy = W[1] * c.x + W[5] * c.y + W[13];
-      if (skip.some(s => Math.hypot(s.pos.x - wx, s.pos.y - wy) < 27)) continue;
-      const dz = T[14]; let hit = false;
-      for (let i = 0; i < c.s.length && !hit; i += 2) for (let j = 0; j < q.s.length; j += 2) {
-        const lo = Math.max(c.s[i] + dz, q.s[j]), hi = Math.min(c.s[i + 1] + dz, q.s[j + 1]);
+    for (let c = 0; c < p.n; c++) {
+      const X = p.X[c], Y = p.Y[c], gx = Math.floor((T[0] * X + T[4] * Y + T[12]) / cell) - q.x0; if (gx < 0 || gx >= q.w) continue;
+      const gy = Math.floor((T[1] * X + T[5] * Y + T[13]) / cell) - q.y0; if (gy < 0 || gy >= q.h) continue; const o = q.G[gx * q.h + gy]; if (o < 0) continue;
+      const wx = W[0] * X + W[4] * Y + W[12], wy = W[1] * X + W[5] * Y + W[13]; let out = false;
+      for (const s of skip) if ((s.pos.x - wx) ** 2 + (s.pos.y - wy) ** 2 < 729) { out = true; break; } if (out) continue; let hit = false;
+      for (let i = p.at[c]; i < p.at[c + 1] && !hit; i += 2) for (let j = q.at[o]; j < q.at[o + 1]; j += 2) {
+        const lo = Math.max(p.S[i] + dz, q.S[j]), hi = Math.min(p.S[i + 1] + dz, q.S[j + 1]);
         if (hi - lo > need) { hit = true; sz += (lo + hi) / 2 + Mb.elements[14]; break; }
       }
-      if (hit) { n++; sx += wx; sy += wy; }
+      if (hit) { n++; sx += wx; sy += wy; if (n >= stop) break; }
     }
     return n ? { n, at: new THREE.Vector3(sx / n, sy / n, sz / n) } : 0;
   }
-  issues(active) {
+  issues(active, only = null) {                  // only: a set of pieces; then just what involves them
     const out = [], fl = this.floor(), G = this.graph(), nm = pc => this.e(pc).name;
     const top = pc => { const b = this.boxOf(pc); return new THREE.Vector3((b.min.x + b.max.x) / 2, (b.min.y + b.max.y) / 2, b.max.z); };
     const bad = new Set();
@@ -289,7 +289,7 @@ export class Layout {
       const tall = box.map(b => { const c = b.clone(); c.max.z += 70; return c; });
       for (let i = 0; i < this.pieces.length; i++) for (let j = 0; j < this.pieces.length; j++) {
         const A = this.pieces[i], B = this.pieces[j];
-        if (i === j || bad.has(A.uid) || bad.has(B.uid) || !tall[i].intersectsBox(box[j])) continue;
+        if (only && !only.has(A.uid) && !only.has(B.uid)) continue; if (i === j || bad.has(A.uid) || bad.has(B.uid) || !tall[i].intersectsBox(box[j])) continue;
         const skip = G.joints.filter(([a, b]) => (a.uid === A.uid && b.uid === B.uid) || (a.uid === B.uid && b.uid === A.uid)).map(([a]) => a);
         const k = [A.uid, B.uid].sort().join('+');
         if (i < j) {

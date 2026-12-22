@@ -16,7 +16,7 @@ export class View {
     try { this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { this.renderer = null; }
     const r = this.renderer;
     this.scene = new THREE.Scene(); this.world = new THREE.Group(); this.world.rotation.x = -Math.PI / 2; this.scene.add(this.world);       // engine z-up -> y-up
-    this.group = new THREE.Group(); this.ghostGroup = new THREE.Group(); this.carGroup = new THREE.Group(); this.world.add(this.group, this.ghostGroup, this.carGroup);
+    this.group = new THREE.Group(); this.ghostGroup = new THREE.Group(); this.carGroup = new THREE.Group(); this.clipGroup = new THREE.Group(); this.world.add(this.group, this.ghostGroup, this.carGroup, this.clipGroup);
     this.world.updateMatrixWorld(true);
     if (r) {
       r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.toneMapping = THREE.NeutralToneMapping;
@@ -91,13 +91,13 @@ export class View {
       } else { o.matrix.copy(M); o.matrixWorldNeedsUpdate = true; }
     }));
     if (n !== this.syncN) return;
-    this.mark(this.sel, this.bad); this.lights();
+    this.mark(this.sel, this.bad, this.planned); this.lights(); this.clips(layout);
   }
-  mark(sel, bad) {
-    this.sel = sel; this.bad = bad;
+  mark(sel, bad, plan = false) {                 // plan: pieces that would be new, in plain orange whatever they are made of
+    this.sel = sel; this.bad = bad; this.planned = plan;
     for (const [u, o] of this.objs) {
-      const st = (sel instanceof Set ? sel.has(u) : u === sel) ? 1 : (bad && bad.has(u)) ? 2 : 0; if (o.userData.st === st) continue; o.userData.st = st;
-      o.traverse(m => { if (!m.isMesh) return; const base = this.mat(m.name); if (!st) { m.material = base; return; } const k = m.name + st; m.material = this.mats[k] ||= Object.assign(base.clone(), { emissive: new THREE.Color(st === 1 ? 0xf26a1b : 0xe09a00), emissiveIntensity: st === 1 ? .38 : .3 }); });
+      const st = (sel instanceof Set ? sel.has(u) : u === sel) ? (plan ? 3 : 1) : (bad && bad.has(u)) ? 2 : 0; if (o.userData.st === st) continue; o.userData.st = st;
+      o.traverse(m => { if (!m.isMesh) return; const base = this.mat(m.name); if (!st) { m.material = base; return; } const k = m.name + st; m.material = this.mats[k] ||= st === 3 ? Object.assign(base.clone(), { color: base.color.clone().lerp(new THREE.Color(0xE8590C), .82) }) : Object.assign(base.clone(), { emissive: new THREE.Color(st === 1 ? 0xf26a1b : 0xe09a00), emissiveIntensity: st === 1 ? .38 : .3 }); });
     }
     this.dirty = true;
   }
@@ -139,9 +139,14 @@ export class View {
     const sc = sun.shadow.camera, m = 20; sc.left = lb.min.x - m; sc.right = lb.max.x + m; sc.bottom = lb.min.y - m; sc.top = lb.max.y + m; sc.near = Math.max(1, -lb.max.z - 60); sc.far = -lb.min.z + 60; sc.updateProjectionMatrix();
     sun.shadow.normalBias = 1.6 * Math.max(sc.right - sc.left, sc.top - sc.bottom) / this.SM; this.shadows();
   }
-  async ghosts(list) {                           // [{ e, M (with the mirror already in it) }]
+  // the clips between road pieces: one at every joint, put there by itself, as it will be on the floor
+  async clips(layout) {
+    const e = this.catalogue?.pieces.find(p => p.type === 'part'), n = this.clipN = (this.clipN || 0) + 1; if (!e) return; const at = layout.clips(), tpl = at.length ? await this.template(e) : null; if (n !== this.clipN) return;
+    for (const o of this.clipGroup.children) o.dispose(); this.clipGroup.clear(); if (!tpl) return void (this.dirty = true); tpl.traverse(m => { if (!m.isMesh) return; const I = new THREE.InstancedMesh(m.geometry, this.mat(m.name), at.length); at.forEach((M, i) => I.setMatrixAt(i, M)); I.receiveShadow = true; I.frustumCulled = false; this.clipGroup.add(I); }); this.shadows();
+  }
+  async ghosts(list, color = 0xE8590C, alpha = .26) {      // [{ e, M (with the mirror already in it) }]
     const n = this.ghostN = (this.ghostN || 0) + 1; this.ghostGroup.clear(); this.dirty = true; if (!list || !list.length) return;
-    const mat = this.ghostMat ||= new THREE.MeshBasicMaterial({ color: 0xE8590C, transparent: true, opacity: .26, depthWrite: false });
+    const mat = (this.ghostMats ||= {})[color] ||= new THREE.MeshBasicMaterial({ color, transparent: true, opacity: alpha, depthWrite: false });
     for (const g of list) { const tpl = await this.template(g.e); if (n !== this.ghostN) return; const o = tpl.clone(true); o.traverse(m => { if (m.isMesh) m.material = mat; }); o.matrixAutoUpdate = false; o.matrix.copy(g.M); this.ghostGroup.add(o); }
     this.world.updateMatrixWorld(true); this.dirty = true;
   }
@@ -184,6 +189,7 @@ export class View {
     const sh = this.shiftFor(this.camera.position, this.controls.target, this.toWorld(v), p.off ? (r.l + r.r) / 2 : cx, p.off ? (r.t + r.b) / 2 : cy);
     this.move(this.camera.position.clone().add(sh), this.controls.target.clone().add(sh), dur);
   }
+  sees(box) { const r = this.rect(), b = box.clone(); return this.corners(b).every(p => { const q = p.project(this.camera), x = (q.x + 1) / 2 * innerWidth, y = (1 - q.y) / 2 * innerHeight; return q.z < 1 && x > 4 && x < innerWidth - 4 && y > r.t - 34 && y < r.b + 24; }); }
   look(box) { const b = box.clone().expandByScalar(70); this.fit(550, true, b); }
   plan(on) {
     this.planMode = this.controls.flat = on; this.fit(on ? 0 : 500);

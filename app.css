@@ -143,3 +143,17 @@ body.busy #side, body.busy #chip, body.busy #marks { visibility: hidden; }
 
 .two.three { grid-template-columns: 1.35fr 1fr 1fr; padding: 0 12px; } .two.three button { background: var(--bg); justify-content: center; padding: 0 6px; }
 .pick3 { gap: 8px; } .pick3 .tool { flex: 1; padding: 0 6px; font-size: 14px; } .pick3 .tool:disabled { opacity: .4; } .acts.two2 { grid-template-columns: 1fr 1fr; }
+/* options: what could give, what it costs */
+.opts { display: flex; flex-direction: column; gap: 6px; padding: 0 12px; max-height: min(276px, 34vh); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+.opt { display: flex; align-items: center; gap: 11px; min-height: 60px; flex: none; padding: 5px 13px 5px 5px; border-radius: 16px; background: var(--bg); text-align: left; box-shadow: inset 0 0 0 2px transparent; transition: background .15s, box-shadow .15s; }
+.opt svg { width: 62px; height: 50px; flex: none; border-radius: 12px; background: #fff; }
+.opt .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; } .opt .tx b { font-size: 15px; line-height: 1.2; } .opt .tx small { font-size: 12.5px; line-height: 1.25; color: var(--mut); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.opt .n { flex: none; display: flex; flex-direction: column; align-items: flex-end; font-size: 15px; line-height: 1.15; font-variant-numeric: tabular-nums; } .opt .n b { color: var(--accent); font-weight: 700; } .opt .n i { font-style: normal; font-weight: 600; color: var(--bad); } .opt .n u { text-decoration: none; color: var(--mut); font-weight: 600; }
+.opt[aria-checked=true] { background: #FFF1EA; box-shadow: inset 0 0 0 2px var(--accent); }
+.opt.wait { padding: 5px; } .opt.wait i { flex: 1; height: 50px; border-radius: 12px; background: linear-gradient(100deg, #E3E7ED 30%, #F4F6F9 50%, #E3E7ED 70%) 0 0 / 220% 100%; animation: sweep 1.3s linear infinite; }
+@keyframes sweep { to { background-position: -220% 0; } }
+.go2 { padding: 0 12px; } .go2 .big { flex: 1; width: auto; min-width: 0; background: var(--accent); } .go2 .big:disabled { background: #C5CBD4; } .go2 .tool { flex: none; height: 54px; border-radius: 17px; } .go2 .look { flex: none; align-self: center; font-size: 13px; color: var(--mut); padding: 0 6px; }
+#finish span { font-weight: 600; font-size: 13.5px; background: rgba(255,255,255,.2); border-radius: 10px; padding: 4px 9px; }
+.end.plus { animation: arm .42s step-end both; width: 44px; height: 44px; margin: -22px 0 0 -22px; } .end.plus i { width: 28px; height: 28px; border-width: 3px; background: var(--ink); color: #fff; } .end.plus .ic { display: block; width: 14px; height: 14px; transform: none; }
+@media (prefers-reduced-motion: reduce) { .opt.wait i { animation: none; } }
+@keyframes arm { from { pointer-events: none; } to { pointer-events: auto; } }

@@ -2,7 +2,7 @@
 "version": 2,
 "grid": 36,
 "cell": 5.0,
-"shapes": "shapes.json?v=8b66a3a3",
+"shapes": "shapes.json?v=e968e0a0",
 "mech": "mech.json?v=21ea138e",
 "filaments": {
 "blue": "#1E5AC8",
@@ -20701,6 +20701,54 @@
 "thumb": "thumbs/central_station-86156ae6.jpg?v=fd1d66e8"
 },
 {
+"id": "road_connector-4cdfb7f5",
+"name": "Road connector",
+"sys": "road",
+"type": "part",
+"size": "Connector",
+"gen": "road_connector",
+"params": {},
+"note": "Joins two road pieces. Goes in by itself at every road joint",
+"ports": [],
+"lines": [],
+"bounds": [
+[
+-32.6,
+-13.1,
+0.0
+],
+[
+32.6,
+13.1,
+3.3
+]
+],
+"size_mm": [
+65,
+26,
+3
+],
+"grams": 3,
+"stands": 0.0,
+"colours": [
+"black"
+],
+"mirror": false,
+"sym": false,
+"mirror_note": "same both ways",
+"personal": false,
+"files": {
+"3mf": "files/road_connector-4cdfb7f5.3mf?v=a9f1ea23",
+"many": "files/road_connector-4cdfb7f5-many.3mf?v=1011f34d"
+},
+"hidden": false,
+"default_mirror": false,
+"per_plate": 40,
+"faceted": [],
+"mesh": "pieces/road_connector-4cdfb7f5.glb?v=a4f6209b",
+"thumb": "thumbs/road_connector-4cdfb7f5.jpg?v=eefc7f94"
+},
+{
 "id": "engine_shed-d9839a3f",
 "name": "Engine shed",
 "sys": "both",
@@ -24098,42 +24146,42 @@
 "name": "Every Piece",
 "file": "examples/every_piece.json?v=0a4a67b9",
 "pieces": 153,
-"thumb": "catalog/examples/every_piece.jpg?v=01f0d28d"
+"thumb": "catalog/examples/every_piece.jpg?v=bc8adaf9"
 },
 {
 "id": "lift_bridge",
 "name": "Lift Bridge",
 "file": "examples/lift_bridge.json?v=50d1854c",
 "pieces": 23,
-"thumb": "catalog/examples/lift_bridge.jpg?v=59541a65"
+"thumb": "catalog/examples/lift_bridge.jpg?v=affc22b3"
 },
 {
 "id": "cliffs_and_tunnels",
 "name": "Cliffs and Tunnels",
 "file": "examples/cliffs_and_tunnels.json?v=cb262d51",
 "pieces": 34,
-"thumb": "catalog/examples/cliffs_and_tunnels.jpg?v=9f625cc2"
+"thumb": "catalog/examples/cliffs_and_tunnels.jpg?v=30ed415e"
 },
 {
 "id": "crossroads",
 "name": "Crossroads",
 "file": "examples/crossroads.json?v=540038aa",
 "pieces": 16,
-"thumb": "catalog/examples/crossroads.jpg?v=074e87b5"
+"thumb": "catalog/examples/crossroads.jpg?v=7840b2a1"
 },
 {
 "id": "central_loops",
 "name": "Central Station loops",
 "file": "examples/central_loops.json?v=438375a7",
 "pieces": 13,
-"thumb": "catalog/examples/central_loops.jpg?v=6bc3b2cc"
+"thumb": "catalog/examples/central_loops.jpg?v=60a8f8e1"
 },
 {
 "id": "over_and_under",
 "name": "Over and Under",
 "file": "examples/over_and_under.json?v=5aa8f7e2",
 "pieces": 36,
-"thumb": "catalog/examples/over_and_under.jpg?v=6812e237"
+"thumb": "catalog/examples/over_and_under.jpg?v=b4920231"
 },
 {
 "id": "over_and_under_sturdy_bridge",
@@ -24141,7 +24189,7 @@
 "file": "examples/over_and_under_sturdy_bridge.json?v=019edfac",
 "pieces": 36,
 "hidden": true,
-"thumb": "catalog/examples/over_and_under_sturdy_bridge.jpg?v=2da30ab3"
+"thumb": "catalog/examples/over_and_under_sturdy_bridge.jpg?v=f6f6c69b"
 }
 ]
 }
