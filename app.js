@@ -825,7 +825,7 @@ addEventListener('resize', () => { sizeDock(); });
       else if (cur.pieces?.length) { open({ name: cur.name, source: null, pieces: cur.pieces }); own(); save(true); ok = true; }      // a draft from the first version of this app
       else if (cur.none) { open({ pieces: [], name: 'My layout' }); ok = true; }
     }
-    if (!ok) await openExample(CAT.examples[0]);
+    if (!ok) await openExample(CAT.examples.find(x => x.id === 'lift_bridge') || CAT.examples[0]);
     fetch('catalog/' + CAT.json.shapes).then(r => r.json()).then(j => { CAT.setShapes(j); L.touch(); refresh([]); });
   } catch (e) { console.error(e); toast("Couldn't load. Check your connection and try again."); }
   finally { $('#loader').classList.add('done'); }
