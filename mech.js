@@ -39,6 +39,7 @@ export class Sim {
   nat(x, g) { return x.k * this.unit(x) / this.unit(g.m); }                        // natural units per natural unit of the master
   force(g, q) { let Q = 0, F = 0, I = 0; for (const [x, p] of this.at(g, q)) { const k = this.nat(x, g); Q += k * this.weight(x, p); F += Math.abs(k) * this.rub(x); I += k * k * (x.s.kind === 'slide' ? x.s.grams : x.s.inertia); } return { Q, F, I }; }
   place(g, q) { for (const [x, p] of this.at(g, q)) x.q = p; }
+  held(i) { return this.J[i].g.hold !== null; }
   get moving() { return this.groups.some(g => g.hold !== null || g.drive || Math.abs(g.v) > 1e-3 || this.falls(g)); }
   falls(g) { const { Q, F } = this.force(g, g.m.q); if (Math.abs(Q) <= F * 1.1) return false; return Q > 0 ? g.m.q < g.hi - 1e-3 : g.m.q > g.lo + 1e-3; }
 
