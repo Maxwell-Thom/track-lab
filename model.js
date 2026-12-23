@@ -501,7 +501,8 @@ export const TILES = [
   { id: 'turntable', label: 'Turntable', of: is('turntable'), only: 'rail', wide: true },
   { id: 'ramp', label: 'Exit ramp', of: e => e.type === 'end' && e.size === 'Ramp', only: 'road' },
   { id: 'stop', label: 'End stop', of: e => e.type === 'end' && e.size !== 'Ramp' },
-  { id: 'start', label: 'Start tower', of: is('start'), only: 'road' },
+  { id: 'start', label: 'Start', of: is('start'), only: 'road' },
+  { id: 'loop', label: 'Loop', of: is('loop'), only: 'road', wide: true },
   { id: 'adapter', label: 'Adapter', of: is('adapter'), only: 'rail' },
 ];
 export const tileOf = (e, o) => TILES.find(t => t.of && t.of(e) && (!t.want || !o || t.want(o)));

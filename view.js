@@ -256,18 +256,22 @@ export class View {
     let lo = 0, hi = v.cum.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (v.cum[m] <= s) lo = m; else hi = m; }
     return v.pts[lo].clone().lerp(v.pts[hi], (s - v.cum[lo]) / Math.max(1e-6, v.cum[hi] - v.cum[lo]));
   }
+  over(v, s) {                                   // which way is up for a car there: only a loop says anything else than up
+    if (v.loop) s = ((s % v.L) + v.L) % v.L; let lo = 0, hi = v.cum.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (v.cum[m] <= s) lo = m; else hi = m; }
+    const Z = new THREE.Vector3(0, 0, 1), a = v.pts[lo].up || Z, b = v.pts[hi].up || Z; return a === b ? a : a.clone().lerp(b, Math.min(1, Math.max(0, (s - v.cum[lo]) / Math.max(1e-6, v.cum[hi] - v.cum[lo])))).normalize();
+  }
   stepRun(now) {
     const R = this.run, dt = Math.min(.05, (now - R.t) / 1000); R.t = now; if (R.paused) return;
     for (const v of R.v) {
       const a = this.at(v, v.s - 12 * v.dir), b = this.at(v, v.s + 12 * v.dir), fall = (a.z - b.z) / 24;
-      const goal = (v.rail ? 210 : 330) * (1 + Math.max(-.45, Math.min(1.1, fall * (v.rail ? .6 : 2.2)))); v.vel = (v.vel ?? goal) + (goal - (v.vel ?? goal)) * Math.min(1, dt * 2.2);
+      const goal = this.over(v, v.s).z < .97 ? 480 : (v.rail ? 210 : 330) * (1 + Math.max(-.45, Math.min(1.1, fall * (v.rail ? .6 : 2.2)))); v.vel = (v.vel ?? goal) + (goal - (v.vel ?? goal)) * Math.min(1, dt * 2.2);
       const stop = this.redLight(v); v.wait = stop && stop.gap < 60 && v.vel < 30 ? stop.g : null; if (stop) v.vel = Math.min(v.vel, Math.sqrt(Math.max(0, 2 * 700 * (stop.gap - 6)))); if (stop && stop.gap < 7) v.vel = 0; if (!!v.wait !== !!v.was) { v.was = v.wait; R.cb && R.cb('wait', v); }
       v.s += v.vel * dt * v.dir * R.speed;
       if (v.loop) { if (Math.abs(v.s) >= v.L) { v.s -= Math.sign(v.s) * v.L; v.laps++; R.cb && R.cb('lap', v); } }
       else { const tail = v.cars[v.cars.length - 1].back + 40; if (v.dir > 0 && v.s > v.L - 34) { v.dir = -1; v.s = v.L - 34; R.cb && R.cb('end', v); } else if (v.dir < 0 && v.s < tail) { v.dir = 1; v.s = tail; R.cb && R.cb('end', v); } }
       for (const c of v.cars) {
         const s = v.s - c.back, p = this.at(v, s - c.base / 2), q = this.at(v, s + c.base / 2), x = q.clone().sub(p); if (x.lengthSq() < 1e-6) continue; x.normalize();
-        const y = new THREE.Vector3(0, 0, 1).cross(x).normalize(), z = x.clone().cross(y); c.o.matrix.makeBasis(x, y, z).setPosition(p.add(q).multiplyScalar(.5)); c.o.matrixWorldNeedsUpdate = true;
+        const y = this.over(v, s).clone().cross(x).normalize(), z = x.clone().cross(y); c.o.matrix.makeBasis(x, y, z).setPosition(p.add(q).multiplyScalar(.5)); c.o.matrixWorldNeedsUpdate = true;
       }
     }
     if (R.ride && R.v.length) {

@@ -24,7 +24,7 @@ export class Sim {
   }
   // ---------------------------------------------------------------- one joint's own numbers, at q
   shown(j, q = j.q) { return j.s.turns ? ((q % 360) + 360) % 360 : q; }                 // a crank reads 0 to 360, however often it has been round
-  rest(j, q = j.q) { const e = j.s.step, d = ((q % e) + e * 1.5) % e - e / 2; return d; }          // how far past the nearest stop, + or -
+  rest(j, q = j.q) { const e = j.s.step || j.s.lift[0], d = ((q % e) + e * 1.5) % e - e / 2; return d; }          // how far past the nearest stop, + or -
   unit(j) { return j.s.kind === 'slide' ? 1 : DEG; }                               // natural unit (rad or mm) per shown unit
   weight(j, q = j.q) {                            // what gravity does along the joint: g·mm for a hinge, g for a slide; + is towards hi
     const a = j.s.axis; if (j.s.kind === 'slide') return -j.s.grams * a[2];

@@ -4,7 +4,7 @@
 export const CATS = [
   ['straight', 'Straight', 'straight', ['straight', 'diagonal']], ['curve', 'Curves', 'left', ['curve', 'curve 45', 'sbend', 'bank']], ['double', 'Double', 'double', ['double']], ['climb', 'Climbs', 'up', ['climb']],
   ['station', 'Stations', 'station', ['station']], ['bridge', 'Bridges', 'bridge', ['bridge', 'over', 'lift']], ['tunnel', 'Tunnels', 'tunnel', ['tunnel', 'tunnel climb']],
-  ['cliff', 'Cliffs', 'cliff', ['cliff', 'cliff climb']], ['fork', 'Forks', 'fork', ['fork', 'merge', 'turntable']], ['crossing', 'Crossings', 'crossing', ['crossing']], ['end', 'Ends', 'stop', ['end', 'start', 'adapter', 'part']],
+  ['cliff', 'Cliffs', 'cliff', ['cliff', 'cliff climb']], ['fork', 'Forks', 'fork', ['fork', 'merge', 'turntable']], ['crossing', 'Crossings', 'crossing', ['crossing']], ['race', 'Racing', 'loop', ['loop', 'start']], ['end', 'Ends', 'stop', ['end', 'adapter', 'part']],
   ['tools', 'Tools', null, []], ['layouts', 'Layouts', 'loops', []],
 ];
 const TAGS = {
@@ -12,7 +12,7 @@ const TAGS = {
   'curve 45': 'turn bend left right diagonal angle slant half', diagonal: 'straight 45 slant angle line across', bank: 'curve banked lean speed fast race tilt wall high', double: 'two lane lanes parallel pair twin side by side crossover scissors dual',
   station: 'building house hall depot platform stop town city terminal roof garage shed engine workshop', bridge: 'overpass over viaduct girder arch raised', over: 'bridge overpass hump hill up down', lift: 'bridge drawbridge crank lever raise lower open moving bascule hinge swing',
   tunnel: 'rock mountain cave trees nature scenery landscape natural through hole', 'tunnel climb': 'rock mountain cave trees nature scenery landscape natural slope ramp hill down slant', 'cliff climb': 'rock mountain trees pines nature scenery landscape natural slope ramp hill up down rise raise', cliff: 'waterfall water river pond rock mountain trees pines forest nature scenery landscape natural feature raised',
-  turntable: 'turn table round rotate spin circle crank lever handle roundhouse shed engine exits junction gear', fork: 'switch split junction points turnout branch siding y pointer', merge: 'switch join junction points turnout branch siding y', crossing: 'cross intersection x junction plus', end: 'stop buffer bumper wall last finish', start: 'launch tower gravity drop hill begin ramp', part: 'connector clip joiner link tongue click snap join joint small hot wheels orange', adapter: 'peg hole connector male female join convert',
+  turntable: 'turn table round rotate spin circle crank lever handle roundhouse shed engine exits junction gear', fork: 'switch split junction points turnout branch siding y pointer', merge: 'switch join junction points turnout branch siding y', crossing: 'cross intersection x junction plus', end: 'stop buffer bumper wall last finish', start: 'launch tower gravity drop hill begin ramp starting gate race racing release lever clamp table go grid', loop: 'loop looping looper circle upside down round stunt spin race racing trick vertical', part: 'connector clip joiner link tongue click snap join joint small hot wheels orange', adapter: 'peg hole connector male female join convert',
 };
 const SYS = { road: 'road car cars hot wheels hotwheels truck street', rail: 'rail train trains brio thomas wooden railway tracks', both: 'road rail car cars train trains both shared' };
 const SIZE = { S: 'small', M: 'medium', L: 'large big' };
@@ -26,7 +26,7 @@ export function cards(CAT) {
   for (const s of ['road', 'rail']) { const b = out.find(c => c.sys === s && c.type === 'bridge'); if (b) out.push({ key: `${s}|over`, sys: s, type: 'over', size: '', vars: b.vars, name: 'Up and over', tile: 'over' }); }
   for (const c of out) {
     c.cat = CATS.findIndex(x => x[3].includes(c.type));
-    c.words = words([c.name, c.vars.map(e => e.name).join(' '), c.type, TAGS[c.type] || '', SYS[c.sys], c.size, SIZE[(c.size.match(/\b[SML]\b/) || [])[0]] || '', c.type === 'crossing' && c.sys === 'both' ? 'level railroad' : '', c.size === 'Barriers' ? 'barrier gate gates boom arm swing moving lever' : '', c.size === 'Peak' ? 'peak summit mountain alps' : '', c.size === 'Two levels' ? 'double deck water behind gallery tunnel road over train' : ''].join(' ')); c.nameWords = words(c.name); c.noteWords = words(c.vars.map(e => e.note || '').join(' '));
+    c.words = words([c.name, c.vars.map(e => e.name).join(' '), c.type, TAGS[c.type] || '', SYS[c.sys], c.size, SIZE[(c.size.match(/\b[SML]\b/) || [])[0]] || '', c.type === 'crossing' && c.sys === 'both' ? 'level railroad' : '', c.size === 'Barriers' ? 'barrier gate gates boom arm swing moving lever' : '', /^Lever/.test(c.size) ? 'lever arm handle diverter moving push' : '', c.size === 'Peak' ? 'peak summit mountain alps' : '', c.size === 'Two levels' ? 'double deck water behind gallery tunnel road over train' : ''].join(' ')); c.nameWords = words(c.name); c.noteWords = words(c.vars.map(e => e.note || '').join(' '));
   }
   const rank = c => { const t = CATS[c.cat]?.[3] || []; return c.cat * 100 + t.indexOf(c.type) * 10; };
   return out.sort((a, b) => rank(a) - rank(b));

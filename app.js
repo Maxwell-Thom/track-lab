@@ -812,7 +812,7 @@ function routes() {
       const pc = L.get(p.uid), e = L.e(pc), key = p.uid + '.' + p.name; if (seen.has(key)) { loop = seen.get(key) === 0; if (!loop) { const cut = seen.get(key); pts.splice(0, cut); gates.forEach(g => { g.i0 -= cut; g.i1 -= cut; }); loop = true; } break; } seen.set(key, pts.length);
       const l = (e.lines || []).filter(x => x.a === p.name || x.b === p.name); if (!l.length) break;
       const w = l.find(x => !used.has(p.uid + x.a + x.b)) || l[0]; used.add(p.uid + w.a + w.b);
-      const M = L.matrix(pc), q = w.p.map(v => new THREE.Vector3(...v).applyMatrix4(M)); if (w.a !== p.name) q.reverse(); if (e.mech) gates.push({ uid: p.uid, line: e.lines.indexOf(w), i0: Math.max(0, pts.length - 1), i1: pts.length + q.length - 2 }); pts.push(...(pts.length ? q.slice(1) : q));
+      const M = L.matrix(pc), q = w.p.map((v, i) => { const P = new THREE.Vector3(...v).applyMatrix4(M); if (w.u) P.up = new THREE.Vector3(...w.u[i]).transformDirection(M); return P; }); if (w.a !== p.name) q.reverse(); if (e.mech) gates.push({ uid: p.uid, line: e.lines.indexOf(w), i0: Math.max(0, pts.length - 1), i1: pts.length + q.length - 2 }); pts.push(...(pts.length ? q.slice(1) : q));
       const far = w.a === p.name ? w.b : w.a; if (!far) break; const nx = L.graph().joined.get(p.uid + '.' + far); if (!nx) break; p = { uid: nx.uid, name: nx.name };
     }
     return { pts, loop, gates: gates.filter(g => g.i1 > 0).map(g => ({ ...g, i0: Math.max(0, g.i0) })) };
@@ -831,9 +831,10 @@ function startRun() {
   hush(); closeSheet(); runs = routes(); if (!runs.length) return toast('Add a few more pieces first');
   sel = null; mode = 'run'; view.ghosts(null); view.mark(null, null); drawTop(); drawMarks();
   view.startRun(runs, (what, v) => { if (what !== 'wait') v.note = what === 'lap' ? 'round' : 'end'; if (mode === 'run') drawRun(); }); view.run.rideN = 0; drawRun(); view.fit(600); clearWay();
+  if (runs.some(r => r.pts.some(p => p.up) && Math.max(...r.pts.filter(p => !p.up).map(p => p.z)) < 300)) toast('For real, a car needs a start 45 cm up to get round the loop: a table', null, 5200);
 }
 function drawRun() {
-  const R = view.run; if (!R) return; const say = v => { const n = v.rail ? 'Train' : 'Car'; return v.wait ? `${n}: waiting at the ${bareName(L.e(L.get(v.wait.uid)))}` : v.loop ? `${n}: ${v.laps ? plural(v.laps, 'lap') : 'off it goes'}` : v.note === 'end' ? `${n}: end of the line, coming back` : `${n}: this track isn't a loop yet`; };
+  const R = view.run; if (!R) return; const say = v => { const n = v.rail ? 'Train' : 'Car'; return v.wait ? `${n}: waiting at the ${bareName(L.e(L.get(v.wait.uid)))}` : v.loop ? `${n}: ${v.laps ? plural(v.laps, 'lap') : 'off it goes'}` : v.note === 'end' ? `${n}: end of the line, coming back` : `${n}: this track doesn't close yet`; };
   const blocked = issues.filter(i => i.type === 'low' || i.type === 'hit').length;
   const hd = `<div class="hd"><div class="nm"><b>${R.v.map(say).join('. ')}</b><span>${blocked ? `${plural(blocked, 'spot')} would stop them for real: see what to fix` : R.v.some(v => v.gates.some(g => !L.e(L.get(g.uid)).type.includes('fork'))) ? `Tap the ${[...new Set(R.v.flatMap(v => v.gates.map(g => L.e(L.get(g.uid)))).filter(e => !e.type.includes('fork')).map(bareName))].join(' or ')} to work it` : R.v.map(v => `${(v.len / 1000).toFixed(1)} m${v.loop ? ' a lap' : ''}`).join(', ')}</span></div></div>`, acts = `<div class="acts"><button class="act" data-do="pause">${ico(R.paused ? 'play' : 'pause')}${R.paused ? 'Go' : 'Pause'}</button><button class="act" data-do="fast">${ico('fast')}${R.speed === 1 ? 'Normal' : R.speed === 2 ? 'Fast' : 'Slow'}</button><button class="act" data-do="ride">${ico('seat')}${R.ride ? (R.v.length > 1 && R.rideN === 0 ? 'Ride train' : 'Look on') : 'Ride along'}</button><button class="act" data-do="stop">${ico('x')}Stop</button></div>`, d = $('#dock');
   if (d.dataset.acts === acts && d.querySelector('.run')) d.querySelector('.run').innerHTML = hd; else { d.innerHTML = `<div class="run">${hd}</div>${acts}`; d.dataset.acts = acts; }      // the buttons stay put while the words change
