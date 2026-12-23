@@ -13,19 +13,11 @@ const ease = t => 1 - Math.pow(1 - t, 3);
 export class View {
   constructor(canvas, insets) {
     this.canvas = canvas; this.insets = insets; this.objs = new Map(); this.tpl = new Map(); this.tweens = new Set(); this.dirty = true; this.onFrame = null; this.planMode = false;
-    try { this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { this.renderer = null; }
-    const r = this.renderer;
     this.scene = new THREE.Scene(); this.world = new THREE.Group(); this.world.rotation.x = -Math.PI / 2; this.scene.add(this.world);       // engine z-up -> y-up
     this.group = new THREE.Group(); this.ghostGroup = new THREE.Group(); this.carGroup = new THREE.Group(); this.clipGroup = new THREE.Group(); this.world.add(this.group, this.ghostGroup, this.carGroup, this.clipGroup);
     this.world.updateMatrixWorld(true);
-    if (r) {
-      r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.toneMapping = THREE.NeutralToneMapping;
-      r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate = false;
-      this.scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture; this.scene.environmentIntensity = 0.5;
-    }
     this.scene.add(new THREE.HemisphereLight(0xffffff, 0xb9b2a6, 0.75));
-    this.SM = r && r.capabilities.maxTextureSize >= 8192 ? 4096 : 2048;
-    const sun = this.sun = new THREE.DirectionalLight(0xfff6ea, 2.2); sun.castShadow = true; sun.shadow.mapSize.set(this.SM, this.SM); sun.shadow.bias = -0.0002; this.scene.add(sun, sun.target);
+    const sun = this.sun = new THREE.DirectionalLight(0xfff6ea, 2.2); sun.castShadow = true; sun.shadow.bias = -0.0002; this.scene.add(sun, sun.target);
     this.floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: 0.18 })); this.floor.rotation.x = -Math.PI / 2; this.floor.receiveShadow = true;
     this.grid = new THREE.GridHelper(1, 1, 0xc4cad3, 0xd5dae1); this.scene.add(this.floor);
     this.camera = new THREE.PerspectiveCamera(36, 1, 4, 60000); this.camera.position.set(600, 700, 900);
@@ -33,22 +25,44 @@ export class View {
       change: () => { this.dirty = true; }, start: () => { this.stopCam(); this.touched = (this.touched || 0) + 1; }, tap: (x, y) => this.onTap && this.onTap(x, y), grab: (x, y) => this.onGrab && this.onGrab(x, y), pull: (x, y) => this.onPull(x, y), let: () => this.onLet(), rect: () => this.rect(),
       floor: () => this.layout && this.layout.pieces.length ? this.layout.floor() : 0, box: () => this.worldBox(),
     });
-    this.gltf = new GLTFLoader(); this.mats = {};
+    this.gltf = new GLTFLoader(); this.mats = {}; this.setUp(canvas);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) this.shadows(); }); addEventListener('pageshow', () => this.shadows());
     addEventListener('resize', () => this.resize()); this.resize();
     const loop = now => { requestAnimationFrame(loop); this.frame(now); }; requestAnimationFrame(loop);
+  }
+  // A phone can take the graphics memory back at any time (another app, low battery). The page then keeps its last picture
+  // and nothing that is drawn after that shows. So the renderer can be made again, on a canvas of its own, as often as needed.
+  setUp(canvas) {
+    let r; try { r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { return false; }
+    const poor = this.lost > 1, small = matchMedia('(pointer: coarse)').matches || r.capabilities.maxTextureSize < 8192;       // a phone gets a shadow of a quarter of the memory; it is as sharp as its screen
+    this.renderer = r; this.canvas = canvas; this.SM = poor ? 1024 : small ? 2048 : 4096;
+    r.setPixelRatio(Math.min(devicePixelRatio, poor ? 1.5 : 2)); r.toneMapping = THREE.NeutralToneMapping;
+    r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate = false;
+    this.scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture; this.scene.environmentIntensity = 0.5;
+    const s = this.sun.shadow; s.mapSize.set(this.SM, this.SM); if (s.map) { s.map.dispose(); s.map = null; }
+    canvas.addEventListener('webglcontextlost', e => e.preventDefault()); return true;
+  }
+  alive(now) {                                   // is there still something to draw on? If not, make it again
+    const r = this.renderer; if (!r) return false; if (!r.getContext().isContextLost()) return true;
+    if (document.hidden || now < (this.again || 0)) return false; this.lost = (this.lost || 0) + 1; this.again = now + 700;
+    const old = r.domElement, c = old.cloneNode(false); if (!this.setUp(c)) return false; old.replaceWith(c); try { r.dispose(); } catch (e) { }
+    for (const k in this.mats) this.mats[k].needsUpdate = true; this.floor.material.needsUpdate = true; this.resize(); if (this.layout) this.lights(); this.shadows(); return true;
   }
   resize() { const w = innerWidth, h = innerHeight; if (this.renderer) this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.dirty = true; }
   tween(dur, step, done, tag) { if (calm.matches) dur = 1; const t = { t0: performance.now(), dur, step, done, tag }; this.tweens.add(t); return t; }
   stopCam() { for (const t of this.tweens) if (t.tag === 'cam') this.tweens.delete(t); }
-  frame(now) {
-    for (const t of [...this.tweens]) { const k = Math.min(1, Math.max(0, (now - t.t0) / t.dur)); t.step(ease(k)); if (k >= 1) { this.tweens.delete(t); t.done && t.done(); } this.dirty = true; }
-    if (this.run) { this.stepRun(now); this.dirty = true; }
-    if (this.onTick && this.onTick(Math.min(.05, (now - (this.ticked || now)) / 1000), now)) this.dirty = true; this.ticked = now;
-    this.controls.update();
+  frame(now) {                                   // one part that fails must never stop the picture
+    const go = f => { try { f(); } catch (e) { console.error(e); } };
+    for (const t of [...this.tweens]) { const k = Math.min(1, Math.max(0, (now - t.t0) / t.dur)); if (k >= 1) this.tweens.delete(t); go(() => { t.step(ease(k)); if (k >= 1 && t.done) t.done(); }); this.dirty = true; }
+    if (this.run) { go(() => this.stepRun(now)); this.dirty = true; }
+    go(() => { if (this.onTick && this.onTick(Math.min(.05, (now - (this.ticked || now)) / 1000), now)) this.dirty = true; }); this.ticked = now;
+    this.controls.update(); const alive = this.alive(now);
     if (!this.dirty) return; this.dirty = false;
-    this.onFrame && this.onFrame();
-    if (this.renderer) this.renderer.render(this.scene, this.camera);
+    go(() => this.onFrame && this.onFrame());
+    if (alive) this.renderer.render(this.scene, this.camera); else if (this.renderer) this.dirty = true;
   }
+  // what no layout on the screen uses gives its graphics memory back; it is sent again when it is needed
+  tidy() { const used = new Set(); for (const o of this.objs.values()) used.add(o.userData.eid); for (const g of this.ghostGroup.children) used.add(g.userData.eid); for (const [id, p] of this.tpl) if (!used.has(id)) p.then(t => t.traverse(m => m.isMesh && m.geometry.dispose()), () => { }); }
 
   // ---------------------------------------------------------------- pieces
   mat(col) { return this.mats[col] ||= new THREE.MeshStandardMaterial({ color: FIL[col] || '#999', roughness: col === 'white' ? .75 : .55, metalness: 0 }); }
@@ -64,17 +78,17 @@ export class View {
         const m = new THREE.Mesh(toCreasedNormals(g, THREE.MathUtils.degToRad((e.faceted || []).includes(col) ? 0.5 : 14)), this.mat(col)); m.name = col; if (nm[2] !== undefined) m.userData.j = +nm[2]; grp.add(m);
       });
       if (e.mech) this.pose(grp, this.mechs[e.id], null); return grp;
-    }));
+    }, x => { this.tpl.delete(e.id); throw x; }));
     return this.tpl.get(e.id);
   }
   async sync(layout, fresh = []) {
-    this.layout = layout; const n = this.syncN = (this.syncN || 0) + 1;
+    this.layout = layout; const n = this.syncN = (this.syncN || 0) + 1; let short = false;
     const keep = new Set(layout.pieces.map(p => p.uid));
     for (const [u, o] of this.objs) if (!keep.has(u)) { this.group.remove(o); this.objs.delete(u); }
     await Promise.all(layout.pieces.map(async pc => {
       const e = layout.e(pc); let o = this.objs.get(pc.uid);
       if (!o || o.userData.eid !== e.id) {
-        const tpl = await this.template(e); if (!layout.get(pc.uid) || this.layout !== layout) return;
+        const tpl = await this.template(e).catch(() => null); if (!tpl) { short = true; return; } if (!layout.get(pc.uid) || this.layout !== layout) return;
         const was = this.objs.get(pc.uid); if (was && was.userData.eid === layout.e(layout.get(pc.uid)).id) o = was;
         else {
           if (was) this.group.remove(was);
@@ -90,8 +104,8 @@ export class View {
         const t = this.tween(260, s => { o.visible = performance.now() >= t0; up.makeTranslation(0, 0, 46 * (1 - s)); o.matrix.copy(up.multiply(layout.get(pc.uid) ? layout.matrix(layout.get(pc.uid)) : M)); o.matrixWorldNeedsUpdate = true; }, () => this.shadows()); t.t0 = t0;
       } else { o.matrix.copy(M); o.matrixWorldNeedsUpdate = true; }
     }));
-    if (n !== this.syncN) return;
-    this.mark(this.sel, this.bad, this.planned); this.lights(); this.clips(layout);
+    if (n !== this.syncN) return; this.miss = short ? (this.miss || 0) + 1 : 0; if (short && this.miss < 8) setTimeout(() => n === this.syncN && this.sync(layout), 600 * this.miss);      // no signal for a moment: ask again
+    this.mark(this.sel, this.bad, this.planned); this.lights(); this.clips(layout); if (this.tpl.size > 60) this.tidy();
   }
   mark(sel, bad, plan = false) {                 // plan: pieces that would be new, in plain orange whatever they are made of
     this.sel = sel; this.bad = bad; this.planned = plan;
@@ -147,7 +161,7 @@ export class View {
   async ghosts(list, color = 0xE8590C, alpha = .26) {      // [{ e, M (with the mirror already in it) }]
     const n = this.ghostN = (this.ghostN || 0) + 1; this.ghostGroup.clear(); this.dirty = true; if (!list || !list.length) return;
     const mat = (this.ghostMats ||= {})[color] ||= new THREE.MeshBasicMaterial({ color, transparent: true, opacity: alpha, depthWrite: false });
-    for (const g of list) { const tpl = await this.template(g.e); if (n !== this.ghostN) return; const o = tpl.clone(true); o.traverse(m => { if (m.isMesh) m.material = mat; }); o.matrixAutoUpdate = false; o.matrix.copy(g.M); this.ghostGroup.add(o); }
+    for (const g of list) { const tpl = await this.template(g.e); if (n !== this.ghostN) return; const o = tpl.clone(true); o.traverse(m => { if (m.isMesh) m.material = mat; }); o.matrixAutoUpdate = false; o.matrix.copy(g.M); o.userData = { eid: g.e.id }; this.ghostGroup.add(o); }
     this.world.updateMatrixWorld(true); this.dirty = true;
   }
 

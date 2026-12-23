@@ -286,17 +286,19 @@ function ask(o) {                                  // { title, why, gen, from: t
 function lookOn(P) {
   if (P !== plan || mode !== 'plan') return; const A = P.A, got = A.step(11); if (got) P.dirty = true; const good = A.good().length, first = !P.list.length;
   if (P.dirty && (!first || good > 2 || A.spent > 350 && A.all.length || A.done || A.paused)) gather(P);
-  if (A.done || A.paused || A.spent > P.limit) { if (P.dirty) gather(P); P.idle = true; return paintPlan(); } P.t = setTimeout(() => lookOn(P), 13);
+  if (A.done || A.paused || A.spent > P.limit) { if (P.dirty) gather(P); P.idle = true; if (!P.touched && P.i) P.i = 0; paintPlan(); return showPlan(); } P.t = setTimeout(() => lookOn(P), 13);
 }
 function gather(P) {                               // what is up stays where it is once you have started choosing; new ones join below
   P.dirty = false; const best = P.A.best(5), cur = P.list[P.i]; if (!P.touched) { P.list = best; P.i = Math.max(0, cur ? best.findIndex(p => p.sig === cur.sig) : 0); if (P.i > 0 && best[0].score < cur.score - 1.5) P.i = 0; }
   else { P.list = P.list.map(p => best.find(q => q.sig === p.sig) || p); for (const p of best) if (P.list.length < 6 && !P.list.some(q => q.sig === p.sig)) P.list.push(p); } paintPlan(); showPlan();
 }
 function showPlan() {                              // the layout as it would be: new pieces lit, what comes out as a red shadow
-  const P = plan, p = P?.list[P.i]; if (!p || P.shown === p) return; P.shown = p; const lay = p.lay, was = P.from, lit = new Set([...p.fresh, ...p.mine]); view.sync(lay, []).then(() => { if (plan === P && P.shown === p) view.mark(lit, new Set(p.left ? lay.issues(null).filter(i => i.type !== 'high').flatMap(i => i.uids.slice(0, 1)).filter(u => !lit.has(u)) : []), true); }); view.mark(lit, null, true);
+  const P = plan, p = P?.list[P.i]; if (!p) return; if (P.shown === p && view.layout === p.lay) return aimPlan(); P.shown = p; P.aimed = null; const lay = p.lay, was = P.from, lit = new Set([...p.fresh, ...p.mine]); view.sync(lay, []).then(() => { if (plan === P && P.shown === p) view.mark(lit, new Set(p.left ? lay.issues(null).filter(i => i.type !== 'high').flatMap(i => i.uids.slice(0, 1)).filter(u => !lit.has(u)) : []), true); }); view.mark(lit, null, true);
   const gone = [...p.drop, ...(P.cut || [])].map(u => was.get(u)).filter(q => q && !lay.pieces.some(z => z.ref.piece === q.ref.piece && Math.hypot(z.matrix[0][3] - q.matrix[0][3], z.matrix[1][3] - q.matrix[1][3]) < 4)); view.ghosts(gone.map(q => ({ e: was.e(q), M: was.matrix(q) })), 0xC62A1C, .32);
-  const b = new THREE.Box3(); for (const u of lit) if (lay.get(u)) b.union(lay.boxOf(lay.get(u))); for (const q of gone) b.union(was.boxOf(q)); if (b.isEmpty()) for (const u of p.moved.slice(0, 40)) b.union(lay.boxOf(lay.get(u))); if (!b.isEmpty() && !view.sees(b)) view.look(b);
+  const b = new THREE.Box3(); for (const u of lit) if (lay.get(u)) b.union(lay.boxOf(lay.get(u))); for (const q of gone) b.union(was.boxOf(q)); if (b.isEmpty()) for (const u of p.moved.slice(0, 40)) b.union(lay.boxOf(lay.get(u))); P.box = b.isEmpty() ? null : b; P.hand = view.touched; aimPlan();
 }
+// all of the change stays in view, above the sheet, also when the sheet grows; not after you have moved the map yourself
+function aimPlan() { const P = plan, h = $('#dock').offsetHeight; if (!P?.box || P.aimed === h || P.hand !== view.touched) return; P.aimed = h; if (!view.sees(P.box)) view.look(P.box); }
 const tally = p => { const a = p.fresh_.length, b = p.spare.length; return `${a ? `<b>+${a}</b>` : ''}${b ? `<i>−${b}</i>` : ''}${a + b ? '' : '<u>0</u>'}`; };
 function costs(p) {
   const s = []; if (p.steps && p.steps.length > 1) s.push('Then ' + p.steps.slice(1).map(x => x.replace(/^./, c => c.toLowerCase())).join(', then ')); else if (p.left) s.push(`Then ${plural(p.left, 'thing')} to fix`); if (p.fresh_.length) s.push('In: ' + names(p.fresh_)); if (p.spare.length) s.push('Out: ' + names(p.spare)); if (!p.fresh_.length && !p.spare.length && !p.open) s.push(p.into.length ? 'The same pieces, laid another way' : p.moved.length ? 'No other pieces' : 'As it is'); if (p.open && !s.length) s.push('Go on from there yourself'); if (p.how.also) s.push(`The ${p.how.also === 'rail' ? 'train track' : 'road'} changes too`); return s.join('. ');
@@ -315,8 +317,8 @@ function planHTML() {
     <div class="opts" role="radiogroup" aria-label="Ways to do it">${P.list.map((q, i) => `<button class="opt" role="radio" data-opt="${i}" aria-checked="${i === P.i}">${q.mini ||= mini(q, P.from)}<span class="tx"><b>${esc(q.title)}</b><small>${esc(costs(q))}</small></span><span class="n" aria-label="${plural(q.fresh_.length, 'new piece')}, ${q.spare.length} left over">${tally(q)}</span></button>`).join('')}${!n ? `<div class="opt wait"${P.idle ? ' hidden' : ''}><i></i></div>` : ''}</div>
     <div class="row go2"><button class="big" data-do="doplan"${p ? '' : ' disabled'}>${p ? (p.left ? 'Do this step' : p.open ? 'Leave it open' : 'Do it') : 'Looking'}</button>${P.idle && (P.A.paused || !P.A.done) ? `<button class="tool" data-do="deeper">More ways</button>` : P.idle ? '' : `<span class="look" role="status">Still looking</span>`}</div>`;
 }
-function paintPlan() { if (mode !== 'plan') return; const d = $('#dock'), s = d.querySelector('.opts')?.scrollTop || 0; d.innerHTML = planHTML(); const o = d.querySelector('.opts'); if (o) o.scrollTop = s; sizeDock(); }
-function pickPlan(i) { const P = plan; if (!P || !P.list[i]) return; P.touched = true; P.i = i; buzz(6); paintPlan(); showPlan(); }
+function paintPlan() { if (mode !== 'plan') return; const d = $('#dock'), s = d.querySelector('.opts')?.scrollTop || 0; d.innerHTML = planHTML(); const o = d.querySelector('.opts'); if (o) o.scrollTop = s; sizeDock(); aimPlan(); }
+function pickPlan(i) { const P = plan; if (!P || !P.list[i]) return; P.touched = true; P.i = i; P.hand = view.touched; P.aimed = null; P.box = null; buzz(6); try { showPlan(); } finally { paintPlan(); } }
 function deeper() { const P = plan; P.A.deep = true; P.A.paused = false; P.A.rest = false; P.limit = P.A.spent + 9000; P.idle = false; P.touched = true; paintPlan(); lookOn(P); }
 function endPlan() { const P = plan; if (!P) return; clearTimeout(P.t); plan = null; view.ghosts(null); }
 function noPlan() { const P = plan; endPlan(); ({ sel, last, active } = P.back); many = P.back.many || []; mode = P.back.mode; if (sel && !L.get(sel)) sel = null; if (!sel && (mode === 'piece' || mode === 'try')) mode = 'build'; refresh([]); }
