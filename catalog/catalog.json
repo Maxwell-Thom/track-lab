@@ -188,7 +188,7 @@
 },
 "grid": 36,
 "cell": 5.0,
-"shapes": "shapes.json?v=4349b946",
+"shapes": "shapes.json?v=54af0687",
 "mech": "mech.json?v=8e7cd137",
 "filaments": {
 "blue": "#1E5AC8",
@@ -10841,7 +10841,7 @@
 ],
 "pull": 2,
 "mesh": "pieces/cliff_road-dc8cb4b4.glb?v=c8ef08e4",
-"thumb": "thumbs/cliff_road-dc8cb4b4.jpg?v=75752a0b"
+"thumb": "thumbs/cliff_road-dc8cb4b4.jpg?v=90d4500e"
 },
 {
 "id": "cliff_road-19b98456",
@@ -11093,7 +11093,7 @@
 ],
 "pull": 2,
 "mesh": "pieces/cliff_road-19b98456.glb?v=5baf3cd6",
-"thumb": "thumbs/cliff_road-19b98456.jpg?v=ca2cc46c"
+"thumb": "thumbs/cliff_road-19b98456.jpg?v=8ecea2ca"
 },
 {
 "id": "cliff_road-4305ca74",
@@ -12269,7 +12269,7 @@
 ],
 "pull": 2,
 "mesh": "pieces/cliff_road-16b66613.glb?v=e3250798",
-"thumb": "thumbs/cliff_road-16b66613.jpg?v=f3b80d3e"
+"thumb": "thumbs/cliff_road-16b66613.jpg?v=8e72f148"
 },
 {
 "id": "cliff_road-1725cc58",
@@ -12521,7 +12521,7 @@
 ],
 "pull": 2,
 "mesh": "pieces/cliff_road-1725cc58.glb?v=5a8a5be1",
-"thumb": "thumbs/cliff_road-1725cc58.jpg?v=f3ff4d60"
+"thumb": "thumbs/cliff_road-1725cc58.jpg?v=e7864f25"
 },
 {
 "id": "cliff_road-8f6aa136",
@@ -12773,7 +12773,7 @@
 ],
 "pull": 2,
 "mesh": "pieces/cliff_road-8f6aa136.glb?v=33a3fd4a",
-"thumb": "thumbs/cliff_road-8f6aa136.jpg?v=2b2dad14"
+"thumb": "thumbs/cliff_road-8f6aa136.jpg?v=149fd08b"
 },
 {
 "id": "cliff_road-cbaab0ed",
@@ -13025,7 +13025,7 @@
 ],
 "pull": 2,
 "mesh": "pieces/cliff_road-cbaab0ed.glb?v=a7aa06cf",
-"thumb": "thumbs/cliff_road-cbaab0ed.jpg?v=8fe02b10"
+"thumb": "thumbs/cliff_road-cbaab0ed.jpg?v=c8e673ed"
 },
 {
 "id": "cliff_road-92ffa74a",
@@ -14046,7 +14046,7 @@
 ],
 "pull": 2,
 "mesh": "pieces/cliff_road-a05a47b5.glb?v=579f4422",
-"thumb": "thumbs/cliff_road-a05a47b5.jpg?v=701e7897"
+"thumb": "thumbs/cliff_road-a05a47b5.jpg?v=17a87256"
 },
 {
 "id": "cliff_road-5fcab59b",
@@ -25953,7 +25953,7 @@
 "pull": 2,
 "mech": true,
 "mesh": "pieces/lift_bridge-c06deb24.glb?v=9f45d4d9",
-"thumb": "thumbs/lift_bridge-c06deb24.jpg?v=5e8ae6a2"
+"thumb": "thumbs/lift_bridge-c06deb24.jpg?v=575b56e6"
 },
 {
 "id": "mountain_tunnel-4070f22f",
@@ -26376,7 +26376,7 @@
 "green"
 ],
 "mesh": "pieces/rock_tunnel-a031e5bd.glb?v=b5a872e7",
-"thumb": "thumbs/rock_tunnel-a031e5bd.jpg?v=011a9827"
+"thumb": "thumbs/rock_tunnel-a031e5bd.jpg?v=62d8153e"
 },
 {
 "id": "rock_tunnel-533401ca",
@@ -26592,7 +26592,7 @@
 "green"
 ],
 "mesh": "pieces/rock_tunnel-533401ca.glb?v=2908103b",
-"thumb": "thumbs/rock_tunnel-533401ca.jpg?v=804ca1cc"
+"thumb": "thumbs/rock_tunnel-533401ca.jpg?v=5d8f8292"
 },
 {
 "id": "rock_tunnel-fed48f56",
@@ -27054,7 +27054,7 @@
 "green"
 ],
 "mesh": "pieces/rock_tunnel-aff6143f.glb?v=891e2c07",
-"thumb": "thumbs/rock_tunnel-aff6143f.jpg?v=5a331182"
+"thumb": "thumbs/rock_tunnel-aff6143f.jpg?v=ca764dea"
 },
 {
 "id": "rock_tunnel-a63ebb14",
@@ -27300,7 +27300,7 @@
 "green"
 ],
 "mesh": "pieces/rock_tunnel-a63ebb14.glb?v=fef4d380",
-"thumb": "thumbs/rock_tunnel-a63ebb14.jpg?v=9c37cedc"
+"thumb": "thumbs/rock_tunnel-a63ebb14.jpg?v=65bc6160"
 },
 {
 "id": "rock_tunnel-be1a9e89",
@@ -27766,7 +27766,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-61bf89e6.glb?v=785f058e",
-"thumb": "thumbs/cliff_road-61bf89e6.jpg?v=e9db00f8"
+"thumb": "thumbs/cliff_road-61bf89e6.jpg?v=e139d4b6"
 },
 {
 "id": "cliff_road-76fd5652",
@@ -27986,7 +27986,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-76fd5652.glb?v=3e393ba5",
-"thumb": "thumbs/cliff_road-76fd5652.jpg?v=8066cb48"
+"thumb": "thumbs/cliff_road-76fd5652.jpg?v=74a5b402"
 },
 {
 "id": "cliff_road-0ffe5f8e",
@@ -28206,7 +28206,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-0ffe5f8e.glb?v=f417cd1e",
-"thumb": "thumbs/cliff_road-0ffe5f8e.jpg?v=36ea766d"
+"thumb": "thumbs/cliff_road-0ffe5f8e.jpg?v=a70886ad"
 },
 {
 "id": "cliff_road-cc90cb46",
@@ -28456,7 +28456,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-cc90cb46.glb?v=49100d08",
-"thumb": "thumbs/cliff_road-cc90cb46.jpg?v=dd414402"
+"thumb": "thumbs/cliff_road-cc90cb46.jpg?v=fcbdc20b"
 },
 {
 "id": "cliff_road-f9574b66",
@@ -28706,7 +28706,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-f9574b66.glb?v=d887a3d1",
-"thumb": "thumbs/cliff_road-f9574b66.jpg?v=dacfdc40"
+"thumb": "thumbs/cliff_road-f9574b66.jpg?v=2f4a9421"
 },
 {
 "id": "cliff_road-7b28d8e4",
@@ -29676,7 +29676,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-3c642b6d.glb?v=7b60346f",
-"thumb": "thumbs/cliff_road-3c642b6d.jpg?v=97eb5eb2"
+"thumb": "thumbs/cliff_road-3c642b6d.jpg?v=1469f6dd"
 },
 {
 "id": "cliff_road-0d7cf83d",
@@ -29926,7 +29926,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-0d7cf83d.glb?v=404d2561",
-"thumb": "thumbs/cliff_road-0d7cf83d.jpg?v=872ec3a0"
+"thumb": "thumbs/cliff_road-0d7cf83d.jpg?v=3c009c27"
 },
 {
 "id": "cliff_road-78d6f10b",
@@ -30176,7 +30176,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-78d6f10b.glb?v=585b51e1",
-"thumb": "thumbs/cliff_road-78d6f10b.jpg?v=ffeb460b"
+"thumb": "thumbs/cliff_road-78d6f10b.jpg?v=a77464a5"
 },
 {
 "id": "cliff_road-0f88b670",
@@ -30676,7 +30676,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-d805bc2e.glb?v=17b6b446",
-"thumb": "thumbs/cliff_road-d805bc2e.jpg?v=4b6b3c68"
+"thumb": "thumbs/cliff_road-d805bc2e.jpg?v=4189093f"
 },
 {
 "id": "cliff_road-aa9c7fee",
@@ -30931,7 +30931,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-aa9c7fee.glb?v=25a03667",
-"thumb": "thumbs/cliff_road-aa9c7fee.jpg?v=0a0accb6"
+"thumb": "thumbs/cliff_road-aa9c7fee.jpg?v=d4f4743c"
 },
 {
 "id": "cliff_road-9b064769",
@@ -31311,7 +31311,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-8fb96a94.glb?v=9dc3a338",
-"thumb": "thumbs/cliff_road-8fb96a94.jpg?v=9dc7f200"
+"thumb": "thumbs/cliff_road-8fb96a94.jpg?v=e939f2be"
 },
 {
 "id": "cliff_road-9391d20c",
@@ -31691,7 +31691,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-98619da0.glb?v=fec975f1",
-"thumb": "thumbs/cliff_road-98619da0.jpg?v=7fca95ca"
+"thumb": "thumbs/cliff_road-98619da0.jpg?v=4b36229c"
 },
 {
 "id": "turntable-c3e8d710",
@@ -32237,10 +32237,11 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/turntable-c3e8d710.3mf?v=c1edf9a9",
-"parts": "files/turntable-c3e8d710-parts.3mf?v=9c761dca",
-"3mf_mirror": "files/turntable-c3e8d710-mirror.3mf?v=729d02cc",
-"parts_mirror": "files/turntable-c3e8d710-mirror-parts.3mf?v=1d7b70b3"
+"3mf": "files/turntable-c3e8d710.3mf?v=83d95685",
+"parts": "files/turntable-c3e8d710-parts.3mf?v=f29c28de",
+"3mf_mirror": "files/turntable-c3e8d710-mirror.3mf?v=1dd4592d",
+"parts_mirror": "files/turntable-c3e8d710-mirror-parts.3mf?v=f9b5f63b",
+"test": "files/turntable-test.3mf?v=91a5c5f3"
 },
 "hidden": false,
 "default_mirror": false,
@@ -32249,7 +32250,7 @@
 "together": "Set the crank on its pin. Press the open ring in over it. Lower the table with the two small triangles facing each other, then turn it.",
 "mech": true,
 "mesh": "pieces/turntable-c3e8d710.glb?v=aa4b96b8",
-"thumb": "thumbs/turntable-c3e8d710.jpg?v=27387de4"
+"thumb": "thumbs/turntable-c3e8d710.jpg?v=92db868f"
 },
 {
 "id": "turntable-0304ac03",
@@ -32586,10 +32587,11 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/turntable-0304ac03.3mf?v=c7bf0b88",
-"parts": "files/turntable-0304ac03-parts.3mf?v=1fb81050",
-"3mf_mirror": "files/turntable-0304ac03-mirror.3mf?v=f26bcdcd",
-"parts_mirror": "files/turntable-0304ac03-mirror-parts.3mf?v=18eeef5f"
+"3mf": "files/turntable-0304ac03.3mf?v=e2b46b38",
+"parts": "files/turntable-0304ac03-parts.3mf?v=044e0535",
+"3mf_mirror": "files/turntable-0304ac03-mirror.3mf?v=ff993e1e",
+"parts_mirror": "files/turntable-0304ac03-mirror-parts.3mf?v=d7c65008",
+"test": "files/turntable-test.3mf?v=91a5c5f3"
 },
 "hidden": false,
 "default_mirror": false,
@@ -32598,7 +32600,7 @@
 "together": "Set the crank on its pin. Press the open ring in over it. Lower the table with the two small triangles facing each other, then turn it.",
 "mech": true,
 "mesh": "pieces/turntable-0304ac03.glb?v=794e08ef",
-"thumb": "thumbs/turntable-0304ac03.jpg?v=7b6a5e75"
+"thumb": "thumbs/turntable-0304ac03.jpg?v=708a7a30"
 },
 {
 "id": "turntable-27790963",
@@ -32616,7 +32618,7 @@
 "exits": 4,
 "size": "L"
 },
-"note": "Long enough for an engine with its tender or a wagon: up to 18 cm",
+"note": "Long enough for an engine with its tender or a wagon: up to 18 cm. Its side exits both have holes",
 "ports": [
 {
 "name": "in",
@@ -32696,7 +32698,7 @@
 1.0
 ],
 "kind": "brio",
-"gender": "male"
+"gender": "female"
 }
 ],
 "lines": [
@@ -32973,17 +32975,17 @@
 ],
 [
 306.0,
-162.0,
+143.8,
 24.0
 ]
 ],
 "size_mm": [
 306,
-306,
+288,
 36
 ],
-"grams": 555,
-"hours": 9.79,
+"grams": 529,
+"hours": 9.63,
 "stands": -12.0,
 "colours": [
 "blue",
@@ -32995,10 +32997,11 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/turntable-27790963.3mf?v=866adffb",
-"parts": "files/turntable-27790963-parts.3mf?v=7eae6df6",
-"3mf_mirror": "files/turntable-27790963-mirror.3mf?v=c1e21f9c",
-"parts_mirror": "files/turntable-27790963-mirror-parts.3mf?v=572ed595"
+"3mf": "files/turntable-27790963.3mf?v=5906d853",
+"parts": "files/turntable-27790963-parts.3mf?v=399d653c",
+"3mf_mirror": "files/turntable-27790963-mirror.3mf?v=5d9f8b92",
+"parts_mirror": "files/turntable-27790963-mirror-parts.3mf?v=bfacf2cf",
+"test": "files/turntable-test.3mf?v=91a5c5f3"
 },
 "hidden": false,
 "default_mirror": false,
@@ -33006,8 +33009,8 @@
 "apart": "table and crank",
 "together": "Set the crank on its pin. Press the open ring in over it. Lower the table with the two small triangles facing each other, then turn it.",
 "mech": true,
-"mesh": "pieces/turntable-27790963.glb?v=c68ddafc",
-"thumb": "thumbs/turntable-27790963.jpg?v=7a16f5c2"
+"mesh": "pieces/turntable-27790963.glb?v=2036a025",
+"thumb": "thumbs/turntable-27790963.jpg?v=f8da6d35"
 },
 {
 "id": "rail_buffer-4e52fc8e",
@@ -34023,7 +34026,7 @@
 ],
 "pull": 2,
 "mesh": "pieces/level_crossing-eecfdd63.glb?v=b8862090",
-"thumb": "thumbs/level_crossing-eecfdd63.jpg?v=c779c68f"
+"thumb": "thumbs/level_crossing-eecfdd63.jpg?v=c65edc90"
 },
 {
 "id": "crossing_gate-f368cb24",
@@ -35087,7 +35090,7 @@
 "faceted": [],
 "pull": 2,
 "mesh": "pieces/double-d7041421.glb?v=93b7630f",
-"thumb": "thumbs/double-d7041421.jpg?v=310bfed3"
+"thumb": "thumbs/double-d7041421.jpg?v=88171e00"
 },
 {
 "id": "double-2ea9a2d0",
@@ -35493,7 +35496,7 @@
 "faceted": [],
 "pull": 2,
 "mesh": "pieces/double-2ea9a2d0.glb?v=19db8682",
-"thumb": "thumbs/double-2ea9a2d0.jpg?v=d2309b6f"
+"thumb": "thumbs/double-2ea9a2d0.jpg?v=be21c5dd"
 },
 {
 "id": "two_level_falls-ba542908",
@@ -35843,7 +35846,7 @@
 ],
 "pull": 2,
 "mesh": "pieces/two_level_falls-ba542908.glb?v=8ba1de1a",
-"thumb": "thumbs/two_level_falls-ba542908.jpg?v=01d4eabc"
+"thumb": "thumbs/two_level_falls-ba542908.jpg?v=ceddd289"
 },
 {
 "id": "junction_hall-a31b941c",
@@ -36248,7 +36251,7 @@
 "faceted": [],
 "pull": 2,
 "mesh": "pieces/junction_hall-a31b941c.glb?v=94a90619",
-"thumb": "thumbs/junction_hall-a31b941c.jpg?v=5a295784"
+"thumb": "thumbs/junction_hall-a31b941c.jpg?v=808b01cb"
 },
 {
 "id": "central_station-86156ae6",
@@ -36654,7 +36657,7 @@
 "faceted": [],
 "pull": 2,
 "mesh": "pieces/central_station-86156ae6.glb?v=021a0523",
-"thumb": "thumbs/central_station-86156ae6.jpg?v=3da64253"
+"thumb": "thumbs/central_station-86156ae6.jpg?v=f95bc636"
 },
 {
 "id": "road_connector-4cdfb7f5",
@@ -37049,7 +37052,7 @@
 "faceted": [],
 "pull": 2,
 "mesh": "pieces/engine_shed-d9839a3f.glb?v=6dbf1fb7",
-"thumb": "thumbs/engine_shed-d9839a3f.jpg?v=3ad166bf"
+"thumb": "thumbs/engine_shed-d9839a3f.jpg?v=716c8e3f"
 },
 {
 "id": "brio_straight-6f5b6557",
@@ -40124,30 +40127,30 @@
 {
 "id": "every_piece",
 "name": "Every Piece",
-"file": "examples/every_piece.json?v=a18ce0aa",
-"pieces": 281,
-"thumb": "catalog/examples/every_piece.jpg?v=fcdc0faa"
+"file": "examples/every_piece.json?v=ed6e6a26",
+"pieces": 283,
+"thumb": "catalog/examples/every_piece.jpg?v=34109ffb"
 },
 {
 "id": "lift_bridge",
 "name": "Lift Bridge",
 "file": "examples/lift_bridge.json?v=50d1854c",
 "pieces": 23,
-"thumb": "catalog/examples/lift_bridge.jpg?v=b110db39"
+"thumb": "catalog/examples/lift_bridge.jpg?v=d58416ef"
 },
 {
 "id": "cliffs_and_tunnels",
 "name": "Cliffs and Tunnels",
 "file": "examples/cliffs_and_tunnels.json?v=e1a929f2",
 "pieces": 21,
-"thumb": "catalog/examples/cliffs_and_tunnels.jpg?v=10c269f7"
+"thumb": "catalog/examples/cliffs_and_tunnels.jpg?v=d77ee3fc"
 },
 {
 "id": "mountain_pass",
 "name": "Mountain Pass",
 "file": "examples/mountain_pass.json?v=17a7a74b",
 "pieces": 20,
-"thumb": "catalog/examples/mountain_pass.jpg?v=092e77e1"
+"thumb": "catalog/examples/mountain_pass.jpg?v=d9542909"
 },
 {
 "id": "twin_tracks",
@@ -40168,14 +40171,14 @@
 "name": "Crossroads",
 "file": "examples/crossroads.json?v=540038aa",
 "pieces": 16,
-"thumb": "catalog/examples/crossroads.jpg?v=bbad09fd"
+"thumb": "catalog/examples/crossroads.jpg?v=3581b8a4"
 },
 {
 "id": "central_loops",
 "name": "Central Station loops",
 "file": "examples/central_loops.json?v=438375a7",
 "pieces": 13,
-"thumb": "catalog/examples/central_loops.jpg?v=9f126b45"
+"thumb": "catalog/examples/central_loops.jpg?v=30cf5f22"
 },
 {
 "id": "first_print",
@@ -40183,7 +40186,7 @@
 "file": "examples/first_print.json?v=89806db9",
 "pieces": 36,
 "hidden": true,
-"thumb": "catalog/examples/first_print.jpg?v=aaeb6f2b"
+"thumb": "catalog/examples/first_print.jpg?v=14b05294"
 },
 {
 "id": "first_print_sturdy",
@@ -40191,14 +40194,14 @@
 "file": "examples/first_print_sturdy.json?v=4a4b31dc",
 "pieces": 36,
 "hidden": true,
-"thumb": "catalog/examples/first_print_sturdy.jpg?v=8e673c46"
+"thumb": "catalog/examples/first_print_sturdy.jpg?v=c7f9e5f9"
 },
 {
 "id": "engine_yard",
 "name": "Engine Yard",
 "file": "examples/engine_yard.json?v=7c693757",
 "pieces": 19,
-"thumb": "catalog/examples/engine_yard.jpg?v=7400c9d8"
+"thumb": "catalog/examples/engine_yard.jpg?v=f6e9a2b0"
 }
 ]
 }
