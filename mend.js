@@ -4,8 +4,8 @@ import * as THREE from 'three';
 import { Layout, PLAY, PARTNER, mate, frame, localPorts, xport, portErr, fits, rowMajor, fromRows, kindOf } from '#model';
 
 const sysOf = kind => kind === 'brio' ? 'rail' : 'road', opp = g => g === 'male' ? 'female' : g === 'female' ? 'male' : null, D45 = Math.PI / 4;
-const Z = new THREE.Vector3(0, 0, 1), FLAT = { straight: 1, curve: 1, sbend: 1 };
-const COST = { straight: 1, curve: 1.05, sbend: 1.6, climb: 1.5, bridge: 1.5, adapter: 1.9 };
+const Z = new THREE.Vector3(0, 0, 1), FLAT = { straight: 1, curve: 1, sbend: 1, 'curve 45': 1, diagonal: 1 };
+const COST = { straight: 1, curve: 1.05, sbend: 1.6, climb: 1.5, bridge: 1.5, adapter: 3.1, 'curve 45': 1.35, diagonal: 1.3 };
 
 // every way a piece can go in at an end: how far on it takes you, how it turns, climbs or changes the peg
 function kit(cat, sys) {
@@ -15,7 +15,7 @@ function kit(cat, sys) {
   const keep = (parts, q, foot, type, len) => {
     const h = Math.round(Math.atan2(q.dir.y, q.dir.x) / D45), m = { parts, x: q.pos.x, y: q.pos.y, z: q.pos.z, h, foot, type, len, gin: parts[0].gin, gout: parts[parts.length - 1].gout, size: parts[0].e.size };
     const k = [Math.round(m.x), Math.round(m.y), Math.round(m.z), h, Math.round(foot), type, m.gin, m.gout].join(); if (seen.has(k)) return; seen.add(k);
-    m.cost = parts.reduce((a, p) => a + COST[p.e.type], 0) + len / 1500 + (foot < -20 && type !== 'climb' ? .15 : 0) + (type === 'curve' && m.size === 'S' ? .12 : 0) + (/45/.test(m.size) ? .3 : 0) + (/Brio/.test(m.size) ? .5 : 0); out.push(m);
+    m.cost = parts.reduce((a, p) => a + COST[p.e.type], 0) + len / 1500 + (foot < -20 && type !== 'climb' ? .15 : 0) + (type === 'curve' && m.size === 'S' ? .12 : 0) + (/45/.test(m.size) ? .3 : 0) + (parts.some(p => p.e.free) ? 1.2 : 0); out.push(m);
   };
   for (const e of cat.pieces) {
     if (e.hidden || e.personal || e.sys !== sys || e.P.length !== 2 || !(COST[e.type])) continue;
@@ -73,9 +73,9 @@ export class Route {
         if (!this.avoid.includes(sig) && !this.out.some(o => o.sig === sig)) { this.out.push({ list: L, cost: n.cost, sig }); if (this.out.length >= this.n) break; } continue;
       }
       if (n.k >= this.max) continue; const lv = this.A.pos.z + n.z - this.fl;
-      for (const m of this.K) {
-        if (Math.abs(lv + m.foot) > 1.5 || (n.sex && m.gin && n.sex === m.gin) || (m.type === 'straight' && n.m && n.m.type === 'straight' && m.len > n.m.len + 1)) continue; const a = n.h * D45, c = Math.cos(a), s = Math.sin(a), k = n.k + m.parts.length; if (k > this.max) continue;
-        const q = { x: n.x + m.x * c - m.y * s, y: n.y + m.x * s + m.y * c, z: n.z + m.z, h: ((n.h + m.h) % 8 + 8) % 8, sex: m.gout, cost: n.cost + m.cost, up: n, m, k }; q.f = q.cost + this.guess(q) * 1.1; if (q.f < this.lim + 6) this.heap.push(q);
+      for (const m of this.K) {                        // never two adapters: the second only undoes the first
+        if (Math.abs(lv + m.foot) > 1.5 || (n.sex && m.gin && n.sex === m.gin) || (m.type === 'adapter' && n.ad) || (m.type === 'straight' && n.m && n.m.type === 'straight' && m.len > n.m.len + 1)) continue; const a = n.h * D45, c = Math.cos(a), s = Math.sin(a), k = n.k + m.parts.length; if (k > this.max) continue;
+        const q = { x: n.x + m.x * c - m.y * s, y: n.y + m.x * s + m.y * c, z: n.z + m.z, h: ((n.h + m.h) % 8 + 8) % 8, sex: m.gout, cost: n.cost + m.cost, up: n, m, k, ad: n.ad || m.type === 'adapter' }; q.f = q.cost + this.guess(q) * 1.1; if (q.f < this.lim + 6) this.heap.push(q);
       }
     }
     this.out.sort((a, b) => a.cost - b.cost); return this.done = true;

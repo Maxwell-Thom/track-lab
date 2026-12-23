@@ -60,8 +60,8 @@ function own() {                                  // the first change to a ready
 // ------------------------------------------------------------------ opening
 function clean(pieces) {                          // drop anything today's catalogue no longer has; -> [pieces, dropped]
   const ok = []; let gone = 0; const ids = new Set();
-  for (const p of pieces || []) {
-    const e = p.ref && CAT.entry(p.ref), m = p.matrix; if (!e || !Array.isArray(m) || m.length < 3 || m.flat().some(v => !Number.isFinite(v))) { gone++; continue; }
+  for (let p of pieces || []) {
+    p = CAT.renew(p); const e = p.ref && CAT.entry(p.ref), m = p.matrix; if (!e || !Array.isArray(m) || m.length < 3 || m.flat().some(v => !Number.isFinite(v))) { gone++; continue; }
     let uid = String(p.uid || newUid()); if (ids.has(uid)) uid = newUid(); ids.add(uid);
     ok.push({ uid, ref: { piece: e.id, gen: e.gen, params: e.params }, mirror: !!p.mirror && e.mirror, matrix: m.length === 3 ? [...m, [0, 0, 0, 1]] : m, anchor: p.anchor || null });
   }
@@ -237,7 +237,7 @@ function current(uid) {                           // how this piece sits: from i
 function sizes(uid) {
   const cur = current(uid), tile = tileOf(cur.e, cur); if (!tile) return [];
   const m = new Map(); for (const o of L.optionsFor(uid, tile.kin || tile.of)) { if (!o.ok || (tile.want && !tile.want(o)) || !sameWay(o, tile, cur)) continue; const k = sizeLabel(o.e), was = m.get(k), sc = (o.port === cur.port ? 0 : 2) + (o.mirror === cur.mirror ? 0 : 1); if (!was || sc < was.sc) m.set(k, { o, sc, on: o.e === cur.e }); }
-  const ord = ['54', '72', '108', '144', '216', 'S', 'M', 'L', '45°', 'Brio', 'Brio small'];
+  const ord = ['54', '72', '108', '144', '216', 'Diagonal 2', 'Diagonal 3', 'Diagonal 4', 'S', 'M', 'L', 'XL', '45°', 'Brio', 'Brio small'];
   return [...m].map(([k, v]) => ({ k, ...v })).sort((a, b) => (ord.indexOf(a.k) + 99 * (ord.indexOf(a.k) < 0)) - (ord.indexOf(b.k) + 99 * (ord.indexOf(b.k) < 0)));
 }
 // Change a piece. In a loop something else has to make up for it: then you get to see what could.
@@ -698,7 +698,7 @@ const verName = e => /climb$/.test(e.type) ? (/up$|, up/.test(e.name) ? 'Up' : /
 function drawPiece(e, placed, mirrored) {
   const f = e.files || {}, at = !placed && spot(), dl = mirrored && f['3mf_mirror'];
   CARDS ||= cards(CAT); const kin = placed ? null : cardOf(e), swap = swapping && !placed;
-  sheet('piece', e.name, `<img class="hero" src="catalog/${e.thumb}" alt="">${kin && kin.vars.length > 1 ? `<div class="tabs">${kin.vars.map((v, i) => `<button data-v="${i}" aria-pressed="${v === e}">${verName(v)}</button>`).join('')}</div>` : ''}${e.note ? `<p class="note">${esc(e.note)}</p>` : ''}<div class="facts"><span>${e.size_mm.join(' × ')} mm</span><span>${e.grams} g</span>${e.hours ? `<span>${ico('clock')}about ${hm(e.hours)}</span>` : ''}<span>${dots(e)}</span></div>
+  sheet('piece', e.name, `<img class="hero" src="catalog/${e.thumb}" alt="">${kin && kin.vars.length > 1 ? `<div class="tabs">${kin.vars.map((v, i) => `<button data-v="${i}" aria-pressed="${v === e}">${verName(v)}</button>`).join('')}</div>` : ''}${e.note ? `<p class="note">${esc(e.note)}</p>` : ''}<div class="facts">${e.units ? `<span class="units"><b>${e.units[0]} × ${e.units[1]}</b> units${e.units[2] >= 1.5 ? `, ${e.units[2]} high` : ''}</span>` : ''}<span>${e.size_mm.join(' × ')} mm</span><span>${e.grams} g</span>${e.hours ? `<span>${ico('clock')}about ${hm(e.hours)}</span>` : ''}<span>${dots(e)}</span></div>
     ${e.personal ? '<p class="note">Koaxke’s model is for personal use, so its print files stay on your PC and this picture is a plain stand-in.</p>' : ''}
     ${e.mech && !placed ? `<button class="big alt" data-a="try">${ico('hand')}Try how it moves</button>` : ''}${f.test ? `<button class="big alt" data-a="test">${ico('down')}Small test print of the joint</button>` : ''}
     ${f.many ? `<button class="big" data-a="many">${ico('down')}Print file, ${e.per_plate} on a plate</button>` : ''}${placed || e.type === 'part' ? '' : `<button class="big" data-a="add">${ico(swap ? 'swap' : 'plus', 2.4)}${swap ? 'Swap it in' : L.pieces.length ? 'Add it' : 'Start with it'}</button>`}

@@ -14,6 +14,12 @@ export class Catalogue {
     this.shapes = null;
     for (const e of this.pieces) e.P = e.ports.map(p => ({ name: p.name, kind: p.kind, gender: p.gender || null, pos: V(p.pos), dir: V(p.dir).normalize(), up: V(p.up).normalize() }));
   }
+  // A design saved before the grid was tidied up: the same piece under its new name, standing on the same floor. (Bridge height was 88 for a road, it is 108 now.)
+  renew(p) {
+    if (!p.ref || !p.ref.piece || !Array.isArray(p.matrix) || !p.matrix[2]) return p; const r = !this.byId.has(p.ref.piece) && this.json.old && this.json.old[p.ref.piece], e = !r && this.byId.get(p.ref.piece);
+    const up = r ? r[1] : e && Math.abs(p.matrix[2][3] + e.stands + 20) < .3 ? 20 : 0; if (!r && !up) return p;                       // same name, taller now (road bridge, lift bridge, start tower)
+    const matrix = p.matrix.map(x => [...x]); matrix[2][3] = +(matrix[2][3] + up).toFixed(3); return { ...p, matrix, ref: r ? { piece: r[0] } : p.ref };
+  }
   entry(ref) {
     if (!ref) return null;
     if (ref.piece && this.byId.has(ref.piece)) return this.byId.get(ref.piece);
@@ -72,7 +78,7 @@ let uidN = 1; const PLACED = new WeakMap(), TMP = new THREE.Matrix4();
 export const newUid = () => 'p' + Date.now().toString(36).slice(-5) + (uidN++).toString(36);
 
 export class Layout {
-  constructor(cat, pieces = []) { this.cat = cat; this.pieces = pieces; this._g = null; }
+  constructor(cat, pieces = []) { this.cat = cat; this.pieces = pieces.map(p => cat.renew(p)); this._g = null; }
   touch() { this._g = null; }
   get(uid) { return this.pieces.find(p => p.uid === uid); }
   e(pc) { return this.cat.entry(pc.ref); }
@@ -133,14 +139,18 @@ export class Layout {
 
   // ---------------------------------------------------------------- what fits at an end
   // Every piece, port and hand that joins `at` (a world port, or null for a fresh start), with why not if it doesn't.
+  // Every joint lies on a 36 mm grid, along it or at 45 degrees: a turn off the grid and its way back, a diagonal and a straight are told apart by where they
+  // would end. Brio's own curves and the 54 are off it on purpose, and once an end is off the grid the rule is dropped.
+  offGrid(pos, o) { return Math.max(...['x', 'y'].map(k => { const v = (pos[k] - o[k]) / 36; return Math.abs(v - Math.round(v)) * 36; })) > 0.9; }
+  origin() { const p = this.pieces[0]; return p ? this.ports(p)[0].pos : null; }
   options(sys, at, only) {
-    const out = [], fl = this.pieces.length ? this.floor() : 0;
+    const out = [], fl = this.pieces.length ? this.floor() : 0, o0 = at ? this.origin() : null, grid = !!o0 && !this.offGrid(at.pos, o0);
     for (const e of this.cat.pieces) {
       if (e.hidden || (only && !only(e)) || !(e.sys === sys || e.sys === 'both')) continue;
       for (const mirror of e.mirror ? [false, true] : [false]) {
         for (const p of localPorts(e, mirror)) {
           if (p.kind !== kindOf(sys)) continue;
-          if (!at && p.name !== homePort(e).name && !(e.sys === 'both' && p.name === (sys === 'road' ? (e.P.some(q => q.name === 'road_in') ? 'road_in' : 'in') : 'in'))) continue;
+          if (!at && p.name !== homePort(e).name && !(e.sys === 'both' && p.name === [sys + '_in', 'in', 'in2'].find(n => e.P.some(q => q.name === n && q.kind === kindOf(sys))))) continue;
           let M, why = null;
           if (at) {
             if (!fits(p, at)) continue;
@@ -149,6 +159,7 @@ export class Layout {
             if (zz < 0.99995) why = 'slope';
             else if (foot > fl + 0.75) why = 'air';
             else if (foot < fl - 0.75) why = 'under';
+            else if (grid && !e.free && e.P.length > 1 && localPorts(e, mirror).some(x => x.name !== p.name && this.offGrid(x.pos.clone().applyMatrix4(M), o0))) why = 'grid';
           } else M = new THREE.Matrix4().setPosition(0, 0, fl - e.stands);
           const outName = PARTNER[p.name], q = localPorts(e, mirror).find(x => x.name === outName);
           let turn = 0, rise = 0;
@@ -340,7 +351,7 @@ export class Layout {
     const goal = B.dir.clone().negate(); let hq = Math.atan2(goal.dot(leftv), goal.dot(ahead)) / (Math.PI / 2);
     if (Math.abs(hq - Math.round(hq)) > 0.02) return null; hq = ((Math.round(hq) % 4) + 4) % 4;
     if (Math.hypot(X, Y) < 1 && hq === 0) return pre.length ? pre : null;
-    const step = rail ? 54 : 88, climbs = Math.round(Z / step); if (Math.abs(Z - climbs * step) > 1 || Math.abs(climbs) > 1) return null;
+    const step = rail ? 54 : 108, climbs = Math.round(Z / step); if (Math.abs(Z - climbs * step) > 1 || Math.abs(climbs) > 1) return null;
     const climbLen = climbs ? (rail ? 216 : 432) : 0;
     const F = { S: 144, M: 180, L: 216 }, DIR = [[1, 0], [0, 1], [-1, 0], [0, -1]], sizes = Object.keys(F);
     const cost = L => Math.floor(L / 216) + (L % 216 ? (L % 216 === 36 || L % 216 === 180 ? 2 : 1) : 0);
@@ -420,7 +431,7 @@ export class Layout {
     const R = this.run(uid), n = R.list.length; if (n < 2 || e.P.length !== 2 || e.sys === 'both') return null; const t0 = Date.now(), sys = e.sys, rail = sys === 'rail';
     const D = e.P[1].pos.clone().sub(e.P[0].pos), a0 = e.P[0].dir, b0 = e.P[1].dir, fwd = -(D.x * a0.x + D.y * a0.y), side = Math.abs(D.x * -a0.y + D.y * a0.x), turned = Math.abs(a0.x * b0.x + a0.y * b0.y) < .02; if (Math.abs(D.z) > 1 || Math.abs(a0.z) > .02 || Math.abs(b0.z) > .02) return null;
     if (turned ? Math.abs(fwd - side) > 1 || fwd % 36 > 1 : side > 1 || Math.round(fwd) % 36) return null; const span = Math.round(fwd), fl = this.floor();
-    const deck = rail ? 12 : 4.8, high = -e.stands - deck > 20, step = rail ? 54 : 88; if (high && Math.abs(-e.stands - deck - step) > 1.5) return null;      // only one storey up
+    const deck = rail ? 12 : 4.8, high = -e.stands - deck > 20, step = rail ? 54 : 108; if (high && Math.abs(-e.stands - deck - step) > 1.5) return null;      // only one storey up
     const plain = x => !x.stop && !x.e.mech && !x.e.hidden && ['straight', 'curve', 'sbend'].includes(x.e.type) && x.e.sys === sys && Math.abs(this.foot(x.pc) - fl) < 1.5 && (x.e.type !== 'curve' || /^[SML]$/.test(x.e.size));
     const F = { S: 144, M: 180, L: 216 }, DIR = [[1, 0], [0, 1], [-1, 0], [0, -1]], climb = high ? (rail ? 216 : 432) : 0, cost = L => Math.floor(L / 216) + (L % 216 ? 1 : 0), can = L => L === 0 || (L >= 72 && L % 36 === 0) || (rail && (L === 54 || (L >= 126 && L % 18 === 0)));
     const dirOf = (x, back) => { const p = this.port(x.pc.uid, back ? x.a : x.b), d = p.dir.clone().setZ(0).normalize(); return back ? d.negate() : d; };
@@ -467,9 +478,9 @@ export class Layout {
 const x0 = x => x.e.type === 'straight';
 const is = (...t) => e => t.includes(e.type);
 export const TILES = [
-  { id: 'straight', label: 'Straight', of: is('straight') },
-  { id: 'left', label: 'Left', of: is('curve'), want: o => o.turn > 0 },
-  { id: 'right', label: 'Right', of: is('curve'), want: o => o.turn < 0 },
+  { id: 'straight', label: 'Straight', of: is('straight', 'diagonal') },
+  { id: 'left', label: 'Left', of: is('curve', 'curve 45'), want: o => o.turn > 0 },
+  { id: 'right', label: 'Right', of: is('curve', 'curve 45'), want: o => o.turn < 0 },
   { id: 'up', label: 'Up', of: is('climb'), want: o => o.rise > 1 },
   { id: 'down', label: 'Down', of: is('climb'), want: o => o.rise < -1 },
   { id: 'bridge', label: 'Bridge', of: is('bridge') },
@@ -481,6 +492,8 @@ export const TILES = [
   { id: 'tunnel', label: 'Tunnel', of: is('tunnel', 'tunnel climb') },
   { id: 'cliff', label: 'Cliff', of: is('cliff', 'cliff climb') },
   { id: 'sbend', label: 'S-bend', of: is('sbend') },
+  { id: 'bank', label: 'Banked curve', of: is('bank') },
+  { id: 'double', label: 'Double track', of: is('double') },
   { id: 'fork', label: 'Fork', of: is('fork'), want: o => o.port === 'in' },
   { id: 'merge', label: 'Merge', of: e => e.type === 'merge' || (e.type === 'fork' && e.sys === 'road'), want: o => o.port !== 'in' },
   { id: 'crossing', label: 'Crossing', of: e => e.type === 'crossing' && e.sys !== 'both' },
@@ -490,4 +503,4 @@ export const TILES = [
   { id: 'adapter', label: 'Adapter', of: is('adapter'), only: 'rail' },
 ];
 export const tileOf = (e, o) => TILES.find(t => t.of && t.of(e) && (!t.want || !o || t.want(o)));
-export function sizeLabel(e) { return e.type === 'tunnel climb' || e.type === 'cliff climb' ? (e.size === 'Curve M' ? 'Slope, curve' : 'Slope') : e.type === 'curve' ? e.size.replace('L 45°', '45°').replace('Brio large', 'Brio').replace('Brio small', 'Brio small') : e.size; }
+export function sizeLabel(e) { return e.type === 'tunnel climb' || e.type === 'cliff climb' ? (e.size === 'Curve M' ? 'Slope, curve' : 'Slope') : e.type === 'curve 45' ? '45°' : e.type === 'curve' ? e.size.replace('Brio large', 'Brio').replace('Brio small', 'Brio small') : e.size; }

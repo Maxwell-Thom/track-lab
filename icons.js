@@ -5,6 +5,7 @@ const ORANGE = '#C9400A', STONE = '#C6CCD5', GREEN = '#1C7846';
 const T = {
   straight: r => track('M24 45V3', r), left: r => track('M34 45V32A18 18 0 0 0 16 14H3', r), right: r => track('M14 45V32A18 18 0 0 1 32 14H45', r),
   sbend: r => track('M14 45C14 24 34 24 34 3', r), fork: r => track('M17 45C17 26 34 24 34 3', r) + track('M17 45V3', r), merge: r => track('M34 45C34 24 17 26 17 3', r) + track('M17 45V3', r),
+  double: r => track('M13 45V3', r) + track('M35 45V3', r), bank: r => `<path d="M41 46V33A21 21 0 0 0 19 8H3" stroke="${STONE}" stroke-width="7"/>` + track('M31 45V33A16 16 0 0 0 15 18H3', r),
   crossing: r => track('M3 24H45', r) + track('M24 45V3', r), level: () => track('M24 45V3', false) + track('M3 24H45', true),
   up: r => `<path d="M3 38C22 38 28 10 45 10V45H3Z" fill="${STONE}"/><path d="M3 38C22 38 28 10 45 10" stroke="${r ? '#1E5AC8' : '#23262B'}" stroke-width="7"/><path d="M12 26V11M6 17l6-6 6 6" stroke="${ORANGE}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,
   down: r => `<path d="M3 10C20 10 26 38 45 38V45H3Z" fill="${STONE}"/><path d="M3 10C20 10 26 38 45 38" stroke="${r ? '#1E5AC8' : '#23262B'}" stroke-width="7"/><path d="M36 11v15M30 20l6 6 6-6" stroke="${ORANGE}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,
