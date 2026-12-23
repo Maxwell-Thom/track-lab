@@ -69,7 +69,7 @@ export const fromRows = r => new THREE.Matrix4().set(...r[0], ...r[1], ...r[2], 
 export const fits = (a, b) => a.kind === b.kind && (a.kind !== 'brio' || !a.gender || !b.gender || a.gender !== b.gender);
 const deg = c => THREE.MathUtils.radToDeg(Math.acos(THREE.MathUtils.clamp(c, -1, 1)));
 export function portErr(a, b) { return { gap: a.pos.distanceTo(b.pos), ang: deg(-a.dir.dot(b.dir)), tw: deg(a.up.dot(b.up)) }; }
-export const PARTNER = { in: 'out', out: 'in', road_in: 'road_out', road_out: 'road_in', in2: 'out2', out2: 'in2', rail_in: 'rail_out', rail_out: 'rail_in', branch: 'in' };
+export const PARTNER = { in: 'out', out: 'in', road_in: 'road_out', road_out: 'road_in', in2: 'out2', out2: 'in2', in3: 'out3', out3: 'in3', rail_in: 'rail_out', rail_out: 'rail_in', branch: 'in' };
 const sysOf = kind => kind === 'brio' ? 'rail' : 'road';
 export const kindOf = sys => sys === 'rail' ? 'brio' : 'hw';
 
@@ -498,7 +498,9 @@ export const TILES = [
   { id: 'merge', label: 'Merge', of: e => e.type === 'merge' || (e.type === 'fork' && e.sys === 'road'), want: o => o.port !== 'in' },
   { id: 'crossing', label: 'Crossing', of: e => e.type === 'crossing' && e.sys !== 'both' },
   { id: 'level', label: 'Level', of: e => e.type === 'crossing' && e.sys === 'both' },
-  { id: 'stop', label: 'End stop', of: is('end') },
+  { id: 'turntable', label: 'Turntable', of: is('turntable'), only: 'rail', wide: true },
+  { id: 'ramp', label: 'Exit ramp', of: e => e.type === 'end' && e.size === 'Ramp', only: 'road' },
+  { id: 'stop', label: 'End stop', of: e => e.type === 'end' && e.size !== 'Ramp' },
   { id: 'start', label: 'Start tower', of: is('start'), only: 'road' },
   { id: 'adapter', label: 'Adapter', of: is('adapter'), only: 'rail' },
 ];

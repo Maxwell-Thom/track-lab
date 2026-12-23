@@ -118,7 +118,8 @@ export class View {
   // moving parts: put every joint where the simulation says (qs[joint]; null: as the catalogue shows it)
   joint(s, q) {
     const a = new THREE.Vector3(...s.axis), p = s.pivot; if (s.kind === 'slide') return new THREE.Matrix4().makeTranslation(a.x * q, a.y * q, a.z * q);
-    return new THREE.Matrix4().makeTranslation(...p).multiply(new THREE.Matrix4().makeRotationAxis(a, THREE.MathUtils.degToRad(q))).multiply(new THREE.Matrix4().makeTranslation(-p[0], -p[1], -p[2]));
+    let up = 0; if (s.lift) { const [every, high, near] = s.lift, d = Math.abs((((q % every) + every * 1.5) % every) - every / 2); up = high * Math.min(1, d / near); }      // a turntable rides up a little between two stops
+    return new THREE.Matrix4().makeTranslation(p[0] + a.x * up, p[1] + a.y * up, p[2] + a.z * up).multiply(new THREE.Matrix4().makeRotationAxis(a, THREE.MathUtils.degToRad(q))).multiply(new THREE.Matrix4().makeTranslation(-p[0], -p[1], -p[2]));
   }
   pose(o, spec, qs) {
     if (!o || !spec) return; const T = spec.joints.map((s, i) => this.joint(s, qs ? qs[i] : s.show));
