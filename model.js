@@ -35,7 +35,7 @@ export class Catalogue {
       return { n, X, Y, at, S, G, x0, y0, w, h };
     };
     this.shapes = new Map(); const raw = json; const cat = this;
-    this.shape = id => { if (!cat.shapes.has(id)) { const r = raw[id]; cat.shapes.set(id, r ? { solid: load(r.solid), air: load(r.air) } : null); } return cat.shapes.get(id); };
+    this.shape = id => { if (!cat.shapes.has(id)) { const r = raw[id]; cat.shapes.set(id, r ? { solid: load(r.solid), air: load(r.air), hand: r.hand ? load(r.hand) : null } : null); } return cat.shapes.get(id); };
   }
 }
 export function sameParams(a, b) {
@@ -314,6 +314,12 @@ export class Layout {
           out.push({ id: 'low:' + k, type: 'low', uids: [B.uid, A.uid], at: o.at, title: rail ? 'No room for the train' : 'No room for cars', text: `${nm(B)} blocks ${nm(A)}.` });
         }
       }
+    }
+    if (this.cat.shape) for (const A of this.pieces) {                             // a covered stretch is open on one side, for small hands: is that side still free?
+      if (bad.has(A.uid) || only && !only.has(A.uid)) continue; const h = this.cat.shape(A.ref.piece || this.e(A).id), z = h && h.hand; if (!z) continue;
+      const near = this.boxOf(A).expandByScalar(62); let n = 0, most = 0, who = null, at = null;
+      for (const B of this.pieces) { if (B === A || !near.intersectsBox(this.boxOf(B))) continue; const o = this.overlap(A, B, 'hand', []); if (!o) continue; n += o.n; if (o.n > most) { most = o.n; who = B; at = o.at; } }
+      if (n > z.n * .5) out.push({ id: 'hand:' + A.uid, type: 'hand', uids: [A.uid, who.uid], at, title: 'No way in for a hand', text: `${nm(who)} stands in front of ${nm(A)}’s open side. Whatever stops inside is out of reach.` });
     }
     for (const [a, b] of G.clash) {
       const peg = a.gender === 'male';

@@ -339,7 +339,7 @@ const closed = at => { const q = L.graph().joined.get(at.uid + '.' + at.port); i
 function fix(i, step = 1) {
   const quickly = function* () {
     const t = new Layout(CAT, L.pieces.map(p => ({ ...p }))), keep = L, s0 = sys, a0 = active; let f = null; L = t; try { f = fixFor(i); if (f) f.do(); } finally { L = keep; sys = s0; active = a0; } t.touch(); if (f && !t.issues(null).some(x => x.id === i.id)) yield outcome(L, t, f.label, { cost: f.label === 'Take it out' ? 9 : 0 });
-    if (i.type === 'hit' || i.type === 'low') yield* L.planClear(i); else if (i.type === 'clash') yield* L.planJoin({ uid: i.ends[0].uid, port: i.ends[0].name }, { uid: i.ends[1].uid, port: i.ends[1].name }); else if (i.type === 'high') yield* L.planFinish({ uid: i.ends[0].uid, port: i.ends[0].name });
+    if (i.type === 'hit' || i.type === 'low' || i.type === 'hand') yield* L.planClear(i); else if (i.type === 'clash') yield* L.planJoin({ uid: i.ends[0].uid, port: i.ends[0].name }, { uid: i.ends[1].uid, port: i.ends[1].name }); else if (i.type === 'high') yield* L.planFinish({ uid: i.ends[0].uid, port: i.ends[0].name });
     else if (L.neighbours(i.uids[0]).length > 1) yield* L.planWithout([i.uids[0]], true);
   };
   const n = issues.length; ask({ title: i.title, why: (step > 1 || n > 1 ? `${n} to go. ` : '') + i.text, gen: quickly(), step }); let box = new THREE.Box3(); i.uids.forEach(u => L.get(u) && box.union(L.boxOf(L.get(u)))); if (!view.sees(box)) view.look(box);
@@ -386,6 +386,7 @@ function fixFor(i) {
     if (!L.neighbours(pc.uid).length) return { label: 'Put it on the floor', do: () => { const z = L.floor() - L.e(pc).stands; pc.matrix = pc.matrix.map((r, i) => i === 2 ? [r[0], r[1], r[2], z] : [...r]); L.touch(); } };
     return { label: 'Take it out', do: () => { L.remove(pc.uid); } };
   }
+  if (i.type === 'hand') { const c = L.flip(pc.uid); return c && { label: 'Open it to the other side', do: () => { L.swap(pc.uid, c); } }; }
   if (i.type === 'tilt') return { label: 'Take it out', do: () => { L.remove(pc.uid); } };
   if (i.type === 'high') { const p = i.ends[0]; return { label: 'Bring it down', do: () => { let at = L.port(p.uid, p.name); for (let k = 0; k < 3 && at && (L.sloped(at) || L.level(at) > 6); k++) { const s0 = sys; sys = sysOf(at.kind); const r = choose(L, at, TILES.find(t => t.id === (L.sloped(at) && at.dir.z > 0 ? 'up' : 'down')), 'Straight'); sys = s0; if (!r.c) break; const n = L.add(r.c); at = L.port(n.uid, r.c.exit); } } }; }
   return null;
