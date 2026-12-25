@@ -188,7 +188,7 @@
 },
 "grid": 36,
 "cell": 5.0,
-"shapes": "shapes.json?v=47881d26",
+"shapes": "shapes.json?v=5631af6e",
 "mech": "mech.json?v=80e3d9e5",
 "filaments": {
 "blue": "#1E5AC8",
@@ -2763,8 +2763,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/s_bend-75a0b397.3mf?v=737e352c",
-"3mf_mirror": "files/s_bend-75a0b397-mirror.3mf?v=4bf5cce4"
+"3mf": "files/s_bend-75a0b397.3mf?v=18460d97",
+"3mf_mirror": "files/s_bend-75a0b397-mirror.3mf?v=6cd9b084"
 },
 "hidden": false,
 "default_mirror": false,
@@ -2772,6 +2772,176 @@
 "pull": 2,
 "mesh": "pieces/s_bend-75a0b397.glb?v=7f4ede11",
 "thumb": "thumbs/s_bend-75a0b397.jpg?v=e0347c39"
+},
+{
+"id": "s_bend-675d257d",
+"name": "Road S-bend, short",
+"units": [
+4.0,
+3.0,
+0.42
+],
+"sys": "road",
+"type": "sbend",
+"size": "36",
+"gen": "s_bend",
+"params": {
+"offset": 36,
+"length": 144
+},
+"note": "36 mm across in 144",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+144.005,
+36.002,
+0.0
+],
+"dir": [
+1.0,
+0.0,
+0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "hw",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.9,
+0.0,
+0.0
+],
+[
+25.8,
+0.0,
+0.0
+],
+[
+38.7,
+0.2,
+0.0
+],
+[
+51.3,
+3.1,
+0.0
+],
+[
+62.6,
+9.2,
+0.0
+],
+[
+72.0,
+18.0,
+0.0
+],
+[
+81.4,
+26.8,
+0.0
+],
+[
+92.7,
+32.9,
+0.0
+],
+[
+105.3,
+35.8,
+0.0
+],
+[
+118.2,
+36.0,
+0.0
+],
+[
+131.1,
+36.0,
+0.0
+],
+[
+144.0,
+36.0,
+0.0
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-4.8
+],
+[
+144.0,
+56.0,
+10.2
+]
+],
+"size_mm": [
+144,
+76,
+15
+],
+"grams": 30,
+"stands": -4.8,
+"colours": [
+"black"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/s_bend-675d257d.3mf?v=3879ad24",
+"3mf_mirror": "files/s_bend-675d257d-mirror.3mf?v=b98a53b6"
+},
+"hidden": false,
+"default_mirror": false,
+"faceted": [],
+"pull": 2,
+"mesh": "pieces/s_bend-675d257d.glb?v=5d8fbe45",
+"thumb": "thumbs/s_bend-675d257d.jpg?v=b53eeb6e"
 },
 {
 "id": "road_fork-18aabaee",
@@ -9575,6 +9745,981 @@
 "thumb": "thumbs/girder_bridge-6604020d.jpg?v=5fc762c7"
 },
 {
+"id": "flyover-19252256",
+"name": "Flyover start",
+"units": [
+4.0,
+2.0,
+0.91
+],
+"sys": "road",
+"type": "climb",
+"size": "Flyover start",
+"gen": "flyover",
+"params": {
+"part": "start",
+"turn": "left"
+},
+"note": "Floor to a quarter of the way up. First part of the flyover: start, climb, bridge, ramp, landing",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+144.0,
+0.0,
+18.0
+],
+"dir": [
+0.96543,
+0.0,
+0.26067
+],
+"up": [
+-0.26067,
+-0.0,
+0.96543
+],
+"kind": "hw",
+"gender": null
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "hw",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.2,
+0.0,
+0.0
+],
+[
+24.3,
+0.0,
+0.0
+],
+[
+36.5,
+0.0,
+0.0
+],
+[
+48.7,
+0.0,
+0.0
+],
+[
+60.8,
+0.0,
+0.5
+],
+[
+72.9,
+0.0,
+1.6
+],
+[
+85.0,
+0.0,
+3.4
+],
+[
+96.9,
+0.0,
+5.6
+],
+[
+108.8,
+0.0,
+8.5
+],
+[
+120.5,
+0.0,
+11.7
+],
+[
+132.3,
+0.0,
+14.8
+],
+[
+144.0,
+0.0,
+18.0
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-21.8,
+-4.8
+],
+[
+145.3,
+21.8,
+27.9
+]
+],
+"size_mm": [
+145,
+44,
+33
+],
+"grams": 36,
+"stands": -4.8,
+"colours": [
+"green"
+],
+"mirror": true,
+"sym": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/flyover-19252256.3mf?v=1ea6fe23",
+"3mf_mirror": "files/flyover-19252256-mirror.3mf?v=92a10cec"
+},
+"hidden": false,
+"default_mirror": false,
+"faceted": [],
+"pull": 2,
+"mesh": "pieces/flyover-19252256.glb?v=685b3bb6",
+"thumb": "thumbs/flyover-19252256.jpg?v=1c0be0cd"
+},
+{
+"id": "flyover-c8cb71b0",
+"name": "Flyover climb",
+"units": [
+5.0,
+5.0,
+2.9
+],
+"sys": "road",
+"type": "climb",
+"size": "Flyover climb",
+"gen": "flyover",
+"params": {
+"part": "climb",
+"turn": "left"
+},
+"note": "Up to the bridge in one tight turn",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-0.96543,
+-0.0,
+-0.26067
+],
+"up": [
+-0.26067,
+0.0,
+0.96543
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+144.001,
+144.001,
+72.0
+],
+"dir": [
+0.0,
+0.94963,
+0.31338
+],
+"up": [
+-0.0,
+-0.31338,
+0.94963
+],
+"kind": "hw",
+"gender": null
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "hw",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.1,
+0.0,
+3.3
+],
+[
+24.3,
+0.0,
+6.6
+],
+[
+36.4,
+0.0,
+9.8
+],
+[
+48.5,
+1.0,
+13.1
+],
+[
+60.4,
+3.2,
+16.5
+],
+[
+71.9,
+6.8,
+19.9
+],
+[
+83.0,
+11.5,
+23.3
+],
+[
+93.5,
+17.5,
+26.8
+],
+[
+103.3,
+24.6,
+30.3
+],
+[
+112.2,
+32.7,
+33.9
+],
+[
+120.2,
+41.7,
+37.5
+],
+[
+127.1,
+51.5,
+41.1
+],
+[
+133.0,
+62.0,
+44.9
+],
+[
+137.6,
+73.0,
+48.6
+],
+[
+141.0,
+84.5,
+52.4
+],
+[
+143.1,
+96.3,
+56.3
+],
+[
+144.0,
+108.2,
+60.2
+],
+[
+144.0,
+120.1,
+64.1
+],
+[
+144.0,
+132.1,
+68.1
+],
+[
+144.0,
+144.0,
+72.0
+]
+]
+}
+],
+"bounds": [
+[
+-2.7,
+-23.0,
+-22.8
+],
+[
+169.9,
+145.5,
+81.7
+]
+],
+"size_mm": [
+173,
+168,
+105
+],
+"grams": 114,
+"stands": -22.8,
+"colours": [
+"green"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/flyover-c8cb71b0.3mf?v=8c5fbb49",
+"3mf_mirror": "files/flyover-c8cb71b0-mirror.3mf?v=57f6a906"
+},
+"hidden": false,
+"default_mirror": false,
+"faceted": [],
+"pull": 2,
+"mesh": "pieces/flyover-c8cb71b0.glb?v=0daa807d",
+"thumb": "thumbs/flyover-c8cb71b0.jpg?v=a60e8c6a"
+},
+{
+"id": "flyover-0662da69",
+"name": "Flyover bridge",
+"units": [
+6.0,
+2.0,
+3.5
+],
+"sys": "road",
+"type": "bridge",
+"size": "Flyover",
+"gen": "flyover",
+"params": {
+"part": "bridge",
+"turn": "left"
+},
+"note": "A humpback bridge on wide feet. Tall trains fit under: 108 mm in the middle",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-0.94963,
+-0.0,
+-0.31338
+],
+"up": [
+-0.31338,
+0.0,
+0.94963
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+216.0,
+0.0,
+0.0
+],
+"dir": [
+0.94963,
+0.0,
+-0.31338
+],
+"up": [
+0.31338,
+0.0,
+0.94963
+],
+"kind": "hw",
+"gender": null
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "hw",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+11.7,
+0.0,
+3.9
+],
+[
+23.4,
+0.0,
+7.7
+],
+[
+35.1,
+0.0,
+11.6
+],
+[
+46.9,
+0.0,
+15.0
+],
+[
+58.9,
+0.0,
+17.7
+],
+[
+71.1,
+0.0,
+19.6
+],
+[
+83.4,
+0.0,
+20.7
+],
+[
+95.7,
+0.0,
+20.9
+],
+[
+108.0,
+0.0,
+20.9
+],
+[
+120.3,
+0.0,
+20.9
+],
+[
+132.6,
+0.0,
+20.7
+],
+[
+144.9,
+0.0,
+19.6
+],
+[
+157.1,
+0.0,
+17.7
+],
+[
+169.1,
+0.0,
+15.0
+],
+[
+180.9,
+0.0,
+11.6
+],
+[
+192.6,
+0.0,
+7.7
+],
+[
+204.3,
+0.0,
+3.9
+],
+[
+216.0,
+0.0,
+0.0
+]
+]
+}
+],
+"bounds": [
+[
+-3.2,
+-35.9,
+-94.8
+],
+[
+219.2,
+35.9,
+31.2
+]
+],
+"size_mm": [
+222,
+72,
+126
+],
+"grams": 138,
+"stands": -94.8,
+"colours": [
+"green"
+],
+"mirror": true,
+"sym": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/flyover-0662da69.3mf?v=be19d03b",
+"3mf_mirror": "files/flyover-0662da69-mirror.3mf?v=d6571b11"
+},
+"hidden": false,
+"default_mirror": false,
+"faceted": [],
+"pull": 2,
+"mesh": "pieces/flyover-0662da69.glb?v=f90f06db",
+"thumb": "thumbs/flyover-0662da69.jpg?v=544094d8"
+},
+{
+"id": "flyover-be75c95a",
+"name": "Flyover ramp",
+"units": [
+5.0,
+2.0,
+2.9
+],
+"sys": "road",
+"type": "climb",
+"size": "Flyover ramp",
+"gen": "flyover",
+"params": {
+"part": "ramp",
+"turn": "left"
+},
+"note": "Down from the bridge, over another road",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-0.96543,
+-0.0,
+-0.26067
+],
+"up": [
+-0.26067,
+0.0,
+0.96543
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+180.0,
+0.0,
+54.0
+],
+"dir": [
+0.94963,
+0.0,
+0.31338
+],
+"up": [
+-0.31338,
+-0.0,
+0.94963
+],
+"kind": "hw",
+"gender": null
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "hw",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.1,
+0.0,
+3.3
+],
+[
+24.2,
+0.0,
+6.5
+],
+[
+36.3,
+0.0,
+9.8
+],
+[
+48.4,
+0.0,
+13.1
+],
+[
+60.4,
+0.0,
+16.5
+],
+[
+72.5,
+0.0,
+20.0
+],
+[
+84.5,
+0.0,
+23.5
+],
+[
+96.5,
+0.0,
+27.1
+],
+[
+108.5,
+0.0,
+30.8
+],
+[
+120.4,
+0.0,
+34.5
+],
+[
+132.4,
+0.0,
+38.3
+],
+[
+144.3,
+0.0,
+42.2
+],
+[
+156.2,
+0.0,
+46.1
+],
+[
+168.1,
+0.0,
+50.1
+],
+[
+180.0,
+0.0,
+54.0
+]
+]
+}
+],
+"bounds": [
+[
+-2.7,
+-29.8,
+-40.8
+],
+[
+181.5,
+29.8,
+63.7
+]
+],
+"size_mm": [
+184,
+60,
+105
+],
+"grams": 97,
+"stands": -40.8,
+"colours": [
+"green"
+],
+"mirror": true,
+"sym": true,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/flyover-be75c95a.3mf?v=a83d4186",
+"3mf_mirror": "files/flyover-be75c95a-mirror.3mf?v=6addfb87"
+},
+"hidden": false,
+"default_mirror": false,
+"faceted": [],
+"pull": 2,
+"mesh": "pieces/flyover-be75c95a.glb?v=3035ca33",
+"thumb": "thumbs/flyover-be75c95a.jpg?v=2751971b"
+},
+{
+"id": "flyover-dca7daa8",
+"name": "Flyover landing",
+"units": [
+5.0,
+5.0,
+1.41
+],
+"sys": "road",
+"type": "climb",
+"size": "Flyover landing",
+"gen": "flyover",
+"params": {
+"part": "landing",
+"turn": "left"
+},
+"note": "Down to the floor in one tight turn, level at the end to pass under a low bridge",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "hw",
+"gender": null
+},
+{
+"name": "out",
+"pos": [
+144.001,
+144.001,
+36.0
+],
+"dir": [
+0.0,
+0.96543,
+0.26067
+],
+"up": [
+-0.0,
+-0.26067,
+0.96543
+],
+"kind": "hw",
+"gender": null
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "hw",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.3,
+0.0,
+0.0
+],
+[
+24.5,
+0.0,
+0.0
+],
+[
+36.8,
+0.0,
+0.0
+],
+[
+49.0,
+1.0,
+0.0
+],
+[
+61.0,
+3.4,
+0.0
+],
+[
+72.7,
+7.0,
+0.1
+],
+[
+83.9,
+12.0,
+0.6
+],
+[
+94.4,
+18.1,
+1.6
+],
+[
+104.2,
+25.3,
+3.1
+],
+[
+113.1,
+33.5,
+5.1
+],
+[
+120.9,
+42.6,
+7.5
+],
+[
+127.7,
+52.4,
+10.4
+],
+[
+133.3,
+62.8,
+13.6
+],
+[
+137.8,
+73.7,
+16.8
+],
+[
+141.1,
+85.1,
+20.0
+],
+[
+143.2,
+96.7,
+23.2
+],
+[
+144.0,
+108.5,
+26.4
+],
+[
+144.0,
+120.3,
+29.6
+],
+[
+144.0,
+132.2,
+32.8
+],
+[
+144.0,
+144.0,
+36.0
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-21.8,
+-4.8
+],
+[
+165.8,
+145.3,
+45.9
+]
+],
+"size_mm": [
+166,
+167,
+51
+],
+"grams": 66,
+"stands": -4.8,
+"colours": [
+"green"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/flyover-dca7daa8.3mf?v=cd9c1e22",
+"3mf_mirror": "files/flyover-dca7daa8-mirror.3mf?v=35661a87"
+},
+"hidden": false,
+"default_mirror": false,
+"faceted": [],
+"pull": 2,
+"mesh": "pieces/flyover-dca7daa8.glb?v=9eae9121",
+"thumb": "thumbs/flyover-dca7daa8.jpg?v=9142dddd"
+},
+{
 "id": "lift_bridge-62ba1b44",
 "name": "Road lift bridge",
 "units": [
@@ -11544,7 +12689,7 @@
 ],
 "pull": 2,
 "mesh": "pieces/cliff_road-dc8cb4b4.glb?v=c8ef08e4",
-"thumb": "thumbs/cliff_road-dc8cb4b4.jpg?v=75752a0b"
+"thumb": "thumbs/cliff_road-dc8cb4b4.jpg?v=90d4500e"
 },
 {
 "id": "cliff_road-19b98456",
@@ -11796,7 +12941,7 @@
 ],
 "pull": 2,
 "mesh": "pieces/cliff_road-19b98456.glb?v=5baf3cd6",
-"thumb": "thumbs/cliff_road-19b98456.jpg?v=ca2cc46c"
+"thumb": "thumbs/cliff_road-19b98456.jpg?v=8ecea2ca"
 },
 {
 "id": "cliff_road-4305ca74",
@@ -12972,7 +14117,7 @@
 ],
 "pull": 2,
 "mesh": "pieces/cliff_road-16b66613.glb?v=e3250798",
-"thumb": "thumbs/cliff_road-16b66613.jpg?v=f3b80d3e"
+"thumb": "thumbs/cliff_road-16b66613.jpg?v=8e72f148"
 },
 {
 "id": "cliff_road-1725cc58",
@@ -13224,7 +14369,7 @@
 ],
 "pull": 2,
 "mesh": "pieces/cliff_road-1725cc58.glb?v=5a8a5be1",
-"thumb": "thumbs/cliff_road-1725cc58.jpg?v=f3ff4d60"
+"thumb": "thumbs/cliff_road-1725cc58.jpg?v=e7864f25"
 },
 {
 "id": "cliff_road-8f6aa136",
@@ -13476,7 +14621,7 @@
 ],
 "pull": 2,
 "mesh": "pieces/cliff_road-8f6aa136.glb?v=33a3fd4a",
-"thumb": "thumbs/cliff_road-8f6aa136.jpg?v=2b2dad14"
+"thumb": "thumbs/cliff_road-8f6aa136.jpg?v=149fd08b"
 },
 {
 "id": "cliff_road-cbaab0ed",
@@ -13728,7 +14873,7 @@
 ],
 "pull": 2,
 "mesh": "pieces/cliff_road-cbaab0ed.glb?v=a7aa06cf",
-"thumb": "thumbs/cliff_road-cbaab0ed.jpg?v=8fe02b10"
+"thumb": "thumbs/cliff_road-cbaab0ed.jpg?v=c8e673ed"
 },
 {
 "id": "cliff_road-92ffa74a",
@@ -14749,7 +15894,7 @@
 ],
 "pull": 2,
 "mesh": "pieces/cliff_road-a05a47b5.glb?v=579f4422",
-"thumb": "thumbs/cliff_road-a05a47b5.jpg?v=701e7897"
+"thumb": "thumbs/cliff_road-a05a47b5.jpg?v=17a87256"
 },
 {
 "id": "cliff_road-5fcab59b",
@@ -16560,8 +17705,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-c23fadad.3mf?v=b30c7dca",
-"3mf_mirror": "files/rail_track-c23fadad-mirror.3mf?v=bbe2a467"
+"3mf": "files/rail_track-c23fadad.3mf?v=316d8a47",
+"3mf_mirror": "files/rail_track-c23fadad-mirror.3mf?v=945497b6"
 },
 "hidden": false,
 "default_mirror": false,
@@ -16704,8 +17849,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-c25dc98f.3mf?v=4d06e118",
-"3mf_mirror": "files/rail_track-c25dc98f-mirror.3mf?v=352f1fe5"
+"3mf": "files/rail_track-c25dc98f.3mf?v=785f33b5",
+"3mf_mirror": "files/rail_track-c25dc98f-mirror.3mf?v=1b551c8f"
 },
 "hidden": false,
 "default_mirror": false,
@@ -16863,8 +18008,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-6096928d.3mf?v=fa97ed5a",
-"3mf_mirror": "files/rail_track-6096928d-mirror.3mf?v=3a09dfcd"
+"3mf": "files/rail_track-6096928d.3mf?v=dcb2db7c",
+"3mf_mirror": "files/rail_track-6096928d-mirror.3mf?v=71161825"
 },
 "hidden": false,
 "default_mirror": false,
@@ -17037,8 +18182,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-a33ffd14.3mf?v=3efea4d3",
-"3mf_mirror": "files/rail_track-a33ffd14-mirror.3mf?v=8525f084"
+"3mf": "files/rail_track-a33ffd14.3mf?v=08b5cb5d",
+"3mf_mirror": "files/rail_track-a33ffd14-mirror.3mf?v=f4f57495"
 },
 "hidden": false,
 "default_mirror": false,
@@ -17241,8 +18386,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-ad57a4bd.3mf?v=643751fb",
-"3mf_mirror": "files/rail_track-ad57a4bd-mirror.3mf?v=be88e0b7"
+"3mf": "files/rail_track-ad57a4bd.3mf?v=cc7c4ccc",
+"3mf_mirror": "files/rail_track-ad57a4bd-mirror.3mf?v=4ece2dbf"
 },
 "hidden": false,
 "default_mirror": false,
@@ -17445,8 +18590,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-acf2b3b8.3mf?v=356b0045",
-"3mf_mirror": "files/rail_track-acf2b3b8-mirror.3mf?v=7c961bfe"
+"3mf": "files/rail_track-acf2b3b8.3mf?v=83ebb4e5",
+"3mf_mirror": "files/rail_track-acf2b3b8-mirror.3mf?v=8c07cffa"
 },
 "hidden": false,
 "default_mirror": false,
@@ -17674,8 +18819,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-38069d71.3mf?v=29c9e6fa",
-"3mf_mirror": "files/rail_track-38069d71-mirror.3mf?v=e305f40e"
+"3mf": "files/rail_track-38069d71.3mf?v=1d80cbb9",
+"3mf_mirror": "files/rail_track-38069d71-mirror.3mf?v=c5269749"
 },
 "hidden": false,
 "default_mirror": false,
@@ -17928,8 +19073,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-3dda84ec.3mf?v=d55f5520",
-"3mf_mirror": "files/rail_track-3dda84ec-mirror.3mf?v=7b82d054"
+"3mf": "files/rail_track-3dda84ec.3mf?v=7b7ad74b",
+"3mf_mirror": "files/rail_track-3dda84ec-mirror.3mf?v=a54d078e"
 },
 "hidden": false,
 "default_mirror": false,
@@ -18202,8 +19347,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-8cf69c86.3mf?v=e76ad4a0",
-"3mf_mirror": "files/rail_track-8cf69c86-mirror.3mf?v=4a79bf96"
+"3mf": "files/rail_track-8cf69c86.3mf?v=e48404b8",
+"3mf_mirror": "files/rail_track-8cf69c86-mirror.3mf?v=27768fff"
 },
 "hidden": false,
 "default_mirror": false,
@@ -18721,8 +19866,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-c5992223.3mf?v=e9b6be4e",
-"3mf_mirror": "files/rail_track-c5992223-mirror.3mf?v=dc031dd2"
+"3mf": "files/rail_track-c5992223.3mf?v=24807090",
+"3mf_mirror": "files/rail_track-c5992223-mirror.3mf?v=6fcfa3ae"
 },
 "hidden": false,
 "default_mirror": false,
@@ -18890,8 +20035,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-37ffbc8d.3mf?v=4f241784",
-"3mf_mirror": "files/rail_track-37ffbc8d-mirror.3mf?v=f3b3ebaa"
+"3mf": "files/rail_track-37ffbc8d.3mf?v=a9f1c69b",
+"3mf_mirror": "files/rail_track-37ffbc8d-mirror.3mf?v=34e59055"
 },
 "hidden": false,
 "default_mirror": false,
@@ -19079,14 +20224,197 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-bd5bdd10.3mf?v=5e34926a",
-"3mf_mirror": "files/rail_track-bd5bdd10-mirror.3mf?v=89165cae"
+"3mf": "files/rail_track-bd5bdd10.3mf?v=e19ba5b1",
+"3mf_mirror": "files/rail_track-bd5bdd10-mirror.3mf?v=f20b88b8"
 },
 "hidden": false,
 "default_mirror": false,
 "faceted": [],
 "mesh": "pieces/rail_track-bd5bdd10.glb?v=016e4eac",
 "thumb": "thumbs/rail_track-bd5bdd10.jpg?v=54a8e78e"
+},
+{
+"id": "rail_track-f5a33399",
+"name": "Rail curve XS",
+"units": [
+4.0,
+4.0,
+0.33
+],
+"sys": "rail",
+"type": "curve",
+"size": "XS",
+"gen": "rail_track",
+"params": {
+"length": 216.0,
+"radius": 108,
+"angle": 90,
+"turn": "left",
+"rise": 0.0,
+"base": 12.0
+},
+"note": "90\u00b0, 108 mm square. As tight as Brio's small curve: two of them join two level crossings side by side",
+"ports": [
+{
+"name": "in",
+"pos": [
+0.0,
+0.0,
+0.0
+],
+"dir": [
+-1.0,
+-0.0,
+-0.0
+],
+"up": [
+0.0,
+0.0,
+1.0
+],
+"kind": "brio",
+"gender": "female"
+},
+{
+"name": "out",
+"pos": [
+108.002,
+108.002,
+0.0
+],
+"dir": [
+0.0,
+1.0,
+0.0
+],
+"up": [
+0.0,
+-0.0,
+1.0
+],
+"kind": "brio",
+"gender": "male"
+}
+],
+"lines": [
+{
+"a": "in",
+"b": "out",
+"kind": "brio",
+"p": [
+[
+0.0,
+0.0,
+0.0
+],
+[
+12.1,
+0.7,
+0.0
+],
+[
+24.0,
+2.7,
+0.0
+],
+[
+35.7,
+6.1,
+0.0
+],
+[
+46.9,
+10.7,
+0.0
+],
+[
+57.5,
+16.6,
+0.0
+],
+[
+67.3,
+23.6,
+0.0
+],
+[
+76.4,
+31.6,
+0.0
+],
+[
+84.4,
+40.7,
+0.0
+],
+[
+91.4,
+50.5,
+0.0
+],
+[
+97.3,
+61.1,
+0.0
+],
+[
+101.9,
+72.3,
+0.0
+],
+[
+105.3,
+84.0,
+0.0
+],
+[
+107.3,
+95.9,
+0.0
+],
+[
+108.0,
+108.0,
+0.0
+]
+]
+}
+],
+"bounds": [
+[
+0.0,
+-20.0,
+-12.0
+],
+[
+128.0,
+126.0,
+0.0
+]
+],
+"size_mm": [
+128,
+146,
+12
+],
+"grams": 41,
+"stands": -12.0,
+"colours": [
+"blue"
+],
+"mirror": true,
+"sym": false,
+"mirror_note": "",
+"personal": false,
+"files": {
+"3mf": "files/rail_track-f5a33399.3mf?v=1231e96e",
+"3mf_mirror": "files/rail_track-f5a33399-mirror.3mf?v=5b713600"
+},
+"hidden": false,
+"default_mirror": false,
+"faceted": [],
+"mesh": "pieces/rail_track-f5a33399.glb?v=772efcfe",
+"thumb": "thumbs/rail_track-f5a33399.jpg?v=1ccf1fcf"
 },
 {
 "id": "rail_s_bend-10ec6eef",
@@ -24800,8 +26128,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-36bfe118.3mf?v=628bec2a",
-"3mf_mirror": "files/rail_track-36bfe118-mirror.3mf?v=1f10d33f"
+"3mf": "files/rail_track-36bfe118.3mf?v=09ed10f8",
+"3mf_mirror": "files/rail_track-36bfe118-mirror.3mf?v=6b8824c9"
 },
 "hidden": false,
 "default_mirror": false,
@@ -25004,8 +26332,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-0487569b.3mf?v=71fcff19",
-"3mf_mirror": "files/rail_track-0487569b-mirror.3mf?v=e8de052a"
+"3mf": "files/rail_track-0487569b.3mf?v=002f5df4",
+"3mf_mirror": "files/rail_track-0487569b-mirror.3mf?v=d81b16c8"
 },
 "hidden": false,
 "default_mirror": false,
@@ -25238,8 +26566,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-2a750e77.3mf?v=4f67adfb",
-"3mf_mirror": "files/rail_track-2a750e77-mirror.3mf?v=de80c9f5"
+"3mf": "files/rail_track-2a750e77.3mf?v=495b2fdb",
+"3mf_mirror": "files/rail_track-2a750e77-mirror.3mf?v=9770861a"
 },
 "hidden": false,
 "default_mirror": false,
@@ -25472,8 +26800,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-b2bda1ac.3mf?v=3d0dc70f",
-"3mf_mirror": "files/rail_track-b2bda1ac-mirror.3mf?v=e9cc9e75"
+"3mf": "files/rail_track-b2bda1ac.3mf?v=2a87880a",
+"3mf_mirror": "files/rail_track-b2bda1ac-mirror.3mf?v=cebebe92"
 },
 "hidden": false,
 "default_mirror": false,
@@ -25616,8 +26944,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-be08bc54.3mf?v=72bfde92",
-"3mf_mirror": "files/rail_track-be08bc54-mirror.3mf?v=87c51b16"
+"3mf": "files/rail_track-be08bc54.3mf?v=177bce92",
+"3mf_mirror": "files/rail_track-be08bc54-mirror.3mf?v=5f9313d5"
 },
 "hidden": false,
 "default_mirror": false,
@@ -25775,8 +27103,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-fb51c84b.3mf?v=58a932b1",
-"3mf_mirror": "files/rail_track-fb51c84b-mirror.3mf?v=d3a4500a"
+"3mf": "files/rail_track-fb51c84b.3mf?v=34180332",
+"3mf_mirror": "files/rail_track-fb51c84b-mirror.3mf?v=41060b84"
 },
 "hidden": false,
 "default_mirror": false,
@@ -25949,8 +27277,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-74f1a9a6.3mf?v=70e971dc",
-"3mf_mirror": "files/rail_track-74f1a9a6-mirror.3mf?v=50a9e1b6"
+"3mf": "files/rail_track-74f1a9a6.3mf?v=6491d317",
+"3mf_mirror": "files/rail_track-74f1a9a6-mirror.3mf?v=9c6b4c0f"
 },
 "hidden": false,
 "default_mirror": false,
@@ -26153,8 +27481,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-e5a0da05.3mf?v=3aa7373e",
-"3mf_mirror": "files/rail_track-e5a0da05-mirror.3mf?v=331d4c0c"
+"3mf": "files/rail_track-e5a0da05.3mf?v=ef3d0e70",
+"3mf_mirror": "files/rail_track-e5a0da05-mirror.3mf?v=7cf6d141"
 },
 "hidden": false,
 "default_mirror": false,
@@ -26357,8 +27685,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-c3b0a2c2.3mf?v=ef885c6b",
-"3mf_mirror": "files/rail_track-c3b0a2c2-mirror.3mf?v=561bf3ee"
+"3mf": "files/rail_track-c3b0a2c2.3mf?v=5998824a",
+"3mf_mirror": "files/rail_track-c3b0a2c2-mirror.3mf?v=61b65945"
 },
 "hidden": false,
 "default_mirror": false,
@@ -26586,8 +27914,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-ee57f795.3mf?v=4144fb56",
-"3mf_mirror": "files/rail_track-ee57f795-mirror.3mf?v=426e1a5d"
+"3mf": "files/rail_track-ee57f795.3mf?v=08cd8de1",
+"3mf_mirror": "files/rail_track-ee57f795-mirror.3mf?v=6b273e3a"
 },
 "hidden": false,
 "default_mirror": false,
@@ -26840,8 +28168,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-59d5f528.3mf?v=686b45f8",
-"3mf_mirror": "files/rail_track-59d5f528-mirror.3mf?v=46b2185b"
+"3mf": "files/rail_track-59d5f528.3mf?v=efed035f",
+"3mf_mirror": "files/rail_track-59d5f528-mirror.3mf?v=6d98c38c"
 },
 "hidden": false,
 "default_mirror": false,
@@ -27114,8 +28442,8 @@
 "mirror_note": "",
 "personal": false,
 "files": {
-"3mf": "files/rail_track-ee48cf68.3mf?v=12f4fdac",
-"3mf_mirror": "files/rail_track-ee48cf68-mirror.3mf?v=89b89fc5"
+"3mf": "files/rail_track-ee48cf68.3mf?v=1be74648",
+"3mf_mirror": "files/rail_track-ee48cf68-mirror.3mf?v=3751b88c"
 },
 "hidden": false,
 "default_mirror": false,
@@ -27668,7 +28996,7 @@
 "pull": 2,
 "mech": true,
 "mesh": "pieces/lift_bridge-c06deb24.glb?v=9742982d",
-"thumb": "thumbs/lift_bridge-c06deb24.jpg?v=6048b28c",
+"thumb": "thumbs/lift_bridge-c06deb24.jpg?v=dbe38c70",
 "hours": 10.78
 },
 {
@@ -27876,7 +29204,7 @@
 "green"
 ],
 "mesh": "pieces/mountain_tunnel-4070f22f.glb?v=fad2c6e6",
-"thumb": "thumbs/mountain_tunnel-4070f22f.jpg?v=256a82c5"
+"thumb": "thumbs/mountain_tunnel-4070f22f.jpg?v=71537a68"
 },
 {
 "id": "rock_tunnel-a031e5bd",
@@ -28092,7 +29420,7 @@
 "green"
 ],
 "mesh": "pieces/rock_tunnel-a031e5bd.glb?v=1bb2fa2f",
-"thumb": "thumbs/rock_tunnel-a031e5bd.jpg?v=e8660cce"
+"thumb": "thumbs/rock_tunnel-a031e5bd.jpg?v=71839dd2"
 },
 {
 "id": "rock_tunnel-533401ca",
@@ -28524,7 +29852,7 @@
 "green"
 ],
 "mesh": "pieces/rock_tunnel-fed48f56.glb?v=eba8ac4f",
-"thumb": "thumbs/rock_tunnel-fed48f56.jpg?v=53ffec2c"
+"thumb": "thumbs/rock_tunnel-fed48f56.jpg?v=106535ad"
 },
 {
 "id": "rock_tunnel-aff6143f",
@@ -28770,7 +30098,7 @@
 "green"
 ],
 "mesh": "pieces/rock_tunnel-aff6143f.glb?v=7408e703",
-"thumb": "thumbs/rock_tunnel-aff6143f.jpg?v=aa735cc8"
+"thumb": "thumbs/rock_tunnel-aff6143f.jpg?v=08cbbe59"
 },
 {
 "id": "rock_tunnel-a63ebb14",
@@ -29016,7 +30344,7 @@
 "green"
 ],
 "mesh": "pieces/rock_tunnel-a63ebb14.glb?v=f1c9d6d9",
-"thumb": "thumbs/rock_tunnel-a63ebb14.jpg?v=7f15abb2"
+"thumb": "thumbs/rock_tunnel-a63ebb14.jpg?v=08a54c3f"
 },
 {
 "id": "rock_tunnel-be1a9e89",
@@ -29482,7 +30810,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-61bf89e6.glb?v=785f058e",
-"thumb": "thumbs/cliff_road-61bf89e6.jpg?v=e9db00f8"
+"thumb": "thumbs/cliff_road-61bf89e6.jpg?v=e139d4b6"
 },
 {
 "id": "cliff_road-76fd5652",
@@ -29702,7 +31030,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-76fd5652.glb?v=3e393ba5",
-"thumb": "thumbs/cliff_road-76fd5652.jpg?v=8066cb48"
+"thumb": "thumbs/cliff_road-76fd5652.jpg?v=74a5b402"
 },
 {
 "id": "cliff_road-0ffe5f8e",
@@ -29922,7 +31250,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-0ffe5f8e.glb?v=f417cd1e",
-"thumb": "thumbs/cliff_road-0ffe5f8e.jpg?v=36ea766d"
+"thumb": "thumbs/cliff_road-0ffe5f8e.jpg?v=a70886ad"
 },
 {
 "id": "cliff_road-cc90cb46",
@@ -30172,7 +31500,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-cc90cb46.glb?v=49100d08",
-"thumb": "thumbs/cliff_road-cc90cb46.jpg?v=dd414402"
+"thumb": "thumbs/cliff_road-cc90cb46.jpg?v=fcbdc20b"
 },
 {
 "id": "cliff_road-f9574b66",
@@ -30422,7 +31750,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-f9574b66.glb?v=d887a3d1",
-"thumb": "thumbs/cliff_road-f9574b66.jpg?v=dacfdc40"
+"thumb": "thumbs/cliff_road-f9574b66.jpg?v=2f4a9421"
 },
 {
 "id": "cliff_road-7b28d8e4",
@@ -31392,7 +32720,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-3c642b6d.glb?v=7b60346f",
-"thumb": "thumbs/cliff_road-3c642b6d.jpg?v=97eb5eb2"
+"thumb": "thumbs/cliff_road-3c642b6d.jpg?v=1469f6dd"
 },
 {
 "id": "cliff_road-0d7cf83d",
@@ -31642,7 +32970,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-0d7cf83d.glb?v=404d2561",
-"thumb": "thumbs/cliff_road-0d7cf83d.jpg?v=872ec3a0"
+"thumb": "thumbs/cliff_road-0d7cf83d.jpg?v=3c009c27"
 },
 {
 "id": "cliff_road-78d6f10b",
@@ -31892,7 +33220,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-78d6f10b.glb?v=585b51e1",
-"thumb": "thumbs/cliff_road-78d6f10b.jpg?v=ffeb460b"
+"thumb": "thumbs/cliff_road-78d6f10b.jpg?v=a77464a5"
 },
 {
 "id": "cliff_road-0f88b670",
@@ -32392,7 +33720,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-d805bc2e.glb?v=17b6b446",
-"thumb": "thumbs/cliff_road-d805bc2e.jpg?v=4b6b3c68"
+"thumb": "thumbs/cliff_road-d805bc2e.jpg?v=4189093f"
 },
 {
 "id": "cliff_road-aa9c7fee",
@@ -32647,7 +33975,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-aa9c7fee.glb?v=25a03667",
-"thumb": "thumbs/cliff_road-aa9c7fee.jpg?v=0a0accb6"
+"thumb": "thumbs/cliff_road-aa9c7fee.jpg?v=d4f4743c"
 },
 {
 "id": "cliff_road-9b064769",
@@ -33027,7 +34355,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-8fb96a94.glb?v=9dc3a338",
-"thumb": "thumbs/cliff_road-8fb96a94.jpg?v=9dc7f200"
+"thumb": "thumbs/cliff_road-8fb96a94.jpg?v=e939f2be"
 },
 {
 "id": "cliff_road-9391d20c",
@@ -33407,7 +34735,7 @@
 "green"
 ],
 "mesh": "pieces/cliff_road-98619da0.glb?v=fec975f1",
-"thumb": "thumbs/cliff_road-98619da0.jpg?v=7fca95ca"
+"thumb": "thumbs/cliff_road-98619da0.jpg?v=4b36229c"
 },
 {
 "id": "turntable-c3e8d710",
@@ -33966,7 +35294,7 @@
 "together": "Set the crank on its pin. Press the open ring in over it. Lower the table with the two small triangles facing each other, then turn it.",
 "mech": true,
 "mesh": "pieces/turntable-c3e8d710.glb?v=aa4b96b8",
-"thumb": "thumbs/turntable-c3e8d710.jpg?v=27387de4"
+"thumb": "thumbs/turntable-c3e8d710.jpg?v=92db868f"
 },
 {
 "id": "turntable-0304ac03",
@@ -34316,7 +35644,7 @@
 "together": "Set the crank on its pin. Press the open ring in over it. Lower the table with the two small triangles facing each other, then turn it.",
 "mech": true,
 "mesh": "pieces/turntable-0304ac03.glb?v=794e08ef",
-"thumb": "thumbs/turntable-0304ac03.jpg?v=7b6a5e75"
+"thumb": "thumbs/turntable-0304ac03.jpg?v=708a7a30"
 },
 {
 "id": "turntable-27790963",
@@ -34726,7 +36054,7 @@
 "together": "Set the crank on its pin. Press the open ring in over it. Lower the table with the two small triangles facing each other, then turn it.",
 "mech": true,
 "mesh": "pieces/turntable-27790963.glb?v=2036a025",
-"thumb": "thumbs/turntable-27790963.jpg?v=ee53799f"
+"thumb": "thumbs/turntable-27790963.jpg?v=f8da6d35"
 },
 {
 "id": "rail_buffer-4e52fc8e",
@@ -35742,7 +37070,7 @@
 ],
 "pull": 2,
 "mesh": "pieces/level_crossing-eecfdd63.glb?v=b8862090",
-"thumb": "thumbs/level_crossing-eecfdd63.jpg?v=c779c68f"
+"thumb": "thumbs/level_crossing-eecfdd63.jpg?v=c65edc90"
 },
 {
 "id": "crossing_gate-f368cb24",
@@ -36806,7 +38134,7 @@
 "faceted": [],
 "pull": 2,
 "mesh": "pieces/double-d7041421.glb?v=93b7630f",
-"thumb": "thumbs/double-d7041421.jpg?v=310bfed3"
+"thumb": "thumbs/double-d7041421.jpg?v=88171e00"
 },
 {
 "id": "double-2ea9a2d0",
@@ -37212,7 +38540,7 @@
 "faceted": [],
 "pull": 2,
 "mesh": "pieces/double-2ea9a2d0.glb?v=19db8682",
-"thumb": "thumbs/double-2ea9a2d0.jpg?v=d2309b6f"
+"thumb": "thumbs/double-2ea9a2d0.jpg?v=be21c5dd"
 },
 {
 "id": "two_level_falls-ba542908",
@@ -37562,7 +38890,7 @@
 ],
 "pull": 2,
 "mesh": "pieces/two_level_falls-ba542908.glb?v=73273729",
-"thumb": "thumbs/two_level_falls-ba542908.jpg?v=d31bc0de"
+"thumb": "thumbs/two_level_falls-ba542908.jpg?v=800fb63b"
 },
 {
 "id": "junction_hall-a31b941c",
@@ -37967,7 +39295,7 @@
 "faceted": [],
 "pull": 2,
 "mesh": "pieces/junction_hall-a31b941c.glb?v=60bdc97a",
-"thumb": "thumbs/junction_hall-a31b941c.jpg?v=daf9ddcd"
+"thumb": "thumbs/junction_hall-a31b941c.jpg?v=22bebb2c"
 },
 {
 "id": "central_station-86156ae6",
@@ -38373,7 +39701,7 @@
 "faceted": [],
 "pull": 2,
 "mesh": "pieces/central_station-86156ae6.glb?v=021a0523",
-"thumb": "thumbs/central_station-86156ae6.jpg?v=3da64253"
+"thumb": "thumbs/central_station-86156ae6.jpg?v=f95bc636"
 },
 {
 "id": "road_connector-4cdfb7f5",
@@ -38768,7 +40096,7 @@
 "faceted": [],
 "pull": 2,
 "mesh": "pieces/engine_shed-d9839a3f.glb?v=cf1ce7ba",
-"thumb": "thumbs/engine_shed-d9839a3f.jpg?v=3ad166bf"
+"thumb": "thumbs/engine_shed-d9839a3f.jpg?v=716c8e3f"
 },
 {
 "id": "brio_straight-6f5b6557",
@@ -41845,35 +43173,42 @@
 "name": "Every Piece",
 "file": "examples/every_piece.json?v=588b5690",
 "pieces": 288,
-"thumb": "catalog/examples/every_piece.jpg?v=89a70992"
+"thumb": "catalog/examples/every_piece.jpg?v=c57a32bb"
+},
+{
+"id": "flyover",
+"name": "Flyover",
+"file": "examples/flyover.json?v=45db3685",
+"pieces": 24,
+"thumb": "catalog/examples/flyover.jpg?v=01ec6bbb"
 },
 {
 "id": "quick_test",
 "name": "Quick test",
 "file": "examples/quick_test.json?v=137c1d91",
 "pieces": 15,
-"thumb": "catalog/examples/quick_test.jpg?v=674a9296"
+"thumb": "catalog/examples/quick_test.jpg?v=92b9a475"
 },
 {
 "id": "lift_bridge",
 "name": "Lift Bridge",
 "file": "examples/lift_bridge.json?v=50d1854c",
 "pieces": 23,
-"thumb": "catalog/examples/lift_bridge.jpg?v=e12b1aa4"
+"thumb": "catalog/examples/lift_bridge.jpg?v=2a063b24"
 },
 {
 "id": "cliffs_and_tunnels",
 "name": "Cliffs and Tunnels",
 "file": "examples/cliffs_and_tunnels.json?v=e1a929f2",
 "pieces": 21,
-"thumb": "catalog/examples/cliffs_and_tunnels.jpg?v=a2b31417"
+"thumb": "catalog/examples/cliffs_and_tunnels.jpg?v=e491a770"
 },
 {
 "id": "mountain_pass",
 "name": "Mountain Pass",
 "file": "examples/mountain_pass.json?v=17a7a74b",
 "pieces": 20,
-"thumb": "catalog/examples/mountain_pass.jpg?v=92095a2c"
+"thumb": "catalog/examples/mountain_pass.jpg?v=cd8c5449"
 },
 {
 "id": "twin_tracks",
@@ -41894,14 +43229,14 @@
 "name": "Crossroads",
 "file": "examples/crossroads.json?v=540038aa",
 "pieces": 16,
-"thumb": "catalog/examples/crossroads.jpg?v=bbad09fd"
+"thumb": "catalog/examples/crossroads.jpg?v=3581b8a4"
 },
 {
 "id": "central_loops",
 "name": "Central Station loops",
 "file": "examples/central_loops.json?v=438375a7",
 "pieces": 13,
-"thumb": "catalog/examples/central_loops.jpg?v=9f126b45"
+"thumb": "catalog/examples/central_loops.jpg?v=30cf5f22"
 },
 {
 "id": "first_print",
@@ -41909,7 +43244,7 @@
 "file": "examples/first_print.json?v=89806db9",
 "pieces": 36,
 "hidden": true,
-"thumb": "catalog/examples/first_print.jpg?v=ca11f94b"
+"thumb": "catalog/examples/first_print.jpg?v=6430861e"
 },
 {
 "id": "first_print_sturdy",
@@ -41917,14 +43252,14 @@
 "file": "examples/first_print_sturdy.json?v=4a4b31dc",
 "pieces": 36,
 "hidden": true,
-"thumb": "catalog/examples/first_print_sturdy.jpg?v=7567e193"
+"thumb": "catalog/examples/first_print_sturdy.jpg?v=332824af"
 },
 {
 "id": "engine_yard",
 "name": "Engine Yard",
 "file": "examples/engine_yard.json?v=7c693757",
 "pieces": 19,
-"thumb": "catalog/examples/engine_yard.jpg?v=7400c9d8"
+"thumb": "catalog/examples/engine_yard.jpg?v=f6e9a2b0"
 },
 {
 "id": "race_day",
